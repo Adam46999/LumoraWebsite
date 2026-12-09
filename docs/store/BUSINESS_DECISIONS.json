@@ -1,0 +1,86 @@
+{
+  "version": "1.0.0",
+  "project": "Lumora Services Store",
+  "websiteRoot": "C:\\vite-react-tailwind-ready\\vite-react-tailwind-ready",
+  "projectBoundary": {
+    "target": "Existing public Lumora website",
+    "separateWebsite": false,
+    "separateDomain": false,
+    "workSystemIntegration": false,
+    "workSystemModification": false,
+    "workSystemPath": "C:\\vite-react-tailwind-ready\\lumora-work",
+    "storeAdministration": "Inside website project",
+    "storeInventory": "Independent",
+    "storeFinance": "Independent"
+  },
+  "approved": {
+    "initialCategories": [
+      "Cleaning products",
+      "Fragrances"
+    ],
+    "futureCategories": [
+      "Stain removers",
+      "Cleaning tools",
+      "Cleaning accessories",
+      "Cleaning machines",
+      "Product bundles"
+    ],
+    "targetAudience": "Consumers and households",
+    "customerAccountRequired": false,
+    "fulfillmentSources": [
+      "Own stock",
+      "Supplier on demand"
+    ],
+    "initialPaymentPreference": "Cash on delivery",
+    "inventory": "Independent store inventory",
+    "finance": "Independent store finance",
+    "orderNotifications": [
+      "Admin dashboard",
+      "Phone notifications"
+    ],
+    "notificationControls": true,
+    "launchStrategy": "Gradual public release",
+    "languages": [
+      "ar",
+      "he",
+      "en"
+    ],
+    "qualityCriteriaCount": 139
+  },
+  "unresolved": [
+    "Brand ownership and supplier brands",
+    "Initial product count",
+    "Actual product sizes and scent variants",
+    "Additional payment methods",
+    "Payment provider",
+    "Delivery and pickup methods",
+    "Delivery service areas",
+    "Delivery pricing",
+    "Minimum order amount",
+    "Order confirmation policy",
+    "Order modification policy",
+    "Return and refund policy",
+    "Tax treatment",
+    "Phone notification provider",
+    "Trusted backend architecture"
+  ],
+  "proposedNotFinal": [
+    "Configurable product variants",
+    "Draft and published product states",
+    "Independent visibility and availability",
+    "Configurable delivery rules",
+    "Configurable minimum order",
+    "Configurable promotion rules",
+    "Private preview before public release",
+    "Browse-only storefront mode",
+    "Temporary order suspension"
+  ],
+  "safetyDefaults": {
+    "checkoutEnabled": false,
+    "publicLaunchApproved": false,
+    "onlinePaymentEnabled": false,
+    "supplierAvailabilityGuaranteed": false,
+    "existingFirestoreRulesModified": false,
+    "automaticFinanceIntegration": false
+  }
+}

@@ -1,0 +1,358 @@
+{
+  "version": "1.0.0",
+  "approvedFeatures": 39,
+  "qualityStandardVersion": "1.0.0",
+  "features": [
+    {
+      "id": "COM-001",
+      "name": "Product-specific discounts",
+      "category": "PROMOTIONS",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "COM-002",
+      "name": "Original and discounted prices",
+      "category": "PROMOTIONS",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "COM-003",
+      "name": "Time-limited promotions",
+      "category": "PROMOTIONS",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "COM-004",
+      "name": "Quantity-based discounts",
+      "category": "PROMOTIONS",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "COM-005",
+      "name": "Buy two get third free",
+      "category": "PROMOTIONS",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "COM-006",
+      "name": "Product bundles",
+      "category": "PROMOTIONS",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "COM-007",
+      "name": "Discount coupons",
+      "category": "PROMOTIONS",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "COM-008",
+      "name": "Complementary product recommendations",
+      "category": "DISCOVERY",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "COM-009",
+      "name": "Actual sales-based best sellers",
+      "category": "DISCOVERY",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "COM-010",
+      "name": "New products section",
+      "category": "DISCOVERY",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "COM-011",
+      "name": "Admin-selected featured products",
+      "category": "DISCOVERY",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "COM-012",
+      "name": "Back-in-stock notifications",
+      "category": "RETENTION",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "COM-013",
+      "name": "WhatsApp product sharing",
+      "category": "DISCOVERY",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "COM-014",
+      "name": "Authentic customer reviews",
+      "category": "TRUST",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "COM-015",
+      "name": "Reorder previous purchase",
+      "category": "RETENTION",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "EXT-001",
+      "name": "Search with typing suggestions",
+      "category": "DISCOVERY",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "EXT-002",
+      "name": "Browse by problem or use case",
+      "category": "DISCOVERY",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "EXT-003",
+      "name": "Price size scent and availability filters",
+      "category": "DISCOVERY",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "EXT-004",
+      "name": "Product comparison",
+      "category": "DISCOVERY",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "EXT-005",
+      "name": "Product selection guide",
+      "category": "DISCOVERY",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "EXT-006",
+      "name": "Multiple product images and zoom",
+      "category": "PRODUCT",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "EXT-007",
+      "name": "Product usage videos",
+      "category": "PRODUCT",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "EXT-008",
+      "name": "Before and after usage images",
+      "category": "PRODUCT",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "EXT-009",
+      "name": "Usage instructions and safety warnings",
+      "category": "PRODUCT",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "EXT-010",
+      "name": "Product-specific frequently asked questions",
+      "category": "PRODUCT",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "EXT-011",
+      "name": "Unit pricing where appropriate",
+      "category": "PRODUCT",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "EXT-012",
+      "name": "Persistent shopping cart",
+      "category": "CHECKOUT",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "EXT-013",
+      "name": "Guest favorites",
+      "category": "RETENTION",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "EXT-014",
+      "name": "Recently viewed products",
+      "category": "RETENTION",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "EXT-015",
+      "name": "Secure guest order tracking",
+      "category": "ORDERS",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "EXT-016",
+      "name": "Quick product inquiry",
+      "category": "PRODUCT",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "EXT-017",
+      "name": "Product preview before publishing",
+      "category": "ADMIN",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "EXT-018",
+      "name": "Product drafts",
+      "category": "ADMIN",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "EXT-019",
+      "name": "Duplicate existing product",
+      "category": "ADMIN",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "EXT-020",
+      "name": "Product and category ordering",
+      "category": "ADMIN",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "EXT-021",
+      "name": "Low stock alerts",
+      "category": "INVENTORY",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "EXT-022",
+      "name": "Scheduled product and promotion publishing",
+      "category": "ADMIN",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "EXT-023",
+      "name": "Bulk product and price editing",
+      "category": "ADMIN",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "id": "EXT-024",
+      "name": "Suspend orders without hiding storefront",
+      "category": "ADMIN",
+      "approval": "APPROVED",
+      "implementation": "NOT_STARTED",
+      "verification": "NOT_TESTED",
+      "release": "NOT_RELEASED"
+    }
+  ]
+}

@@ -1,0 +1,1001 @@
+{
+  "standardVersion": "1.0.0",
+  "changeId": "S04-PRODUCT-CONTRACT-V8",
+  "scope": "Local product details contract and automated tests",
+  "customerGoal": "Understand products, options, usage and suitability before purchase",
+  "businessGoal": "Support a flexible catalog without redesigning the data model",
+  "risks": [
+    "Public database authorization is not implemented",
+    "Media URL validation does not verify media ownership",
+    "Actual safety information requires product-specific review",
+    "Product slug uniqueness requires a trusted catalog service"
+  ],
+  "decisions": [
+    "Optional content remains optional",
+    "Variants use explicit option combinations",
+    "Measurements use normalized integer units",
+    "No product publication or live database operation"
+  ],
+  "improvementOpportunities": [
+    "Fast mobile product editor with progressive disclosure",
+    "Shared public and admin preview components",
+    "Localized product search and filters",
+    "Unit pricing and variant-specific media",
+    "Safe image processing and upload workflow"
+  ],
+  "results": [
+    {
+      "id": "UX-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Every screen has one clear primary purpose.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "UX-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Minimize unnecessary decisions, steps and typing.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "UX-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Use progressive disclosure for secondary information.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "UX-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Preserve user context, selections and navigation history.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "UX-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Provide clear feedback for every meaningful action.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "UX-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Make recovery, correction and cancellation easy.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "UX-07",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Avoid unnecessary dialogs and interruptions.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "UX-08",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Use clear, natural and concise customer-facing language.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "UI-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Respect and extend the Lumora brand identity.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "UI-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Use consistent typography, spacing and design tokens.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "UI-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Apply intentional color, contrast, borders and shadows.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "UI-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Create polished and balanced layouts.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "UI-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Maintain consistent product image presentation.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "UI-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Avoid visual clutter and excessive decoration.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "UI-07",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Design empty, loading, success and error states.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "UI-08",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Review visual quality at every supported breakpoint.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "MOB-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Design mobile layouts before desktop adaptations.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "MOB-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Target at least 44px touch areas for primary controls.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "MOB-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Prioritize comfortable thumb reach.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "MOB-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Respect device safe areas and virtual keyboards.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "MOB-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Prevent unintended horizontal overflow.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "MOB-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Keep sticky actions from obscuring content.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "MOB-07",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Preserve scroll position and natural back navigation.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "MOB-08",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Test narrow screens, zoom and orientation changes.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "CRO-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Make the next purchase action obvious.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "CRO-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Communicate product value and suitability clearly.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "CRO-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Minimize friction from discovery through checkout.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "CRO-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Show complete costs before order confirmation.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "CRO-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Reduce unnecessary registration requirements.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "CRO-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Preserve carts and recover interrupted journeys.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "CRO-07",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Offer relevant alternatives without distracting users.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "CRO-08",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Measure conversion hypotheses rather than assume success.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "PSY-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Address likely customer questions and objections.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "PSY-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Communicate genuine product benefits.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "PSY-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Use only authentic reviews and trust signals.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "PSY-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Never invent scarcity, discounts or popularity.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "PSY-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Avoid pressure, deceptive urgency and dark patterns.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "PSY-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Make delivery, returns and support understandable.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "PSY-07",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Give customers confidence and control.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "VIS-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Prioritize information by customer importance.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "VIS-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Make price and purchase actions easy to identify.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "VIS-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Distinguish primary, secondary and destructive actions.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "VIS-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Use typography, placement and spacing intentionally.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "VIS-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Avoid competing calls to action.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "VIS-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Make layouts understandable at a glance.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "MOT-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Provide meaningful pressed and active states.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "MOT-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Confirm successful actions through subtle feedback.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "MOT-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Use smooth and purposeful transitions.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "MOT-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Respect prefers-reduced-motion.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "MOT-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Avoid animation-driven layout shifts.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "MOT-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Avoid distracting or repeated attention effects.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "MOT-07",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Prefer performant transform and opacity animations.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "PERF-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Avoid unnecessary dependencies and bundle growth.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "PERF-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Optimize responsive images and loading priorities.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "PERF-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Reserve media dimensions to prevent layout shifts.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "PERF-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Avoid unnecessary renders and duplicate requests.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "PERF-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Use appropriate caching and code splitting.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "PERF-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Test slow networks and lower-powered devices.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "PERF-07",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Target LCP <= 2.5s, INP <= 200ms, CLS <= 0.1.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "PERF-08",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Distinguish lab measurements from real-user metrics.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "A11Y-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Target WCAG 2.2 AA accessibility.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "A11Y-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Use semantic elements and accessible names.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "A11Y-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Support keyboard navigation and visible focus.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "A11Y-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Ensure appropriate text and control contrast.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "A11Y-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Do not communicate state using color alone.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "A11Y-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Manage dialog focus and restore focus on close.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "A11Y-07",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Support screen readers, zoom and reduced motion.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "I18N-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Support Arabic, Hebrew and English.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "I18N-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Support RTL and LTR using logical CSS properties.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "I18N-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Translate all customer-facing states and errors.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "I18N-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Handle mixed-direction prices, phone numbers and text.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "I18N-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Check long translations and narrow layouts.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "I18N-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Use locale-aware currency and number formatting.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "EDGE-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Handle empty and unavailable data.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "EDGE-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Handle slow, failed and interrupted network requests.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "EDGE-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Handle rapid taps and repeated submissions.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "EDGE-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Handle refresh, back navigation and reopening.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "EDGE-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Handle stale prices and unavailable inventory.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "EDGE-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Handle simultaneous actions and concurrent updates.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "EDGE-07",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Preserve recoverable user input.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "EDGE-08",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Never display success before confirmed persistence.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "SEC-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Treat client input and client-calculated totals as untrusted.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "SEC-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Enforce authorization at the trusted backend boundary.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "SEC-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Use least-privilege Firestore rules.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "SEC-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Keep customer and administrative records private.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "SEC-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Never expose privileged credentials or payment secrets.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "SEC-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Validate prices, quantities, discounts and order transitions.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "SEC-07",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Use trusted payment providers without storing card details.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "SEC-08",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Consider abuse, replay, injection and unauthorized access.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "SEC-09",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Test denied access as well as allowed access.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "DATA-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Use integer minor units for monetary calculations.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "DATA-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Prevent duplicate orders and financial records.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "DATA-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Use transactional operations where atomicity is required.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "DATA-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Preserve historical order prices and product snapshots.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "DATA-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Define valid state transitions and audit trails.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "DATA-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Handle inventory reservation and concurrent purchasing.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "DATA-07",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Define cancellation, refund and reconciliation behavior.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "COM-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Define product variants and availability clearly.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "COM-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Calculate prices, taxes, discounts and delivery consistently.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "COM-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Distinguish pending, confirmed and failed payments.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "COM-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Make order status and fulfillment understandable.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "COM-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Define cancellation, return and refund workflows.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "COM-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Review applicable commercial and consumer obligations.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "COM-07",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Do not assume unresolved business rules.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "COM-08",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Keep store inventory and service inventory boundaries clear.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "SEO-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Use descriptive product titles and metadata.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "SEO-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Provide stable and shareable product URLs.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "SEO-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Use accurate product structured data when applicable.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "SEO-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Define indexing, canonical and multilingual behavior.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "SEO-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Avoid indexing private customer or admin pages.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "ANA-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Define measurable success criteria before implementation.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "ANA-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Track meaningful discovery and checkout funnel events.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "ANA-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Avoid duplicate analytics events.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "ANA-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Never send unnecessary personal information.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "ANA-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Respect applicable consent and privacy requirements.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "ANA-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Use real evidence before claiming conversion improvements.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "ARCH-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Separate presentation, domain logic and data access.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "ARCH-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Reuse existing components and design conventions.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "ARCH-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Avoid duplicated business rules and unnecessary abstraction.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "ARCH-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Keep modules focused and testable.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "ARCH-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Document decisions, contracts and data models.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "ARCH-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Plan safe migration and rollback paths.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "ARCH-07",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Support future growth without speculative complexity.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "REG-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Inspect existing implementation before changing it.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "REG-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Identify affected modules and dependencies.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "REG-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Keep unrelated changes outside the approved scope.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "REG-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Protect existing services, booking, admin and finance.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "REG-05",
+      "status": "PASS",
+      "evidence": "Existing Firestore rules SHA256 unchanged.",
+      "reason": "",
+      "followUp": ""
+    },
+    {
+      "id": "REG-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Preserve compatibility with existing production data.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "REG-07",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Verify scoped diffs and relevant regression tests.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "QA-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Review every standard for applicability before editing.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "QA-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Define acceptance criteria and expected evidence.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "QA-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Run relevant unit, integration and browser tests.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "QA-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Review actual screenshots for visual changes.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "QA-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Test real-device ergonomics where necessary.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "QA-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Never claim a test passed without evidence.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "QA-07",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Record failures, blockers and untested requirements.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "QA-08",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Block release when required checks remain unresolved.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    },
+    {
+      "id": "QA-09",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Full criterion acceptance not established in this isolated product contract change: Review additional improvement opportunities.",
+      "followUp": "Complete applicable integration, browser, security and release verification."
+    }
+  ]
+}

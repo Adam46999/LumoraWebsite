@@ -1,0 +1,701 @@
+{
+    "version":  "1.0.0",
+    "project":  "Lumora Services Store",
+    "criteria":  [
+                     {
+                         "id":  "UX-01",
+                         "category":  "UX",
+                         "requirement":  "Every screen has one clear primary purpose."
+                     },
+                     {
+                         "id":  "UX-02",
+                         "category":  "UX",
+                         "requirement":  "Minimize unnecessary decisions, steps and typing."
+                     },
+                     {
+                         "id":  "UX-03",
+                         "category":  "UX",
+                         "requirement":  "Use progressive disclosure for secondary information."
+                     },
+                     {
+                         "id":  "UX-04",
+                         "category":  "UX",
+                         "requirement":  "Preserve user context, selections and navigation history."
+                     },
+                     {
+                         "id":  "UX-05",
+                         "category":  "UX",
+                         "requirement":  "Provide clear feedback for every meaningful action."
+                     },
+                     {
+                         "id":  "UX-06",
+                         "category":  "UX",
+                         "requirement":  "Make recovery, correction and cancellation easy."
+                     },
+                     {
+                         "id":  "UX-07",
+                         "category":  "UX",
+                         "requirement":  "Avoid unnecessary dialogs and interruptions."
+                     },
+                     {
+                         "id":  "UX-08",
+                         "category":  "UX",
+                         "requirement":  "Use clear, natural and concise customer-facing language."
+                     },
+                     {
+                         "id":  "UI-01",
+                         "category":  "UI",
+                         "requirement":  "Respect and extend the Lumora brand identity."
+                     },
+                     {
+                         "id":  "UI-02",
+                         "category":  "UI",
+                         "requirement":  "Use consistent typography, spacing and design tokens."
+                     },
+                     {
+                         "id":  "UI-03",
+                         "category":  "UI",
+                         "requirement":  "Apply intentional color, contrast, borders and shadows."
+                     },
+                     {
+                         "id":  "UI-04",
+                         "category":  "UI",
+                         "requirement":  "Create polished and balanced layouts."
+                     },
+                     {
+                         "id":  "UI-05",
+                         "category":  "UI",
+                         "requirement":  "Maintain consistent product image presentation."
+                     },
+                     {
+                         "id":  "UI-06",
+                         "category":  "UI",
+                         "requirement":  "Avoid visual clutter and excessive decoration."
+                     },
+                     {
+                         "id":  "UI-07",
+                         "category":  "UI",
+                         "requirement":  "Design empty, loading, success and error states."
+                     },
+                     {
+                         "id":  "UI-08",
+                         "category":  "UI",
+                         "requirement":  "Review visual quality at every supported breakpoint."
+                     },
+                     {
+                         "id":  "MOB-01",
+                         "category":  "MOB",
+                         "requirement":  "Design mobile layouts before desktop adaptations."
+                     },
+                     {
+                         "id":  "MOB-02",
+                         "category":  "MOB",
+                         "requirement":  "Target at least 44px touch areas for primary controls."
+                     },
+                     {
+                         "id":  "MOB-03",
+                         "category":  "MOB",
+                         "requirement":  "Prioritize comfortable thumb reach."
+                     },
+                     {
+                         "id":  "MOB-04",
+                         "category":  "MOB",
+                         "requirement":  "Respect device safe areas and virtual keyboards."
+                     },
+                     {
+                         "id":  "MOB-05",
+                         "category":  "MOB",
+                         "requirement":  "Prevent unintended horizontal overflow."
+                     },
+                     {
+                         "id":  "MOB-06",
+                         "category":  "MOB",
+                         "requirement":  "Keep sticky actions from obscuring content."
+                     },
+                     {
+                         "id":  "MOB-07",
+                         "category":  "MOB",
+                         "requirement":  "Preserve scroll position and natural back navigation."
+                     },
+                     {
+                         "id":  "MOB-08",
+                         "category":  "MOB",
+                         "requirement":  "Test narrow screens, zoom and orientation changes."
+                     },
+                     {
+                         "id":  "CRO-01",
+                         "category":  "CRO",
+                         "requirement":  "Make the next purchase action obvious."
+                     },
+                     {
+                         "id":  "CRO-02",
+                         "category":  "CRO",
+                         "requirement":  "Communicate product value and suitability clearly."
+                     },
+                     {
+                         "id":  "CRO-03",
+                         "category":  "CRO",
+                         "requirement":  "Minimize friction from discovery through checkout."
+                     },
+                     {
+                         "id":  "CRO-04",
+                         "category":  "CRO",
+                         "requirement":  "Show complete costs before order confirmation."
+                     },
+                     {
+                         "id":  "CRO-05",
+                         "category":  "CRO",
+                         "requirement":  "Reduce unnecessary registration requirements."
+                     },
+                     {
+                         "id":  "CRO-06",
+                         "category":  "CRO",
+                         "requirement":  "Preserve carts and recover interrupted journeys."
+                     },
+                     {
+                         "id":  "CRO-07",
+                         "category":  "CRO",
+                         "requirement":  "Offer relevant alternatives without distracting users."
+                     },
+                     {
+                         "id":  "CRO-08",
+                         "category":  "CRO",
+                         "requirement":  "Measure conversion hypotheses rather than assume success."
+                     },
+                     {
+                         "id":  "PSY-01",
+                         "category":  "PSY",
+                         "requirement":  "Address likely customer questions and objections."
+                     },
+                     {
+                         "id":  "PSY-02",
+                         "category":  "PSY",
+                         "requirement":  "Communicate genuine product benefits."
+                     },
+                     {
+                         "id":  "PSY-03",
+                         "category":  "PSY",
+                         "requirement":  "Use only authentic reviews and trust signals."
+                     },
+                     {
+                         "id":  "PSY-04",
+                         "category":  "PSY",
+                         "requirement":  "Never invent scarcity, discounts or popularity."
+                     },
+                     {
+                         "id":  "PSY-05",
+                         "category":  "PSY",
+                         "requirement":  "Avoid pressure, deceptive urgency and dark patterns."
+                     },
+                     {
+                         "id":  "PSY-06",
+                         "category":  "PSY",
+                         "requirement":  "Make delivery, returns and support understandable."
+                     },
+                     {
+                         "id":  "PSY-07",
+                         "category":  "PSY",
+                         "requirement":  "Give customers confidence and control."
+                     },
+                     {
+                         "id":  "VIS-01",
+                         "category":  "VIS",
+                         "requirement":  "Prioritize information by customer importance."
+                     },
+                     {
+                         "id":  "VIS-02",
+                         "category":  "VIS",
+                         "requirement":  "Make price and purchase actions easy to identify."
+                     },
+                     {
+                         "id":  "VIS-03",
+                         "category":  "VIS",
+                         "requirement":  "Distinguish primary, secondary and destructive actions."
+                     },
+                     {
+                         "id":  "VIS-04",
+                         "category":  "VIS",
+                         "requirement":  "Use typography, placement and spacing intentionally."
+                     },
+                     {
+                         "id":  "VIS-05",
+                         "category":  "VIS",
+                         "requirement":  "Avoid competing calls to action."
+                     },
+                     {
+                         "id":  "VIS-06",
+                         "category":  "VIS",
+                         "requirement":  "Make layouts understandable at a glance."
+                     },
+                     {
+                         "id":  "MOT-01",
+                         "category":  "MOT",
+                         "requirement":  "Provide meaningful pressed and active states."
+                     },
+                     {
+                         "id":  "MOT-02",
+                         "category":  "MOT",
+                         "requirement":  "Confirm successful actions through subtle feedback."
+                     },
+                     {
+                         "id":  "MOT-03",
+                         "category":  "MOT",
+                         "requirement":  "Use smooth and purposeful transitions."
+                     },
+                     {
+                         "id":  "MOT-04",
+                         "category":  "MOT",
+                         "requirement":  "Respect prefers-reduced-motion."
+                     },
+                     {
+                         "id":  "MOT-05",
+                         "category":  "MOT",
+                         "requirement":  "Avoid animation-driven layout shifts."
+                     },
+                     {
+                         "id":  "MOT-06",
+                         "category":  "MOT",
+                         "requirement":  "Avoid distracting or repeated attention effects."
+                     },
+                     {
+                         "id":  "MOT-07",
+                         "category":  "MOT",
+                         "requirement":  "Prefer performant transform and opacity animations."
+                     },
+                     {
+                         "id":  "PERF-01",
+                         "category":  "PERF",
+                         "requirement":  "Avoid unnecessary dependencies and bundle growth."
+                     },
+                     {
+                         "id":  "PERF-02",
+                         "category":  "PERF",
+                         "requirement":  "Optimize responsive images and loading priorities."
+                     },
+                     {
+                         "id":  "PERF-03",
+                         "category":  "PERF",
+                         "requirement":  "Reserve media dimensions to prevent layout shifts."
+                     },
+                     {
+                         "id":  "PERF-04",
+                         "category":  "PERF",
+                         "requirement":  "Avoid unnecessary renders and duplicate requests."
+                     },
+                     {
+                         "id":  "PERF-05",
+                         "category":  "PERF",
+                         "requirement":  "Use appropriate caching and code splitting."
+                     },
+                     {
+                         "id":  "PERF-06",
+                         "category":  "PERF",
+                         "requirement":  "Test slow networks and lower-powered devices."
+                     },
+                     {
+                         "id":  "PERF-07",
+                         "category":  "PERF",
+                         "requirement":  "Target LCP \u003c= 2.5s, INP \u003c= 200ms, CLS \u003c= 0.1."
+                     },
+                     {
+                         "id":  "PERF-08",
+                         "category":  "PERF",
+                         "requirement":  "Distinguish lab measurements from real-user metrics."
+                     },
+                     {
+                         "id":  "A11Y-01",
+                         "category":  "A11Y",
+                         "requirement":  "Target WCAG 2.2 AA accessibility."
+                     },
+                     {
+                         "id":  "A11Y-02",
+                         "category":  "A11Y",
+                         "requirement":  "Use semantic elements and accessible names."
+                     },
+                     {
+                         "id":  "A11Y-03",
+                         "category":  "A11Y",
+                         "requirement":  "Support keyboard navigation and visible focus."
+                     },
+                     {
+                         "id":  "A11Y-04",
+                         "category":  "A11Y",
+                         "requirement":  "Ensure appropriate text and control contrast."
+                     },
+                     {
+                         "id":  "A11Y-05",
+                         "category":  "A11Y",
+                         "requirement":  "Do not communicate state using color alone."
+                     },
+                     {
+                         "id":  "A11Y-06",
+                         "category":  "A11Y",
+                         "requirement":  "Manage dialog focus and restore focus on close."
+                     },
+                     {
+                         "id":  "A11Y-07",
+                         "category":  "A11Y",
+                         "requirement":  "Support screen readers, zoom and reduced motion."
+                     },
+                     {
+                         "id":  "I18N-01",
+                         "category":  "I18N",
+                         "requirement":  "Support Arabic, Hebrew and English."
+                     },
+                     {
+                         "id":  "I18N-02",
+                         "category":  "I18N",
+                         "requirement":  "Support RTL and LTR using logical CSS properties."
+                     },
+                     {
+                         "id":  "I18N-03",
+                         "category":  "I18N",
+                         "requirement":  "Translate all customer-facing states and errors."
+                     },
+                     {
+                         "id":  "I18N-04",
+                         "category":  "I18N",
+                         "requirement":  "Handle mixed-direction prices, phone numbers and text."
+                     },
+                     {
+                         "id":  "I18N-05",
+                         "category":  "I18N",
+                         "requirement":  "Check long translations and narrow layouts."
+                     },
+                     {
+                         "id":  "I18N-06",
+                         "category":  "I18N",
+                         "requirement":  "Use locale-aware currency and number formatting."
+                     },
+                     {
+                         "id":  "EDGE-01",
+                         "category":  "EDGE",
+                         "requirement":  "Handle empty and unavailable data."
+                     },
+                     {
+                         "id":  "EDGE-02",
+                         "category":  "EDGE",
+                         "requirement":  "Handle slow, failed and interrupted network requests."
+                     },
+                     {
+                         "id":  "EDGE-03",
+                         "category":  "EDGE",
+                         "requirement":  "Handle rapid taps and repeated submissions."
+                     },
+                     {
+                         "id":  "EDGE-04",
+                         "category":  "EDGE",
+                         "requirement":  "Handle refresh, back navigation and reopening."
+                     },
+                     {
+                         "id":  "EDGE-05",
+                         "category":  "EDGE",
+                         "requirement":  "Handle stale prices and unavailable inventory."
+                     },
+                     {
+                         "id":  "EDGE-06",
+                         "category":  "EDGE",
+                         "requirement":  "Handle simultaneous actions and concurrent updates."
+                     },
+                     {
+                         "id":  "EDGE-07",
+                         "category":  "EDGE",
+                         "requirement":  "Preserve recoverable user input."
+                     },
+                     {
+                         "id":  "EDGE-08",
+                         "category":  "EDGE",
+                         "requirement":  "Never display success before confirmed persistence."
+                     },
+                     {
+                         "id":  "SEC-01",
+                         "category":  "SEC",
+                         "requirement":  "Treat client input and client-calculated totals as untrusted."
+                     },
+                     {
+                         "id":  "SEC-02",
+                         "category":  "SEC",
+                         "requirement":  "Enforce authorization at the trusted backend boundary."
+                     },
+                     {
+                         "id":  "SEC-03",
+                         "category":  "SEC",
+                         "requirement":  "Use least-privilege Firestore rules."
+                     },
+                     {
+                         "id":  "SEC-04",
+                         "category":  "SEC",
+                         "requirement":  "Keep customer and administrative records private."
+                     },
+                     {
+                         "id":  "SEC-05",
+                         "category":  "SEC",
+                         "requirement":  "Never expose privileged credentials or payment secrets."
+                     },
+                     {
+                         "id":  "SEC-06",
+                         "category":  "SEC",
+                         "requirement":  "Validate prices, quantities, discounts and order transitions."
+                     },
+                     {
+                         "id":  "SEC-07",
+                         "category":  "SEC",
+                         "requirement":  "Use trusted payment providers without storing card details."
+                     },
+                     {
+                         "id":  "SEC-08",
+                         "category":  "SEC",
+                         "requirement":  "Consider abuse, replay, injection and unauthorized access."
+                     },
+                     {
+                         "id":  "SEC-09",
+                         "category":  "SEC",
+                         "requirement":  "Test denied access as well as allowed access."
+                     },
+                     {
+                         "id":  "DATA-01",
+                         "category":  "DATA",
+                         "requirement":  "Use integer minor units for monetary calculations."
+                     },
+                     {
+                         "id":  "DATA-02",
+                         "category":  "DATA",
+                         "requirement":  "Prevent duplicate orders and financial records."
+                     },
+                     {
+                         "id":  "DATA-03",
+                         "category":  "DATA",
+                         "requirement":  "Use transactional operations where atomicity is required."
+                     },
+                     {
+                         "id":  "DATA-04",
+                         "category":  "DATA",
+                         "requirement":  "Preserve historical order prices and product snapshots."
+                     },
+                     {
+                         "id":  "DATA-05",
+                         "category":  "DATA",
+                         "requirement":  "Define valid state transitions and audit trails."
+                     },
+                     {
+                         "id":  "DATA-06",
+                         "category":  "DATA",
+                         "requirement":  "Handle inventory reservation and concurrent purchasing."
+                     },
+                     {
+                         "id":  "DATA-07",
+                         "category":  "DATA",
+                         "requirement":  "Define cancellation, refund and reconciliation behavior."
+                     },
+                     {
+                         "id":  "COM-01",
+                         "category":  "COM",
+                         "requirement":  "Define product variants and availability clearly."
+                     },
+                     {
+                         "id":  "COM-02",
+                         "category":  "COM",
+                         "requirement":  "Calculate prices, taxes, discounts and delivery consistently."
+                     },
+                     {
+                         "id":  "COM-03",
+                         "category":  "COM",
+                         "requirement":  "Distinguish pending, confirmed and failed payments."
+                     },
+                     {
+                         "id":  "COM-04",
+                         "category":  "COM",
+                         "requirement":  "Make order status and fulfillment understandable."
+                     },
+                     {
+                         "id":  "COM-05",
+                         "category":  "COM",
+                         "requirement":  "Define cancellation, return and refund workflows."
+                     },
+                     {
+                         "id":  "COM-06",
+                         "category":  "COM",
+                         "requirement":  "Review applicable commercial and consumer obligations."
+                     },
+                     {
+                         "id":  "COM-07",
+                         "category":  "COM",
+                         "requirement":  "Do not assume unresolved business rules."
+                     },
+                     {
+                         "id":  "COM-08",
+                         "category":  "COM",
+                         "requirement":  "Keep store inventory and service inventory boundaries clear."
+                     },
+                     {
+                         "id":  "SEO-01",
+                         "category":  "SEO",
+                         "requirement":  "Use descriptive product titles and metadata."
+                     },
+                     {
+                         "id":  "SEO-02",
+                         "category":  "SEO",
+                         "requirement":  "Provide stable and shareable product URLs."
+                     },
+                     {
+                         "id":  "SEO-03",
+                         "category":  "SEO",
+                         "requirement":  "Use accurate product structured data when applicable."
+                     },
+                     {
+                         "id":  "SEO-04",
+                         "category":  "SEO",
+                         "requirement":  "Define indexing, canonical and multilingual behavior."
+                     },
+                     {
+                         "id":  "SEO-05",
+                         "category":  "SEO",
+                         "requirement":  "Avoid indexing private customer or admin pages."
+                     },
+                     {
+                         "id":  "ANA-01",
+                         "category":  "ANA",
+                         "requirement":  "Define measurable success criteria before implementation."
+                     },
+                     {
+                         "id":  "ANA-02",
+                         "category":  "ANA",
+                         "requirement":  "Track meaningful discovery and checkout funnel events."
+                     },
+                     {
+                         "id":  "ANA-03",
+                         "category":  "ANA",
+                         "requirement":  "Avoid duplicate analytics events."
+                     },
+                     {
+                         "id":  "ANA-04",
+                         "category":  "ANA",
+                         "requirement":  "Never send unnecessary personal information."
+                     },
+                     {
+                         "id":  "ANA-05",
+                         "category":  "ANA",
+                         "requirement":  "Respect applicable consent and privacy requirements."
+                     },
+                     {
+                         "id":  "ANA-06",
+                         "category":  "ANA",
+                         "requirement":  "Use real evidence before claiming conversion improvements."
+                     },
+                     {
+                         "id":  "ARCH-01",
+                         "category":  "ARCH",
+                         "requirement":  "Separate presentation, domain logic and data access."
+                     },
+                     {
+                         "id":  "ARCH-02",
+                         "category":  "ARCH",
+                         "requirement":  "Reuse existing components and design conventions."
+                     },
+                     {
+                         "id":  "ARCH-03",
+                         "category":  "ARCH",
+                         "requirement":  "Avoid duplicated business rules and unnecessary abstraction."
+                     },
+                     {
+                         "id":  "ARCH-04",
+                         "category":  "ARCH",
+                         "requirement":  "Keep modules focused and testable."
+                     },
+                     {
+                         "id":  "ARCH-05",
+                         "category":  "ARCH",
+                         "requirement":  "Document decisions, contracts and data models."
+                     },
+                     {
+                         "id":  "ARCH-06",
+                         "category":  "ARCH",
+                         "requirement":  "Plan safe migration and rollback paths."
+                     },
+                     {
+                         "id":  "ARCH-07",
+                         "category":  "ARCH",
+                         "requirement":  "Support future growth without speculative complexity."
+                     },
+                     {
+                         "id":  "REG-01",
+                         "category":  "REG",
+                         "requirement":  "Inspect existing implementation before changing it."
+                     },
+                     {
+                         "id":  "REG-02",
+                         "category":  "REG",
+                         "requirement":  "Identify affected modules and dependencies."
+                     },
+                     {
+                         "id":  "REG-03",
+                         "category":  "REG",
+                         "requirement":  "Keep unrelated changes outside the approved scope."
+                     },
+                     {
+                         "id":  "REG-04",
+                         "category":  "REG",
+                         "requirement":  "Protect existing services, booking, admin and finance."
+                     },
+                     {
+                         "id":  "REG-05",
+                         "category":  "REG",
+                         "requirement":  "Do not weaken existing security rules."
+                     },
+                     {
+                         "id":  "REG-06",
+                         "category":  "REG",
+                         "requirement":  "Preserve compatibility with existing production data."
+                     },
+                     {
+                         "id":  "REG-07",
+                         "category":  "REG",
+                         "requirement":  "Verify scoped diffs and relevant regression tests."
+                     },
+                     {
+                         "id":  "QA-01",
+                         "category":  "QA",
+                         "requirement":  "Review every standard for applicability before editing."
+                     },
+                     {
+                         "id":  "QA-02",
+                         "category":  "QA",
+                         "requirement":  "Define acceptance criteria and expected evidence."
+                     },
+                     {
+                         "id":  "QA-03",
+                         "category":  "QA",
+                         "requirement":  "Run relevant unit, integration and browser tests."
+                     },
+                     {
+                         "id":  "QA-04",
+                         "category":  "QA",
+                         "requirement":  "Review actual screenshots for visual changes."
+                     },
+                     {
+                         "id":  "QA-05",
+                         "category":  "QA",
+                         "requirement":  "Test real-device ergonomics where necessary."
+                     },
+                     {
+                         "id":  "QA-06",
+                         "category":  "QA",
+                         "requirement":  "Never claim a test passed without evidence."
+                     },
+                     {
+                         "id":  "QA-07",
+                         "category":  "QA",
+                         "requirement":  "Record failures, blockers and untested requirements."
+                     },
+                     {
+                         "id":  "QA-08",
+                         "category":  "QA",
+                         "requirement":  "Block release when required checks remain unresolved."
+                     },
+                     {
+                         "id":  "QA-09",
+                         "category":  "QA",
+                         "requirement":  "Review additional improvement opportunities."
+                     }
+                 ]
+}

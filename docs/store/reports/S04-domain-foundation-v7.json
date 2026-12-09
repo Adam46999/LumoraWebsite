@@ -1,0 +1,1002 @@
+{
+  "standardVersion": "1.0.0",
+  "changeId": "S04-DOMAIN-FOUNDATION-V7",
+  "scope": "Isolated product and monetary domain logic; no live integrations",
+  "customerGoal": "Reliable prices and accurate product availability",
+  "businessGoal": "Prevent invalid catalog and monetary operations",
+  "risks": [
+    "Client-side validation is not server authorization",
+    "Supplier availability requires confirmation",
+    "No deployed database or payment integration verified",
+    "Existing uncommitted website changes must remain protected"
+  ],
+  "decisions": [
+    "Independent store domain",
+    "ILS amounts use integer minor units",
+    "Publication and availability are independent",
+    "No public ordering or database access in this change"
+  ],
+  "improvementOpportunities": [
+    "Define size, scent and attribute schemas",
+    "Normalize localized price input in the admin UI",
+    "Design secure public and private catalog collections",
+    "Design trusted order validation and inventory reservation",
+    "Verify hosting routes, browser UI and accessibility",
+    "Establish independent release enforcement"
+  ],
+  "results": [
+    {
+      "id": "UX-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Every screen has one clear primary purpose.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "UX-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Minimize unnecessary decisions, steps and typing.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "UX-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Use progressive disclosure for secondary information.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "UX-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Preserve user context, selections and navigation history.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "UX-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Provide clear feedback for every meaningful action.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "UX-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Make recovery, correction and cancellation easy.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "UX-07",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Avoid unnecessary dialogs and interruptions.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "UX-08",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Use clear, natural and concise customer-facing language.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "UI-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Respect and extend the Lumora brand identity.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "UI-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Use consistent typography, spacing and design tokens.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "UI-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Apply intentional color, contrast, borders and shadows.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "UI-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Create polished and balanced layouts.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "UI-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Maintain consistent product image presentation.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "UI-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Avoid visual clutter and excessive decoration.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "UI-07",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Design empty, loading, success and error states.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "UI-08",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Review visual quality at every supported breakpoint.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "MOB-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Design mobile layouts before desktop adaptations.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "MOB-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Target at least 44px touch areas for primary controls.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "MOB-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Prioritize comfortable thumb reach.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "MOB-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Respect device safe areas and virtual keyboards.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "MOB-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Prevent unintended horizontal overflow.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "MOB-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Keep sticky actions from obscuring content.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "MOB-07",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Preserve scroll position and natural back navigation.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "MOB-08",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Test narrow screens, zoom and orientation changes.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "CRO-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Make the next purchase action obvious.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "CRO-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Communicate product value and suitability clearly.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "CRO-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Minimize friction from discovery through checkout.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "CRO-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Show complete costs before order confirmation.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "CRO-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Reduce unnecessary registration requirements.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "CRO-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Preserve carts and recover interrupted journeys.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "CRO-07",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Offer relevant alternatives without distracting users.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "CRO-08",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Measure conversion hypotheses rather than assume success.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "PSY-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Address likely customer questions and objections.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "PSY-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Communicate genuine product benefits.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "PSY-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Use only authentic reviews and trust signals.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "PSY-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Never invent scarcity, discounts or popularity.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "PSY-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Avoid pressure, deceptive urgency and dark patterns.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "PSY-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Make delivery, returns and support understandable.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "PSY-07",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Give customers confidence and control.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "VIS-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Prioritize information by customer importance.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "VIS-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Make price and purchase actions easy to identify.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "VIS-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Distinguish primary, secondary and destructive actions.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "VIS-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Use typography, placement and spacing intentionally.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "VIS-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Avoid competing calls to action.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "VIS-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Make layouts understandable at a glance.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "MOT-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Provide meaningful pressed and active states.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "MOT-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Confirm successful actions through subtle feedback.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "MOT-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Use smooth and purposeful transitions.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "MOT-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Respect prefers-reduced-motion.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "MOT-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Avoid animation-driven layout shifts.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "MOT-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Avoid distracting or repeated attention effects.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "MOT-07",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Prefer performant transform and opacity animations.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "PERF-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Avoid unnecessary dependencies and bundle growth.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "PERF-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Optimize responsive images and loading priorities.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "PERF-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Reserve media dimensions to prevent layout shifts.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "PERF-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Avoid unnecessary renders and duplicate requests.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "PERF-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Use appropriate caching and code splitting.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "PERF-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Test slow networks and lower-powered devices.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "PERF-07",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Target LCP <= 2.5s, INP <= 200ms, CLS <= 0.1.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "PERF-08",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Distinguish lab measurements from real-user metrics.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "A11Y-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Target WCAG 2.2 AA accessibility.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "A11Y-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Use semantic elements and accessible names.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "A11Y-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Support keyboard navigation and visible focus.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "A11Y-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Ensure appropriate text and control contrast.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "A11Y-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Do not communicate state using color alone.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "A11Y-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Manage dialog focus and restore focus on close.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "A11Y-07",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Support screen readers, zoom and reduced motion.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "I18N-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Support Arabic, Hebrew and English.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "I18N-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Support RTL and LTR using logical CSS properties.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "I18N-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Translate all customer-facing states and errors.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "I18N-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Handle mixed-direction prices, phone numbers and text.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "I18N-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Check long translations and narrow layouts.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "I18N-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Use locale-aware currency and number formatting.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "EDGE-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Handle empty and unavailable data.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "EDGE-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Handle slow, failed and interrupted network requests.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "EDGE-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Handle rapid taps and repeated submissions.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "EDGE-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Handle refresh, back navigation and reopening.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "EDGE-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Handle stale prices and unavailable inventory.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "EDGE-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Handle simultaneous actions and concurrent updates.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "EDGE-07",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Preserve recoverable user input.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "EDGE-08",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Never display success before confirmed persistence.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "SEC-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Treat client input and client-calculated totals as untrusted.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "SEC-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Enforce authorization at the trusted backend boundary.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "SEC-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Use least-privilege Firestore rules.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "SEC-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Keep customer and administrative records private.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "SEC-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Never expose privileged credentials or payment secrets.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "SEC-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Validate prices, quantities, discounts and order transitions.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "SEC-07",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Use trusted payment providers without storing card details.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "SEC-08",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Consider abuse, replay, injection and unauthorized access.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "SEC-09",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Test denied access as well as allowed access.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "DATA-01",
+      "status": "PASS",
+      "evidence": "Integer minor-unit calculation and overflow tests.",
+      "reason": "",
+      "followUp": ""
+    },
+    {
+      "id": "DATA-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Prevent duplicate orders and financial records.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "DATA-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Use transactional operations where atomicity is required.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "DATA-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Preserve historical order prices and product snapshots.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "DATA-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Define valid state transitions and audit trails.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "DATA-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Handle inventory reservation and concurrent purchasing.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "DATA-07",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Define cancellation, refund and reconciliation behavior.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "COM-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Define product variants and availability clearly.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "COM-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Calculate prices, taxes, discounts and delivery consistently.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "COM-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Distinguish pending, confirmed and failed payments.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "COM-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Make order status and fulfillment understandable.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "COM-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Define cancellation, return and refund workflows.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "COM-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Review applicable commercial and consumer obligations.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "COM-07",
+      "status": "PASS",
+      "evidence": "Supplier purchasing remains unapproved; payment, tax and delivery decisions are not implemented.",
+      "reason": "",
+      "followUp": ""
+    },
+    {
+      "id": "COM-08",
+      "status": "PASS",
+      "evidence": "New modules have no service inventory or finance dependency.",
+      "reason": "",
+      "followUp": ""
+    },
+    {
+      "id": "SEO-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Use descriptive product titles and metadata.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "SEO-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Provide stable and shareable product URLs.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "SEO-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Use accurate product structured data when applicable.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "SEO-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Define indexing, canonical and multilingual behavior.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "SEO-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Avoid indexing private customer or admin pages.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "ANA-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Define measurable success criteria before implementation.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "ANA-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Track meaningful discovery and checkout funnel events.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "ANA-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Avoid duplicate analytics events.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "ANA-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Never send unnecessary personal information.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "ANA-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Respect applicable consent and privacy requirements.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "ANA-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Use real evidence before claiming conversion improvements.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "ARCH-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Separate presentation, domain logic and data access.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "ARCH-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Reuse existing components and design conventions.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "ARCH-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Avoid duplicated business rules and unnecessary abstraction.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "ARCH-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Keep modules focused and testable.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "ARCH-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Document decisions, contracts and data models.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "ARCH-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Plan safe migration and rollback paths.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "ARCH-07",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Support future growth without speculative complexity.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "REG-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Inspect existing implementation before changing it.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "REG-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Identify affected modules and dependencies.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "REG-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Keep unrelated changes outside the approved scope.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "REG-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Protect existing services, booking, admin and finance.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "REG-05",
+      "status": "PASS",
+      "evidence": "Protected Firestore rules hash verified unchanged.",
+      "reason": "",
+      "followUp": ""
+    },
+    {
+      "id": "REG-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Preserve compatibility with existing production data.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "REG-07",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Verify scoped diffs and relevant regression tests.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "QA-01",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Review every standard for applicability before editing.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "QA-02",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Define acceptance criteria and expected evidence.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "QA-03",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Run relevant unit, integration and browser tests.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "QA-04",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Review actual screenshots for visual changes.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "QA-05",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Test real-device ergonomics where necessary.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "QA-06",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Never claim a test passed without evidence.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "QA-07",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Record failures, blockers and untested requirements.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "QA-08",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Block release when required checks remain unresolved.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    },
+    {
+      "id": "QA-09",
+      "status": "NOT_TESTED",
+      "evidence": "",
+      "reason": "Criterion not fully verified within this initial domain-only scope: Review additional improvement opportunities.",
+      "followUp": "Evaluate during the applicable implementation milestone before release."
+    }
+  ]
+}

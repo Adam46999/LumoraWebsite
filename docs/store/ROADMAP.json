@@ -1,0 +1,88 @@
+{
+  "version": "1.0.0",
+  "currentPhase": "S04",
+  "phases": [
+    {
+      "id": "S01",
+      "title": "Quality framework",
+      "status": "INSTALLED",
+      "pending": [
+        "Git persistence in website",
+        "Automatic quality enforcement"
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "Business requirements",
+      "status": "DOCUMENTED_WITH_OPEN_DECISIONS"
+    },
+    {
+      "id": "S03",
+      "title": "Website architecture audit",
+      "status": "PARTIALLY_REVIEWED",
+      "pending": [
+        "Deployed hosting and Firebase verification"
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "Domain models and security architecture",
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "S05",
+      "title": "Premium mobile-first design system",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S06",
+      "title": "Product and category administration",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S07",
+      "title": "Public storefront and discovery",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S08",
+      "title": "Product details and decision support",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S09",
+      "title": "Guest cart and checkout",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S10",
+      "title": "Order management and fulfillment",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S11",
+      "title": "Promotions and retention",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S12",
+      "title": "Independent inventory and finance",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S13",
+      "title": "Notifications analytics and SEO",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S14",
+      "title": "Security usability and release verification",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S15",
+      "title": "Gradual public launch",
+      "status": "NOT_STARTED"
+    }
+  ]
+}
