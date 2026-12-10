@@ -1,9 +1,11 @@
 import React,{useState,useMemo,useEffect,useRef} from "react";
 import {
   ShoppingBag,Search,Heart,House,LayoutGrid,
-  X,Plus,Minus,ArrowUpRight,Sparkles,Check
+  X,Plus,Minus,ArrowUpRight,Sparkles,Check,ChevronDown,ArrowRight
 } from "lucide-react";
 import { labels,products } from "./previewData.js";
+import CheckoutPreview from "./CheckoutPreview.jsx";
+import {emptyCheckout} from "./checkoutModel.js";
 import {
   discoverProducts,
   availableNeeds,
@@ -19,6 +21,80 @@ import {
   sanitizeCart,sanitizeFavorites,
   loadPreviewState,savePreviewState
 } from "./previewStorage.js";
+
+
+const productDetailLabels={
+  ar:{
+    itemTotal:"مجموع هذا المنتج",
+    units:"الكمية",
+    unitPrice:"سعر القطعة",
+    viewCart:"عرض السلة",
+    saved:"تمت الإضافة للسلة"
+  },
+  he:{
+    itemTotal:"סה״כ למוצר זה",
+    units:"כמות",
+    unitPrice:"מחיר ליחידה",
+    viewCart:"הצגת הסל",
+    saved:"נוסף לסל"
+  },
+  en:{
+    itemTotal:"Item subtotal",
+    units:"Quantity",
+    unitPrice:"Unit price",
+    viewCart:"View cart",
+    saved:"Added to cart"
+  }
+};
+
+
+const compactCartLabels={
+  ar:{
+    title:"سلة المشتريات",
+    pieces:"قطع",
+    products:"منتجات",
+    unit:"للقطعة",
+    subtotal:"مجموع المنتجات",
+    delivery:"التوصيل",
+    deliveryPending:"يُحدد لاحقًا",
+    checkout:"متابعة الطلب",
+    checkoutPending:"متابعة للمعاينة فقط — لا يتم إرسال طلب حقيقي",
+    removed:"تم حذف المنتج",
+    undo:"تراجع",
+    restored:"تم استرجاع المنتج",
+    continueShopping:"متابعة التسوق"
+  },
+  he:{
+    title:"סל הקניות",
+    pieces:"יחידות",
+    products:"מוצרים",
+    unit:"ליחידה",
+    subtotal:"סכום המוצרים",
+    delivery:"משלוח",
+    deliveryPending:"ייקבע בהמשך",
+    checkout:"המשך להזמנה",
+    checkoutPending:"תצוגה מקדימה בלבד — ללא שליחת הזמנה",
+    removed:"המוצר הוסר",
+    undo:"ביטול הסרה",
+    restored:"המוצר הוחזר",
+    continueShopping:"המשך קניות"
+  },
+  en:{
+    title:"Shopping cart",
+    pieces:"items",
+    products:"products",
+    unit:"per item",
+    subtotal:"Items subtotal",
+    delivery:"Delivery",
+    deliveryPending:"Not yet calculated",
+    checkout:"Continue to checkout",
+    checkoutPending:"Preview checkout only — no order will be submitted",
+    removed:"Item removed",
+    undo:"Undo",
+    restored:"Item restored",
+    continueShopping:"Continue shopping"
+  }
+};
 
 const productIds=products.map(p=>p.id);
 
@@ -99,6 +175,7 @@ export default function StorePreview() {
   const [sort,setSort]=useState("recommended");
   const [maxPrice,setMaxPrice]=useState(null);
   const [filtersOpen,setFiltersOpen]=useState(false);
+  const [needsOpen,setNeedsOpen]=useState(false);
   const [searchOpen,setSearchOpen]=useState(false);
   const searchAreaRef=useRef(null);
   const [favorites,setFavorites]=useState(()=>
@@ -113,10 +190,19 @@ export default function StorePreview() {
     )
   );
   const [drawer,setDrawer]=useState(false);
+  const [checkoutOpen,setCheckoutOpen]=useState(false);
+  const [checkoutForm,setCheckoutForm]=useState(emptyCheckout);
+  const [removedItem,setRemovedItem]=useState(null);
   const [notice,setNotice]=useState("");
   const [detail,setDetail]=useState(null);
 
   const t=labels[lang];
+  const dt=productDetailLabels[lang];
+  const ct=compactCartLabels[lang];
+  const detailQuantity=detail?(cart[detail.id]||0):0;
+  const detailSubtotal=detail&&detailQuantity>0
+    ?lineTotal(detail.priceMinor,detailQuantity):0;
+  const dialogOpen=Boolean(drawer||detail);
 
   useEffect(()=>{
     savePreviewState(CART_KEY,cart);
@@ -161,8 +247,8 @@ export default function StorePreview() {
   ]);
 
   const suggestions=useMemo(
-    ()=>getSuggestions(products,query),
-    [query]
+    ()=>getSuggestions(visible,query),
+    [visible,query]
   );
 
   const needs=useMemo(
@@ -213,6 +299,42 @@ export default function StorePreview() {
     });
   }
 
+  function removeCartItem(id){
+    const previousQuantity=cart[id]||0;
+    if(previousQuantity<=0)return;
+
+    setRemovedItem({id,quantity:previousQuantity});
+
+    setCart(previous=>{
+      if(!previous[id])return previous;
+      const next={...previous};
+      delete next[id];
+      return next;
+    });
+  }
+
+  function changeCartQuantity(id,delta){
+    if(delta<0&&cart[id]===1){
+      removeCartItem(id);
+      return;
+    }
+
+    change(id,delta);
+  }
+
+  function undoCartRemoval(){
+    if(!removedItem)return;
+
+    const {id,quantity:previousQuantity}=removedItem;
+
+    setCart(previous=>{
+      if(previous[id])return previous;
+      return {...previous,[id]:previousQuantity};
+    });
+
+    setRemovedItem(null);
+  }
+
   function favorite(id) {
     setFavorites(old=>old.includes(id)
       ?old.filter(x=>x!==id):[...old,id]);
@@ -229,19 +351,29 @@ export default function StorePreview() {
   }
 
   function openCart() {
+    if(!dialogOpen){
+      detailTrigger.current=
+        document.activeElement instanceof HTMLElement
+          ?document.activeElement
+          :cartButton.current;
+    }
+
     setDetail(null);
     setDrawer(true);
   }
 
   function closeDialog() {
+    setCheckoutForm(emptyCheckout());
+    setCheckoutOpen(false);
     setDrawer(false);
     setDetail(null);
+    setRemovedItem(null);
   }
 
   useEffect(()=>{
     const dialog=dialogRef.current;
 
-    if(drawer||detail) {
+    if(dialogOpen&&dialog) {
       if(!dialog.open) dialog.showModal();
 
       const previous=document.body.style.overflow;
@@ -252,7 +384,23 @@ export default function StorePreview() {
         if(dialog.open) dialog.close();
       };
     }
-  },[drawer,detail]);
+  },[dialogOpen]);
+
+  useEffect(()=>{
+    if(!drawer)return;
+
+    const frame=requestAnimationFrame(()=>{
+      const dialog=dialogRef.current;
+
+      if(dialog?.open){
+        dialog.scrollTop=0;
+        dialog.querySelector(".lp-dialog-heading button:last-child")
+          ?.focus({preventScroll:true});
+      }
+    });
+
+    return ()=>cancelAnimationFrame(frame);
+  },[drawer]);
 
   function showDetails(p,event) {
     detailTrigger.current=event.currentTarget;
@@ -260,10 +408,12 @@ export default function StorePreview() {
   }
 
   function restoreFocus() {
-    if(detailTrigger.current) {
-      detailTrigger.current.focus();
-      detailTrigger.current=null;
-    } else {
+    const target=detailTrigger.current;
+    detailTrigger.current=null;
+
+    if(target?.isConnected){
+      target.focus();
+    }else{
       cartButton.current?.focus();
     }
   }
@@ -283,7 +433,10 @@ export default function StorePreview() {
             textDecoration:"underline",
             fontWeight:750
           }}
-        >{t.backToServices}</a>
+        ><ArrowRight size={15}
+            className="lp-return-icon"
+            aria-hidden="true"/>
+          {t.backToServices}</a>
       </div>
 
       <header className="lp-header">
@@ -383,11 +536,7 @@ export default function StorePreview() {
             aria-label={t.search}
             onChange={e=>{
               setQuery(e.target.value);
-              setNeed("");
-              resetFilters();
               setSearchOpen(true);
-              setOnlyFavorites(false);
-              setCategory("all");
             }}
           />
           {query&&(
@@ -434,20 +583,6 @@ export default function StorePreview() {
         )}
         </div>
 
-        <NeedSelector
-          needs={needs}
-          value={need}
-          t={t}
-          onChange={value=>{
-            setNeed(value);
-            setCategory("all");
-            setOnlyFavorites(false);
-            setQuery("");
-            setSearchOpen(false);
-            resetFilters();
-          }}
-        />
-
         <div className="lp-catalog-controls">
         <nav className="lp-categories" aria-label={t.store}>
           {["all","cleaning","fragrance"].map(c=>(
@@ -470,6 +605,41 @@ export default function StorePreview() {
             resetFilters={resetFilters}
             formatMoney={formatMoney}
           />
+        </div>
+
+        <div className="lp-needs-disclosure">
+          <button
+            type="button"
+            className="lp-needs-toggle"
+            aria-expanded={needsOpen}
+            aria-controls="lp-needs-content"
+            onClick={()=>setNeedsOpen(v=>!v)}
+          >
+            <span>{t.shopByNeed}</span>
+            {need&&(
+              <small>{t[need]}</small>
+            )}
+            <ChevronDown size={18}
+              aria-hidden="true"/>
+          </button>
+
+          <div id="lp-needs-content"
+            hidden={!needsOpen}>
+        <NeedSelector
+          needs={needs}
+          value={need}
+          t={t}
+          onChange={value=>{
+            setNeed(value);
+            setCategory("all");
+            setOnlyFavorites(false);
+            setQuery("");
+            setSearchOpen(false);
+            resetFilters();
+            setNeedsOpen(false);
+          }}
+        />
+          </div>
         </div>
 
         <section ref={catalogRef} className="lp-catalog">
@@ -572,7 +742,7 @@ export default function StorePreview() {
         </button>
       )}
 
-      <nav className="lp-bottom-nav">
+      <nav className="lp-bottom-nav" aria-label={t.store}>
         <button onClick={()=>window.scrollTo({top:0})}>
           <House size={21}/><span>{t.home}</span>
         </button>
@@ -597,81 +767,279 @@ export default function StorePreview() {
 
       <dialog
         ref={dialogRef}
-        className="lp-dialog"
+        className={"lp-dialog "+(drawer?"lp-cart-dialog":detail?"lp-product-dialog":"")}
         onCancel={e=>{e.preventDefault();closeDialog();}}
         onClose={restoreFocus}
-        aria-label={drawer?t.cart:t.product}
+        aria-label={drawer?ct.title:t.product}
         onClick={e=>{if(e.target===dialogRef.current)closeDialog();}}
       >
         <div className="lp-dialog-content">
           <div className="lp-dialog-heading">
-            <h2>{drawer?t.cart:detail?.name[lang]}</h2>
-            <button className="lp-icon" aria-label={t.close}
-              onClick={closeDialog}><X size={23}/></button>
+            <div className="lp-dialog-title-group">
+              <h2>{drawer
+                ?checkoutOpen?ct.checkout:ct.title
+                :detail?.name[lang]}</h2>
+              {drawer&&(
+                <small className="lp-cart-heading-count">
+                  {Object.keys(cart).length} {ct.products}
+                  {" · "}
+                  {quantity} {ct.pieces}
+                </small>
+              )}
+            </div>
+            <div className="lp-detail-header-actions">
+              {detail&&!drawer&&(
+                <button
+                  type="button"
+                  className="lp-icon lp-detail-favorite"
+                  aria-label={t.favorite+": "+detail.name[lang]}
+                  aria-pressed={favorites.includes(detail.id)}
+                  onClick={()=>favorite(detail.id)}
+                >
+                  <Heart size={21}
+                    fill={favorites.includes(detail.id)
+                      ?"currentColor":"none"}/>
+                </button>
+              )}
+              <button type="button"
+                className="lp-icon"
+                aria-label={t.close}
+                onClick={closeDialog}>
+                <X size={23}/>
+              </button>
+            </div>
           </div>
 
+
           {drawer?(
-            <>
-              {quantity===0&&(
-                <div className="lp-empty">
-                  <ShoppingBag size={30}/>
-                  <p>{t.cartEmpty}</p>
-                  <button className="lp-primary"
-                    onClick={closeDialog}>
-                    {t.continueShopping}
-                  </button>
-                </div>
-              )}
-              {products.filter(p=>cart[p.id]).map(p=>(
-                <div className="lp-cart-row" key={p.id}>
-                  <Pack product={p}/>
-                  <div>
-                    <strong>{p.name[lang]}</strong>
-                    <p>{formatMoney(lineTotal(p.priceMinor,cart[p.id]),lang)}</p>
-                    <div className="lp-stepper">
-                      <button aria-label={t.decrease}
-                        onClick={()=>change(p.id,-1)}><Minus size={16}/></button>
-                      <span aria-label={t.quantity}>{cart[p.id]}</span>
-                      <button aria-label={t.increase}
-                        disabled={cart[p.id]>=99}
-                        onClick={()=>change(p.id,1)}><Plus size={16}/></button>
+            checkoutOpen?(
+              <CheckoutPreview
+                lang={lang}
+                cart={cart}
+                products={products}
+                total={total}
+                formatMoney={formatMoney}
+                form={checkoutForm}
+                setForm={setCheckoutForm}
+                renderProduct={product=><Pack product={product}/>}
+                onBack={()=>setCheckoutOpen(false)}
+              />
+            ):(
+            <div className="lp-cart-v19a">
+
+              <div className="lp-cart-scroll">
+
+                {removedItem&&!cart[removedItem.id]&&(
+                  <div className="lp-cart-undo" role="status">
+                    <span>
+                      {ct.removed}
+                      {" — "}
+                      {products.find(p=>p.id===removedItem.id)
+                        ?.name[lang]}
+                    </span>
+
+                    <button type="button"
+                      onClick={undoCartRemoval}>
+                      {ct.undo}
+                    </button>
+                  </div>
+                )}
+
+                {quantity===0&&(
+                  <div className="lp-cart-empty">
+                    <div className="lp-cart-empty-icon">
+                      <ShoppingBag size={34}/>
                     </div>
-                    <button className="lp-remove"
-                      onClick={()=>change(p.id,-cart[p.id])}>{t.remove}</button>
+                    <h3>{t.cartEmpty}</h3>
+                    <button type="button"
+                      className="lp-primary"
+                      onClick={closeDialog}>
+                      {ct.continueShopping}
+                    </button>
+                  </div>
+                )}
+
+                {products.filter(p=>cart[p.id]).map(p=>(
+                  <article className="lp-cart-item"
+                    key={p.id}>
+
+                    <div className="lp-cart-thumbnail">
+                      <Pack product={p}/>
+                    </div>
+
+                    <div className="lp-cart-item-body">
+                      <div className="lp-cart-item-heading">
+                        <strong>{p.name[lang]}</strong>
+
+                        <button type="button"
+                          className="lp-cart-remove"
+                          aria-label={t.remove+": "+p.name[lang]}
+                          onClick={()=>removeCartItem(p.id)}>
+                          <X size={18}/>
+                        </button>
+                      </div>
+
+                      <div className="lp-cart-item-meta">
+                        <span dir="ltr">{p.size}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>
+                          <bdi dir="ltr">
+                            {formatMoney(p.priceMinor)}
+                          </bdi>
+                          {" "}{ct.unit}
+                        </span>
+                      </div>
+
+                      <div className="lp-cart-item-actions">
+                        <div className="lp-cart-item-quantity"
+                          role="group"
+                          aria-label={ct.title+": "+p.name[lang]}>
+                          <QuantityControl
+                            value={cart[p.id]}
+                            onChange={delta=>
+                              changeCartQuantity(p.id,delta)}
+                            t={t}
+                          />
+                        </div>
+
+                        <strong className="lp-cart-line-total"
+                          dir="ltr">
+                          {formatMoney(
+                            lineTotal(p.priceMinor,cart[p.id])
+                          )}
+                        </strong>
+                      </div>
+                    </div>
+
+                  </article>
+                ))}
+
+              </div>
+
+              {quantity>0&&(
+                <footer className="lp-cart-footer">
+
+                  <div className="lp-cart-delivery">
+                    <span>{ct.delivery}</span>
+                    <span>{ct.deliveryPending}</span>
+                  </div>
+
+                  <div className="lp-cart-grand-total"
+                    aria-live="polite">
+                    <span>{ct.subtotal}</span>
+                    <strong dir="ltr">
+                      {formatMoney(total)}
+                    </strong>
+                  </div>
+
+                  <button type="button"
+                    className="lp-cart-checkout"
+                    onClick={()=>setCheckoutOpen(true)}
+                    aria-describedby="lp-cart-checkout-status">
+                    <ShoppingBag size={20}/>
+                    {ct.checkout}
+                  </button>
+
+                  <p id="lp-cart-checkout-status"
+                    className="lp-cart-preview-status">
+                    {ct.checkoutPending}
+                  </p>
+
+                  <button type="button"
+                    className="lp-cart-continue"
+                    onClick={closeDialog}>
+                    {ct.continueShopping}
+                  </button>
+
+                </footer>
+              )}
+
+            </div>
+            )
+          ):detail?(
+            <div className="lp-detail lp-detail-v18e">
+
+              <div className="lp-detail-media">
+                <Pack product={detail}/>
+              </div>
+
+              <section className="lp-detail-info">
+                <span className="lp-detail-category">
+                  {t[detail.category]}
+                </span>
+
+                <div className="lp-detail-price-row">
+                  <div className="lp-detail-unit-price">
+                    <small>{dt.unitPrice}</small>
+                    <strong className="lp-price" dir="ltr">
+                      {formatMoney(detail.priceMinor)}
+                    </strong>
+                  </div>
+
+                  <div className="lp-detail-volume">
+                    <small>{t.sizeLabel}</small>
+                    <strong dir="ltr">{detail.size}</strong>
                   </div>
                 </div>
-              ))}
-              <div className="lp-total">
-                <span>{t.total}</span>
-                <strong>{formatMoney(total,lang)}</strong>
-              </div>
-              <p className="lp-checkout-note">{t.checkout}</p>
-            </>
-          ):detail?(
-            <div className="lp-detail">
-              <Pack product={detail}/>
-              <p className="lp-detail-description">{t.demoInfo}</p>
-              <strong className="lp-price">
-                {formatMoney(detail.priceMinor,lang)}
-              </strong>
-              <div className="lp-detail-size">
-                <span>{t.sizeLabel}</span>
-                <strong dir="ltr">{detail.size}</strong>
-              </div>
-              <div className="lp-detail-actions">
-                {cart[detail.id]>0?(
-                  <QuantityControl
-                    value={cart[detail.id]}
-                    onChange={delta=>change(detail.id,delta)}
-                    t={t}
-                  />
+
+                <p className="lp-detail-description">
+                  {t.demoInfo}
+                </p>
+              </section>
+
+              <section className="lp-detail-buy-panel">
+
+                {detailQuantity>0?(
+                  <>
+                    <div className="lp-detail-quantity-row">
+                      <span>{dt.units}</span>
+
+                      <QuantityControl
+                        value={detailQuantity}
+                        onChange={delta=>change(detail.id,delta)}
+                        t={t}
+                      />
+                    </div>
+
+                    <div className="lp-detail-subtotal"
+                      aria-live="polite">
+                      <div>
+                        <small>{dt.itemTotal}</small>
+                        <strong dir="ltr">
+                          {formatMoney(detailSubtotal)}
+                        </strong>
+                      </div>
+
+                      <span className="lp-detail-added">
+                        <Check size={16} aria-hidden="true"/>
+                        {dt.saved}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      className="lp-add lp-detail-cart-button"
+                      onClick={openCart}
+                    >
+                      <ShoppingBag size={20}/>
+                      <span>{dt.viewCart}</span>
+                    </button>
+                  </>
                 ):(
-                  <button className="lp-add"
-                    onClick={()=>add(detail.id)}>
-                    <Plus size={18}/>{t.add}
+                  <button
+                    type="button"
+                    className="lp-add lp-detail-cart-button"
+                    onClick={()=>add(detail.id)}
+                  >
+                    <Plus size={20}/>
+                    <span>{t.add}</span>
+                    <strong dir="ltr">
+                      {formatMoney(detail.priceMinor)}
+                    </strong>
                   </button>
                 )}
-              </div>
+
+              </section>
             </div>
           ):null}
         </div>

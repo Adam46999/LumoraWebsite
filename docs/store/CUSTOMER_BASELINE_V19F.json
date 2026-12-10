@@ -1,0 +1,271 @@
+{
+  "checkpoint": "V19F",
+  "createdAt": "2026-12-10T02:30:27.048Z",
+  "status": "DEVELOPMENT_BASELINE",
+  "sourceVersion": "V19D",
+  "sourceHashes": {
+    "src/store/preview/StorePreview.jsx": "8156bc5859de72891c146b915837369809c1dcfdefef1bdd9cdafb40c70715b9",
+    "src/store/preview/preview.css": "c5c704931af7a06e8860537539b12aed425ef3b457f2d4881b16d36e43d77bc4",
+    "src/store/preview/previewData.js": "9425b600b61be3353c52d29dcd2b44aacd6041d6825ee425e12f177b143011b1",
+    "src/store/preview/CheckoutPreview.jsx": "0d8ec154e9f9fc5edc4b5e2a72465c1ef318c24672510646fabe61e256222098",
+    "src/store/preview/checkoutModel.js": "3fdbb6e832c3674db45e09ddd579197f2797ba884b41702d269d7171664fba4b",
+    "tests/store/checkoutModel.test.mjs": "34ee5ede75d9fd918b4502d856d2b2b1b59feef556a501ca17f810d9364089e1"
+  },
+  "playwrightVersion": "1.65.2",
+  "regression": {
+    "passed": 110,
+    "failed": 0,
+    "executedAtCheckpoint": true
+  },
+  "browser": {
+    "evidenceSource": "V19E_REPORTED_LOCAL_RUN",
+    "rerunAtCheckpoint": false,
+    "browserVersion": "158.0.8127.108",
+    "passed": 32,
+    "failed": 0,
+    "results": [
+      {
+        "name": "responsive-shopping",
+        "width": 320,
+        "height": 844,
+        "lang": "ar",
+        "status": "PASS"
+      },
+      {
+        "name": "responsive-shopping",
+        "width": 320,
+        "height": 844,
+        "lang": "he",
+        "status": "PASS"
+      },
+      {
+        "name": "responsive-shopping",
+        "width": 320,
+        "height": 844,
+        "lang": "en",
+        "status": "PASS"
+      },
+      {
+        "name": "responsive-shopping",
+        "width": 360,
+        "height": 844,
+        "lang": "ar",
+        "status": "PASS"
+      },
+      {
+        "name": "responsive-shopping",
+        "width": 360,
+        "height": 844,
+        "lang": "he",
+        "status": "PASS"
+      },
+      {
+        "name": "responsive-shopping",
+        "width": 360,
+        "height": 844,
+        "lang": "en",
+        "status": "PASS"
+      },
+      {
+        "name": "responsive-shopping",
+        "width": 390,
+        "height": 844,
+        "lang": "ar",
+        "status": "PASS"
+      },
+      {
+        "name": "responsive-shopping",
+        "width": 390,
+        "height": 844,
+        "lang": "he",
+        "status": "PASS"
+      },
+      {
+        "name": "responsive-shopping",
+        "width": 390,
+        "height": 844,
+        "lang": "en",
+        "status": "PASS"
+      },
+      {
+        "name": "responsive-shopping",
+        "width": 430,
+        "height": 844,
+        "lang": "ar",
+        "status": "PASS"
+      },
+      {
+        "name": "responsive-shopping",
+        "width": 430,
+        "height": 844,
+        "lang": "he",
+        "status": "PASS"
+      },
+      {
+        "name": "responsive-shopping",
+        "width": 430,
+        "height": 844,
+        "lang": "en",
+        "status": "PASS"
+      },
+      {
+        "name": "responsive-shopping",
+        "width": 768,
+        "height": 900,
+        "lang": "ar",
+        "status": "PASS"
+      },
+      {
+        "name": "responsive-shopping",
+        "width": 768,
+        "height": 900,
+        "lang": "he",
+        "status": "PASS"
+      },
+      {
+        "name": "responsive-shopping",
+        "width": 768,
+        "height": 900,
+        "lang": "en",
+        "status": "PASS"
+      },
+      {
+        "name": "responsive-shopping",
+        "width": 1440,
+        "height": 900,
+        "lang": "ar",
+        "status": "PASS"
+      },
+      {
+        "name": "responsive-shopping",
+        "width": 1440,
+        "height": 900,
+        "lang": "he",
+        "status": "PASS"
+      },
+      {
+        "name": "responsive-shopping",
+        "width": 1440,
+        "height": 900,
+        "lang": "en",
+        "status": "PASS"
+      },
+      {
+        "name": "cart-and-persistence",
+        "width": 390,
+        "height": 844,
+        "lang": "ar",
+        "status": "PASS"
+      },
+      {
+        "name": "search-and-category",
+        "width": 390,
+        "height": 844,
+        "lang": "ar",
+        "status": "PASS"
+      },
+      {
+        "name": "details-and-favorites",
+        "width": 390,
+        "height": 844,
+        "lang": "ar",
+        "status": "PASS"
+      },
+      {
+        "name": "checkout-complete-journey",
+        "width": 390,
+        "height": 844,
+        "lang": "ar",
+        "status": "PASS"
+      },
+      {
+        "name": "cart-and-persistence",
+        "width": 390,
+        "height": 844,
+        "lang": "he",
+        "status": "PASS"
+      },
+      {
+        "name": "search-and-category",
+        "width": 390,
+        "height": 844,
+        "lang": "he",
+        "status": "PASS"
+      },
+      {
+        "name": "details-and-favorites",
+        "width": 390,
+        "height": 844,
+        "lang": "he",
+        "status": "PASS"
+      },
+      {
+        "name": "checkout-complete-journey",
+        "width": 390,
+        "height": 844,
+        "lang": "he",
+        "status": "PASS"
+      },
+      {
+        "name": "cart-and-persistence",
+        "width": 390,
+        "height": 844,
+        "lang": "en",
+        "status": "PASS"
+      },
+      {
+        "name": "search-and-category",
+        "width": 390,
+        "height": 844,
+        "lang": "en",
+        "status": "PASS"
+      },
+      {
+        "name": "details-and-favorites",
+        "width": 390,
+        "height": 844,
+        "lang": "en",
+        "status": "PASS"
+      },
+      {
+        "name": "checkout-complete-journey",
+        "width": 390,
+        "height": 844,
+        "lang": "en",
+        "status": "PASS"
+      },
+      {
+        "name": "short-viewport-checkout",
+        "width": 390,
+        "height": 440,
+        "lang": "ar",
+        "status": "PASS"
+      },
+      {
+        "name": "short-viewport-checkout",
+        "width": 390,
+        "height": 550,
+        "lang": "ar",
+        "status": "PASS"
+      }
+    ]
+  },
+  "builds": {
+    "storePreview": "PASS",
+    "website": "PASS",
+    "productionPreviewExclusion": "PASS"
+  },
+  "pending": [
+    "REPEAT_BROWSER_RUN_FROM_PERSISTED_LAUNCHER",
+    "REAL_MOBILE_KEYBOARD",
+    "HUMAN_CUSTOMER_UX_ACCEPTANCE",
+    "FULL_ACCESSIBILITY_VALIDATION",
+    "REAL_PRODUCT_CATALOG",
+    "DELIVERY_POLICY",
+    "COMMERCIAL_BACKEND",
+    "ADMIN_AUTHORIZATION",
+    "LIVE_ORDER_SECURITY",
+    "END_TO_END_COMMERCIAL_ACCEPTANCE"
+  ],
+  "releaseApproved": false
+}
