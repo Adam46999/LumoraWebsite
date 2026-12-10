@@ -1,3 +1,4 @@
+import "./visualHarmony.css";
 import {
   SignatureCategories,
   SignatureSubcategories
