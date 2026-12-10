@@ -7,19 +7,19 @@ const copy = {
     title:"تسوّق مع Lumora",
     subtitle:"منتجات التنظيف والمعطرات",
     action:"تسوّق المنتجات",
-    preview:"معاينة محلية"
+    preview:"متجر تجريبي"
   },
   he:{
     title:"קניות עם Lumora",
     subtitle:"מוצרי ניקוי ובישום",
     action:"למוצרים",
-    preview:"תצוגה מקומית"
+    preview:"חנות בתצוגה מקדימה"
   },
   en:{
     title:"Shop with Lumora",
     subtitle:"Cleaning products and fragrances",
     action:"Shop products",
-    preview:"Local preview"
+    preview:"Store preview"
   }
 };
 

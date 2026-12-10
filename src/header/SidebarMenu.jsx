@@ -402,6 +402,29 @@ export default function SidebarMenu({
             "
           >
             <nav aria-label={text.menuTitle} className="space-y-2">
+
+        <a
+          data-lumora-store-entry="sidebar"
+          href={"/store-preview.html?lang="+encodeURIComponent(lang)}
+          className="flex min-h-[48px] w-full items-center gap-3 rounded-xl bg-[#AEDD39] px-4 py-3 text-sm font-extrabold text-[#11152f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M6 3h12l3 4v14H3V7z"/>
+            <path d="M3 7h18M9 10a3 3 0 0 0 6 0"/>
+          </svg>
+          {lang==="he"?"החנות":lang==="en"?"Store":"المتجر"}
+        </a>
+
               {navItems.map((item) => {
                 const hasSubItems =
                   Array.isArray(item.subItems) && item.subItems.length > 0;

@@ -41,7 +41,7 @@ export default function Header({ scrollToSection }) {
   const isRTL = lang === "ar" || lang === "he";
 
   // LUMORA_STORE_NAV_V16D
-  const storeEnabled = import.meta.env.DEV;
+  const storeEnabled = true;
 
   const storeLabel =
     lang === "he" ? "החנות" :
@@ -754,13 +754,13 @@ export default function Header({ scrollToSection }) {
                   aria-label={storeLabel}
                   title={storeLabel}
                   onClick={closeDropdowns}
-                  className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#AEDD39]/40 bg-[#AEDD39]/10 px-2.5 text-xs font-extrabold text-[#D8F58B] transition-colors hover:bg-[#AEDD39]/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#AEDD39]"
+                  className="inline-flex min-h-[46px] min-w-[46px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl bg-[#AEDD39] px-1.5 py-1 text-[#11152f] transition-colors hover:bg-[#c3eb64] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
                 >
                   <ShoppingBag
                     aria-hidden="true"
                     className="h-[19px] w-[19px] shrink-0"
                   />
-                  <span className="hidden min-[390px]:inline sm:hidden md:inline">
+                  <span className="whitespace-nowrap text-[10px] font-black leading-tight">
                     {storeLabel}
                   </span>
                 </a>

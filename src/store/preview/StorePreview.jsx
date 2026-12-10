@@ -113,11 +113,10 @@ const compactCartLabels={
   }
 };
 
-const variantPreviewEnabled=
-
-  new URLSearchParams(
-    window.location.search
-  ).get("variants")==="1";
+const variantPreviewEnabled =
+  import.meta.env.PROD ||
+  new URLSearchParams(window.location.search)
+    .get("variants")==="1";
 
 const products=variantPreviewEnabled
   ?[...demoProducts,...variantPreviewLines]
@@ -129,13 +128,9 @@ const browsingProducts=variantPreviewEnabled
 
 const productIds=products.map(p=>p.id);
 
-const activeCartKey=variantPreviewEnabled
-  ?CART_KEY+".variant-preview"
-  :CART_KEY;
+const activeCartKey=(variantPreviewEnabled && !import.meta.env.PROD) ? CART_KEY+".variant-preview" : CART_KEY;
 
-const activeFavoritesKey=variantPreviewEnabled
-  ?FAVORITES_KEY+".variant-preview"
-  :FAVORITES_KEY;
+const activeFavoritesKey=(variantPreviewEnabled && !import.meta.env.PROD) ? FAVORITES_KEY+".variant-preview" : FAVORITES_KEY;
 
 function formatMoney(minor){
   return new Intl.NumberFormat("en-IL",{
