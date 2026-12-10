@@ -1,13 +1,13 @@
 import {discoveryMeta} from "./discovery.js";
 import React,{useEffect,useRef} from "react";
 import {
-  Armchair,Layers,Flower2,SlidersHorizontal,
+  Armchair,Sparkles,Flower2,SlidersHorizontal,
   Check,X
 } from "lucide-react";
 
 const needsConfig={
   fabrics:{Icon:Armchair,tone:"fabric"},
-  surfaces:{Icon:Layers,tone:"surface"},
+  surfaces:{Icon:Sparkles,tone:"surface"},
   homeFragrance:{Icon:Flower2,tone:"fragrance"}
 };
 
@@ -32,6 +32,39 @@ const smartNeedCopy={
     many:"products"
   }
 };
+
+
+const mobileNeedNames={
+  ar:{
+    fabrics:"تنظيف الأقمشة",
+    surfaces:"تنظيف البيت",
+    homeFragrance:"روائح للبيت"
+  },
+  he:{
+    fabrics:"ניקוי בדים",
+    surfaces:"ניקיון הבית",
+    homeFragrance:"ניחוחות לבית"
+  },
+  en:{
+    fabrics:"Fabric cleaning",
+    surfaces:"Home cleaning",
+    homeFragrance:"Home fragrances"
+  }
+};
+
+function needCountText(count,lang,copy){
+  if(lang==="ar"){
+    const number=new Intl.NumberFormat("ar").format(count);
+
+    if(count===1)return "منتج واحد";
+    if(count===2)return "منتجان";
+    if(count>=3&&count<=10)return number+" منتجات";
+
+    return number+" منتج";
+  }
+
+  return count+" "+(count===1?copy.one:copy.many);
+}
 
 export function NeedSelector({
   needs,value,onChange,t,products,lang
@@ -97,14 +130,13 @@ export function NeedSelector({
               )}
             >
               <span className="lp-smart-need-icon">
-                <Icon size={23} aria-hidden="true"/>
+                <Icon size={24} strokeWidth={1.8} aria-hidden="true"/>
               </span>
 
               <span className="lp-smart-need-copy">
-                <strong>{t[key]}</strong>
+                <strong>{(mobileNeedNames[lang]||mobileNeedNames.ar)[key]||t[key]}</strong>
                 <small>
-                  {count} {count===1
-                    ?copy.one:copy.many}
+                  {needCountText(count,lang,copy)}
                 </small>
               </span>
 
