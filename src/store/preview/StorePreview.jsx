@@ -861,7 +861,7 @@ export default function StorePreview() {
         onClick={e=>{if(e.target===dialogRef.current)closeDialog();}}
       >
         <div className="lp-dialog-content">
-          <div className="lp-dialog-heading">
+          <div className={"lp-dialog-heading "+(detail&&!drawer?"lp-product-heading-v21b":"")}>
             <div className="lp-dialog-title-group">
               <h2>{drawer
                 ?checkoutOpen?ct.checkout:ct.title
@@ -874,11 +874,10 @@ export default function StorePreview() {
                 </small>
               )}
             </div>
-            <div className="lp-detail-header-actions">
-              {detail&&!drawer&&(
+            {detail&&!drawer&&(
                 <button
                   type="button"
-                  className="lp-icon lp-detail-favorite"
+                  className="lp-icon lp-detail-favorite lp-product-header-button"
                   aria-label={t.favorite+": "+detail.name[lang]}
                   aria-pressed={favorites.includes(detail.parentId?variantPreviewCard.id:detail.id)}
                   onClick={()=>favorite(detail.id)}
@@ -888,8 +887,9 @@ export default function StorePreview() {
                       ?"currentColor":"none"}/>
                 </button>
               )}
+            <div className="lp-detail-header-actions">
               <button type="button"
-                className="lp-icon"
+                className={"lp-icon "+(detail&&!drawer?"lp-product-close lp-product-header-button":"")}
                 aria-label={t.close}
                 onClick={closeDialog}>
                 <X size={23}/>
