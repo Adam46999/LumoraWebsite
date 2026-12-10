@@ -745,22 +745,28 @@ export default function Header({ scrollToSection }) {
             </div>
 
             {/* Mobile actions */}
-            <div className="flex items-center gap-1.5 lg:hidden">
+            <div className="flex shrink-0 items-center gap-0.5 min-[390px]:gap-1 lg:hidden">
 
               {storeEnabled && (
                 <a
                   href={storeHref}
-                  data-lumora-store-entry="mobile"
+                  data-lumora-store-entry="mobile" data-lumora-design="LUMORA_V21E_PREMIUM_HEADER"
                   aria-label={storeLabel}
                   title={storeLabel}
                   onClick={closeDropdowns}
-                  className="inline-flex min-h-[46px] min-w-[46px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl bg-[#AEDD39] px-1.5 py-1 text-[#11152f] transition-colors hover:bg-[#c3eb64] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
+                  className="relative inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1 min-[375px]:gap-1.5 whitespace-nowrap rounded-[13px] border border-[#748449] bg-gradient-to-b from-[#35442B] to-[#202C1E] px-2 min-[390px]:px-2.5 text-[11px] min-[390px]:text-xs font-extrabold text-[#E9F5D3] shadow-[inset_0_1px_0_rgba(255,255,255,0.09),0_3px_10px_rgba(0,0,0,0.16)] transition-colors duration-150 hover:border-[#AEDD39] hover:from-[#425532] active:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#AEDD39] motion-reduce:transition-none"
                 >
-                  <ShoppingBag
+                  <span
                     aria-hidden="true"
-                    className="h-[19px] w-[19px] shrink-0"
-                  />
-                  <span className="whitespace-nowrap text-[10px] font-black leading-tight">
+                    className="flex h-[23px] w-[23px] shrink-0 items-center justify-center rounded-[7px] bg-[#AEDD39]/10 text-[#CBE991]"
+                  >
+                    <ShoppingBag
+                      aria-hidden="true"
+                      strokeWidth={1.9}
+                      className="h-[16px] w-[16px]"
+                    />
+                  </span>
+                  <span className="hidden leading-none min-[360px]:inline">
                     {storeLabel}
                   </span>
                 </a>
