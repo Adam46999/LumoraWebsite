@@ -150,13 +150,13 @@ function QuantityControl({value,onChange,t,limit=99}){
       role="group" aria-label={t.quantity}>
       <button
         type="button"
-        aria-label={t.decrease}
+        className="lp-quantity-minus" aria-label={t.decrease}
         onClick={()=>onChange(-1)}
       ><Minus size={17}/></button>
-      <strong dir="ltr">{value}</strong>
+      <strong className="lp-quantity-value" dir="ltr" aria-live="polite" aria-atomic="true">{value}</strong>
       <button
         type="button"
-        aria-label={t.increase}
+        className="lp-quantity-plus" aria-label={t.increase}
         disabled={value>=limit}
         onClick={()=>onChange(1)}
       ><Plus size={17}/></button>
@@ -794,9 +794,13 @@ export default function StorePreview() {
                             onChange={delta=>change(p.id,delta)}
                             t={t}
                           />
-                          <span className="lp-in-cart">
-                            <Check size={13}/>{t.inCart}
-                          </span>
+                          <span className="lp-in-cart lp-line-feedback-v21c"
+        aria-live="polite" aria-atomic="true">
+      <Check size={13} aria-hidden="true"/>
+      <bdi dir="ltr">
+        {formatMoney(lineTotal(p.priceMinor,cart[p.id]))}
+      </bdi>
+    </span>
                         </>
                       ):(
                         <button className="lp-add"
@@ -816,16 +820,21 @@ export default function StorePreview() {
 
       {quantity>0&&(
         <button
-          className="lp-cart-summary"
+          type="button"
+          className="lp-cart-summary lp-cart-pill-v21c"
           onClick={openCart}
-          aria-label={t.viewCart}
+          aria-label={t.viewCart+": "+quantity+" "+t.count+" - "+formatMoney(total)}
         >
-          <ShoppingBag size={21}/>
-          <span>
-            <strong>{t.viewCart}</strong>
-            <small>{quantity} {t.count}</small>
+          <ShoppingBag size={20} aria-hidden="true"/>
+          <span className="lp-cart-pill-values" dir="ltr">
+            <strong className="lp-cart-pill-count">
+              {quantity}
+            </strong>
+            <i aria-hidden="true"/>
+            <b className="lp-cart-pill-total" dir="ltr">
+              {formatMoney(total)}
+            </b>
           </span>
-          <b dir="ltr">{formatMoney(total)}</b>
         </button>
       )}
 
