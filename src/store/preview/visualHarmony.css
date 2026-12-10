@@ -1,16 +1,8 @@
-/* ==============================================
-   LUMORA V23A - Premium Visual Harmony
-   Scoped visual refinement only.
-   Cart and quantity controls intentionally excluded.
-   ============================================== */
+/* LUMORA V23B - Header only.
+   Original catalog appearance restored. */
 
-.lp-app {
-  --vh-ink: #171b2c;
-  --vh-green: #24573d;
-  --vh-muted: #59675d;
-  --vh-border: #dfe5dd;
+.lp-app .lp-header {
   --vh-radius-control: 12px;
-  --vh-radius-card: 18px;
   --vh-touch: 44px;
   --vh-transition: 150ms;
 }
@@ -131,125 +123,7 @@
   color: #ffffff;
 }
 
-/* Catalog cards only */
 
-.lp-app .lp-products > .lp-product {
-  box-sizing: border-box;
-  min-width: 0;
-  border-radius: var(--vh-radius-card);
-  border: 1px solid var(--vh-border);
-  background: #ffffff;
-  box-shadow: 0 2px 7px rgb(23 40 28 / 4%);
-}
-
-.lp-app .lp-products .lp-product-media {
-  min-width: 0;
-  border-radius: 14px;
-}
-
-.lp-app .lp-products .lp-product-copy {
-  box-sizing: border-box;
-  min-width: 0;
-  padding: 12px 10px 10px;
-  gap: 7px;
-}
-
-.lp-app .lp-products .lp-product-category {
-  display: block;
-  color: var(--vh-muted);
-  font-size: 11px;
-  line-height: 1.4;
-  font-weight: 600;
-  margin: 0;
-}
-
-.lp-app .lp-products .lp-product-name {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  min-height: 44px;
-  margin: 0;
-  padding: 0;
-  text-align: start;
-  color: var(--vh-ink);
-  font-family: inherit;
-  font-size: 15px;
-  line-height: 1.45;
-  font-weight: 750;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-
-.lp-app .lp-products .lp-product-copy > small {
-  display: block;
-  color: var(--vh-muted);
-  font-size: 12px;
-  line-height: 1.4;
-  font-weight: 500;
-  margin: 0;
-}
-
-.lp-app .lp-products .lp-product-copy > .lp-price {
-  color: var(--vh-ink);
-  font-size: clamp(19px, 5vw, 25px);
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -.025em;
-  font-variant-numeric: tabular-nums;
-  margin-block: 2px 4px;
-}
-
-/* Product favorite - smaller visual footprint,
-   full-sized touch area */
-
-.lp-app .lp-products button.lp-heart.lp-icon {
-  box-sizing: border-box;
-  display: grid;
-  place-items: center;
-  width: var(--vh-touch);
-  height: var(--vh-touch);
-  min-width: var(--vh-touch);
-  min-height: var(--vh-touch);
-  padding: 0;
-  border-radius: var(--vh-radius-control);
-  background: #ffffff;
-  color: #243b2e;
-  border: 1px solid rgb(36 87 61 / 10%);
-  box-shadow: 0 2px 8px rgb(23 40 28 / 6%);
-  transition:
-    color var(--vh-transition) ease,
-    background-color var(--vh-transition) ease,
-    border-color var(--vh-transition) ease;
-}
-
-.lp-app .lp-products button.lp-heart.lp-icon svg {
-  width: 20px;
-  height: 20px;
-  stroke-width: 1.8;
-}
-
-.lp-app .lp-products button.lp-heart.lp-icon[aria-pressed="true"] {
-  background: #edf3e9;
-  border-color: #a5bda9;
-  color: var(--vh-green);
-}
-
-/* Product list heading */
-
-.lp-app .lp-catalog .lp-section-heading h2 {
-  font-size: clamp(20px, 4.6vw, 26px);
-  font-weight: 800;
-  line-height: 1.3;
-  color: var(--vh-ink);
-}
-
-.lp-app .lp-catalog .lp-section-heading > span {
-  font-size: 12px;
-  line-height: 1.4;
-  color: var(--vh-muted);
-}
-
-/* Accessibility */
 
 .lp-app .lp-header-actions > select:focus-visible,
 .lp-app .lp-header-actions > button.lp-icon:not(.lp-cart-icon):focus-visible {
@@ -257,14 +131,7 @@
   outline-offset: 2px;
 }
 
-.lp-app .lp-products button.lp-heart.lp-icon:focus-visible,
-.lp-app .lp-products button.lp-product-name:focus-visible {
-  outline: 2px solid var(--vh-green);
-  outline-offset: 2px;
-}
-
-.lp-app .lp-header-actions > button.lp-icon:not(.lp-cart-icon):active,
-.lp-app .lp-products button.lp-heart.lp-icon:active {
+.lp-app .lp-header-actions > button.lp-icon:not(.lp-cart-icon):active {
   opacity: .78;
 }
 
@@ -272,13 +139,7 @@
   .lp-app .lp-header-actions > button.lp-icon:not(.lp-cart-icon):hover {
     border-color: rgb(185 222 101 / 45%);
   }
-
-  .lp-app .lp-products button.lp-heart.lp-icon:hover {
-    border-color: #83a58c;
-  }
 }
-
-/* Narrow phones */
 
 @media (max-width: 420px) {
   .lp-app .lp-header .lp-header-inner {
@@ -331,14 +192,6 @@
     font-size: 12px;
     padding-inline: 4px;
   }
-
-  .lp-app .lp-products .lp-product-copy {
-    padding-inline: 8px;
-  }
-
-  .lp-app .lp-products .lp-product-name {
-    font-size: 14px;
-  }
 }
 
 @media (min-width: 768px) {
@@ -350,19 +203,10 @@
   .lp-app .lp-header .lp-brand-wordmark strong {
     font-size: 18px;
   }
-
-  .lp-app .lp-products .lp-product-copy {
-    padding: 14px;
-  }
-
-  .lp-app .lp-products .lp-product-name {
-    font-size: 16px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lp-app .lp-header-actions > button.lp-icon:not(.lp-cart-icon),
-  .lp-app .lp-products button.lp-heart.lp-icon {
+  .lp-app .lp-header-actions > button.lp-icon:not(.lp-cart-icon) {
     transition: none;
   }
 }
