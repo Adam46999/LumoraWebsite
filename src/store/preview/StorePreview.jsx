@@ -1,3 +1,8 @@
+import {
+  SignatureCategories,
+  SignatureSubcategories
+} from "./SignatureCategories.jsx";
+
 import React,{useState,useMemo,useEffect,useRef} from "react";
 import {
   ShoppingBag,Search,Heart,House,LayoutGrid,
@@ -29,7 +34,6 @@ import {
   getSuggestions
 } from "./discovery.js";
 import {
-  NeedSelector,
   FilterControls
 } from "./DiscoveryControls.jsx";
 import { lineTotal,sumMinor } from "../domain/money.js";
@@ -667,16 +671,20 @@ export default function StorePreview() {
         )}
         </div>
 
-        <div className="lp-catalog-controls">
-        <nav className="lp-categories" aria-label={t.store}>
-          {["all","cleaning","fragrance"].map(c=>(
-            <button
-              key={c}
-              aria-pressed={category===c&&!onlyFavorites}
-              onClick={()=>browse(c)}
-            >{t[c]}</button>
-          ))}
-        </nav>
+        <div className="lp-catalog-controls lp-signature-catalog-controls">
+        <SignatureCategories
+          products={products}
+          category={category}
+          onlyFavorites={onlyFavorites}
+          t={t}
+          lang={lang}
+          onChange={next=>{
+            setCategory(next);
+            setNeed("");
+            setOnlyFavorites(false);
+            setSearchOpen(false);
+          }}
+        />
 
           <FilterControls
             t={t}
@@ -691,18 +699,15 @@ export default function StorePreview() {
           />
         </div>
 
-        <NeedSelector
-          needs={needs}
+        <SignatureSubcategories
+          products={products}
+          category={category}
           value={need}
+          onlyFavorites={onlyFavorites}
           t={t}
-          products={browsingProducts}
           lang={lang}
-          onChange={value=>{
-            setNeed(value);
-            if(value){
-              setCategory("all");
-              setOnlyFavorites(false);
-            }
+          onChange={next=>{
+            setNeed(next);
             setSearchOpen(false);
           }}
         />

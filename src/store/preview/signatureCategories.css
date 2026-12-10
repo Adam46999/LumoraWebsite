@@ -1,0 +1,228 @@
+/* LUMORA V22 - Signature adaptive discovery */
+
+.lp-signature-catalog-controls {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px !important;
+  min-width: 0;
+  margin-block: 12px 0 !important;
+}
+
+.lp-signature-categories {
+  --signature-green: #24573d;
+  display: flex;
+  align-items: stretch;
+  gap: 7px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  padding: 3px;
+  scroll-padding-inline: 3px;
+}
+
+.lp-signature-category {
+  box-sizing: border-box;
+  appearance: none;
+  position: relative;
+  flex: 1 0 auto;
+  min-width: 76px;
+  min-height: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid #dfe6dc;
+  border-radius: 14px;
+  background: #fff;
+  color: #315441;
+  padding: 8px 10px;
+  cursor: pointer;
+  font: inherit;
+  text-align: center;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.lp-signature-category-icon {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: #eaf0e5;
+  color: #285c40;
+}
+
+.lp-signature-category[data-category="fragrance"]
+.lp-signature-category-icon {
+  background: #f0e9f2;
+  color: #765482;
+}
+
+.lp-signature-category-label {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.lp-signature-category[aria-pressed="true"] {
+  color: #fff;
+  background: #24573d;
+  border-color: #24573d;
+  box-shadow: 0 3px 8px rgb(36 87 61 / 12%);
+}
+
+.lp-signature-category[aria-pressed="true"]
+.lp-signature-category-icon {
+  background: rgb(255 255 255 / 13%);
+  color: #eff6e9;
+}
+
+.lp-signature-categories[data-category-count="2"]
+.lp-signature-category,
+.lp-signature-categories[data-category-count="3"]
+.lp-signature-category {
+  flex: 1 1 0;
+}
+
+.lp-signature-subcategories {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  padding: 3px 4px;
+  margin-block: 3px 7px;
+  border-bottom: 1px solid #dfe6dc;
+}
+
+.lp-signature-subcategory {
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 7px 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #57665b;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: nowrap;
+  transition: color 150ms ease;
+}
+
+.lp-signature-subcategory::after {
+  content: "";
+  position: absolute;
+  inset-inline: 8px;
+  bottom: 2px;
+  height: 3px;
+  border-radius: 10px;
+  background: transparent;
+}
+
+.lp-signature-subcategory[aria-pressed="true"] {
+  color: #24573d;
+  font-weight: 750;
+  background: #edf2e9;
+}
+
+.lp-signature-subcategory[aria-pressed="true"]::after {
+  background: #24573d;
+}
+
+.lp-signature-category:focus-visible,
+.lp-signature-subcategory:focus-visible {
+  outline: 2px solid #24573d;
+  outline-offset: 2px;
+}
+
+.lp-signature-category:active,
+.lp-signature-subcategory:active {
+  filter: brightness(.96);
+}
+
+@media (hover: hover) {
+  .lp-signature-category[aria-pressed="false"]:hover {
+    border-color: #8da995;
+    background: #f1f5ee;
+  }
+
+  .lp-signature-subcategory:hover {
+    color: #24573d;
+  }
+}
+
+@media (max-width: 600px) {
+  .lp-signature-catalog-controls {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px !important;
+  }
+
+  .lp-signature-category {
+    min-width: 65px;
+    min-height: 68px;
+    padding: 7px 5px;
+  }
+
+  .lp-signature-category-label {
+    font-size: 11px;
+  }
+
+  .lp-signature-category-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .lp-signature-subcategories {
+    gap: 8px;
+    margin-block-start: 0;
+  }
+}
+
+@media (min-width: 900px) {
+  .lp-signature-categories {
+    justify-content: flex-start;
+  }
+
+  .lp-signature-category,
+  .lp-signature-categories[data-category-count="2"]
+  .lp-signature-category,
+  .lp-signature-categories[data-category-count="3"]
+  .lp-signature-category {
+    flex: 0 0 auto;
+    flex-direction: row;
+    min-width: 110px;
+    min-height: 50px;
+    padding: 7px 14px;
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-signature-category,
+  .lp-signature-subcategory {
+    transition: none;
+    scroll-behavior: auto;
+  }
+}
