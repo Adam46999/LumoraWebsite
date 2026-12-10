@@ -1,0 +1,9 @@
+﻿PASS | Partial payment debt | actual=20000 | expected=20000
+PASS | Partial payment receipts | actual=30000 | expected=30000
+PASS | Later payment settlement | actual=0 | expected=0
+PASS | Combined customer receipts | actual=50000 | expected=50000
+PASS | Wallet cash movement | actual=93000 | expected=93000
+PASS | Accrual profit example | actual=38000 | expected=38000
+PASS | Equal partner allocation | actual=38000 | expected=38000
+PASS | Overpayment rejection example | actual=0 | expected=0
+PASS | Duplicate identifier detection | actual=1 | expected=1

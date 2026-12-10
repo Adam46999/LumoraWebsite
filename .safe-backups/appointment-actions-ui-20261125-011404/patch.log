@@ -1,0 +1,38 @@
+C:\vite-react-tailwind-ready\vite-react-tailwind-ready\node_modules\esbuild\lib\main.js:2302
+      throw reject;
+      ^
+
+Error: Transform failed with 1 error:
+WorkCalendar.jsx:1086:15: ERROR: Expected "=>" but found "="
+    at failureErrorWithLog (C:\vite-react-tailwind-ready\vite-react-tailwind-ready\node_modules\esbuild\lib\main.js:1649:15)
+    at C:\vite-react-tailwind-ready\vite-react-tailwind-ready\node_modules\esbuild\lib\main.js:847:29
+    at responseCallbacks.<computed> (C:\vite-react-tailwind-ready\vite-react-tailwind-ready\node_modules\esbuild\lib\main.js:703:9)
+    at handleIncomingPacket (C:\vite-react-tailwind-ready\vite-react-tailwind-ready\node_modules\esbuild\lib\main.js:762:9)
+    at Socket.readFromStdout (C:\vite-react-tailwind-ready\vite-react-tailwind-ready\node_modules\esbuild\lib\main.js:679:7)
+    at Socket.emit (node:events:518:28)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+    at Readable.push (node:internal/streams/readable:392:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+  errors: [
+    {
+      detail: undefined,
+      id: '',
+      location: {
+        column: 15,
+        file: 'WorkCalendar.jsx',
+        length: 1,
+        line: 1086,
+        lineText: '    onClick={()= data-action="postpone"><span className="wc-manage-choice-icon"><svg aria-hidden="true" viewBox="0 0 24 24"',
+        namespace: '',
+        suggestion: '=>'
+      },
+      notes: [],
+      pluginName: '',
+      text: 'Expected "=>" but found "="'
+    }
+  ],
+  warnings: []
+}
+
+Node.js v22.17.0

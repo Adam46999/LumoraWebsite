@@ -1,0 +1,634 @@
+﻿
+### Atomic checkout
+FILE: src/components/admin/WorkCalendar.jsx
+MATCH LINE: 3
+    1: import { createPortal } from "react-dom";
+    2: import React, { useEffect, useMemo, useRef, useState } from "react";
+    3: import { collection, doc, onSnapshot, runTransaction } from "firebase/firestore";
+    4: import { auth, db } from "../../firebase";
+    5: import "./WorkCalendar.css";
+    6: 
+    7: const services = ["كنب", "فرشات", "كراسي سفرة", "موكيت", "سجاد", "برادي"];
+    8: const towns = ["נצרת", "חיפה", "עכו", "כפר קאסם", "עין מאהל", "נוף הגליל", "מוקייבלה", "סולם"];
+
+### Atomic checkout
+FILE: src/components/admin/WorkCalendar.jsx
+MATCH LINE: 324
+  321:     setFeedback("");
+  322:     try {
+  323:       const ref = doc(db,"lumora_calendar",uid,"settings","towns");
+  324:       await runTransaction(db,async tx=>{
+  325:         const snapshot = await tx.get(ref);
+  326:         const list = snapshot.exists() ? snapshot.data().names : towns;
+  327:         if (!Array.isArray(list)) throw Error("تعذّر قراءة قائمة البلاد.");
+  328:         if (oldName !== null && !list.includes(oldName))
+  329:           throw Error("القائمة تغيّرت من جهاز ثاني. اختار البلد من جديد.");
+
+### Atomic checkout
+FILE: src/components/admin/WorkCalendar.jsx
+MATCH LINE: 612
+  609:     act(async () => {
+  610:       const r = validate(form);
+  611:       const ref = refFor(r.id);
+  612:       await runTransaction(db,async tx => {
+  613:         const old = (await tx.get(ref)).data();
+  614:         if (r.rev) check(old,r);
+  615:         else if (old) throw Error("الموعد محفوظ. ارجع للجدول.");
+  616:         tx.set(ref,{...r,rev:r.rev+1,updatedAt:Date.now()});
+  617:       });
+
+### Atomic checkout
+FILE: src/components/admin/WorkCalendar.jsx
+MATCH LINE: 629
+  626: 
+  627:     act(async () => {
+  628:       const ref = refFor(r.id);
+  629:       await runTransaction(db, async tx => {
+  630:         const snapshot = await tx.get(ref);
+  631:         if (!snapshot.exists()) throw Error("الموعد انحذف من قبل.");
+  632:         const current = snapshot.data();
+  633:         if (current.status !== "cancelled" || current.rev !== r.rev)
+  634:           throw Error("حالة الموعد تغيّرت. راجع الموعد قبل الحذف.");
+
+### Atomic checkout
+FILE: src/components/admin/WorkCalendar.jsx
+MATCH LINE: 649
+  646: 
+  647:     act(async()=>{
+  648:       const ref=refFor(r.id);
+  649:       await runTransaction(db,async tx=>{
+  650:         const old=(await tx.get(ref)).data();
+  651:         if (!old || old.status!=="cancelled" || old.rev!==r.rev)
+  652:           throw Error("الموعد تغيّر. راجع حالته بالجدول.");
+  653:         tx.update(ref,{status:"booked",rev:old.rev+1,updatedAt:Date.now()});
+  654:       });
+
+### Atomic checkout
+FILE: src/components/admin/WorkCalendar.jsx
+MATCH LINE: 663
+  660:     if (!window.confirm("تأكيد إلغاء موعد " + jobName(r) + "؟ رح يضل ظاهر بالسجل.")) return;
+  661:     act(async () => {
+  662:       const ref=refFor(r.id);
+  663:       await runTransaction(db,async tx => {
+  664:         check((await tx.get(ref)).data(),r);
+  665:         tx.update(ref,{status:"cancelled",rev:r.rev+1,updatedAt:Date.now()});
+  666:       });
+  667:     } ,{kind:"cancelled",name:jobName(r),date:r.date,time:timeLabel(r)});
+  668:   }
+
+### Atomic checkout
+FILE: src/components/admin/WorkCalendar.jsx
+MATCH LINE: 678
+  675:         throw Error("تاريخ القبض لازم يكون بين يوم الشغل واليوم.");
+  676:       const ref=refFor(r.id), entryId="visit-"+r.id;
+  677:       const entry=doc(db,"lumora_finance",uid,"entries",entryId);
+  678:       await runTransaction(db,async tx => {
+  679:         const old=(await tx.get(ref)).data(), existing=(await tx.get(entry)).exists();
+  680:         if (old?.status==="done" && old.entryId===entryId && existing) return;
+  681:         check(old,r);
+  682:         if (existing) throw Error("في قيد مالي مرتبط بالموعد. راجع الدفتر.");
+  683:         const detail=Object.entries(r.items).map(([type,q]) => [type,q].filter(Boolean).join(" × ")).join("، ");
+
+### Calendar to finance linkage
+FILE: src/components/admin/WorkCalendar.jsx
+MATCH LINE: 677
+  674:       if (r.date>today() || (amount && (!payDate || payDate<r.date || payDate>today())))
+  675:         throw Error("تاريخ القبض لازم يكون بين يوم الشغل واليوم.");
+  676:       const ref=refFor(r.id), entryId="visit-"+r.id;
+  677:       const entry=doc(db,"lumora_finance",uid,"entries",entryId);
+  678:       await runTransaction(db,async tx => {
+  679:         const old=(await tx.get(ref)).data(), existing=(await tx.get(entry)).exists();
+  680:         if (old?.status==="done" && old.entryId===entryId && existing) return;
+  681:         check(old,r);
+  682:         if (existing) throw Error("في قيد مالي مرتبط بالموعد. راجع الدفتر.");
+
+### Completed booking status
+FILE: src/components/admin/WorkCalendar.jsx
+MATCH LINE: 680
+  677:       const entry=doc(db,"lumora_finance",uid,"entries",entryId);
+  678:       await runTransaction(db,async tx => {
+  679:         const old=(await tx.get(ref)).data(), existing=(await tx.get(entry)).exists();
+  680:         if (old?.status==="done" && old.entryId===entryId && existing) return;
+  681:         check(old,r);
+  682:         if (existing) throw Error("في قيد مالي مرتبط بالموعد. راجع الدفتر.");
+  683:         const detail=Object.entries(r.items).map(([type,q]) => [type,q].filter(Boolean).join(" × ")).join("، ");
+  684:         tx.set(entry,{kind:"job",date:r.date,total,wallet:0,to:1,name:jobName(r),
+  685:           note:[detail,amount ? "القبض: "+method : "بانتظار القبض",r.note].filter(Boolean).join(" · "),
+
+### Completed booking status
+FILE: src/components/admin/WorkCalendar.jsx
+MATCH LINE: 689
+  686:           category:"",lines:Object.entries(r.items).filter(([,q])=>q).map(([type,q])=>({type,qty:Number(q),unit:"قطعة"})),
+  687:           payments:amount ? [{id:entryId,date:payDate,wallet:0,amount,method}] : [],
+  688:           rev:1,cancelled:false,lastOp:entryId,appointmentId:r.id});
+  689:         tx.update(ref,{status:"done",entryId,price:String(total/100),rev:r.rev+1,updatedAt:Date.now()});
+  690:       });
+  691:     },"تم إنهاء الزيارة وتسجيل الشغل بالدفتر المالي.");
+  692:   }
+  693:   const {people,byDate} = useMemo(() => {
+  694:     const people = new Map(), byDate = new Map();
+
+### Completed booking status
+FILE: src/components/admin/WorkCalendar.jsx
+MATCH LINE: 736
+  733:         !window.confirm("تحميل التحديث وترك التغييرات اللي كتبتها هون؟")) return;
+  734:     if (!latestRow || latestRow.status!=="booked") {
+  735:       setForm(null); setCheckout(null);
+  736:       say(latestRow?.status==="done" ? "الزيارة منتهية ومسجّلة بالدفتر."
+  737:         : latestRow?.status==="cancelled" ? "الموعد انلغى." : "الموعد لم يعد متاحًا.");
+  738:     } else if (form) {
+  739:       edit(latestRow);
+  740:     } else {
+  741:       const fresh={r:latestRow,price:latestRow.price,paid:"",partial:false,method:"كاش",payDate:today()};
+
+### Completed booking status
+FILE: src/components/admin/WorkCalendar.jsx
+MATCH LINE: 786
+  783:         onClick={()=>toggleCard(r.id)}>
+  784:       {(upcoming || !active || needle) && <span className="wc-visit-meta">
+  785:         {upcoming && <span className="wc-visit-next">الجاي</span>}
+  786:         {r.status==="done" && <span className="wc-visit-done">تمّ الشغل</span>}
+  787:         {r.status==="cancelled" && <span className="wc-visit-cancelled">ملغي</span>}
+  788:         {(inHistory || needle) && <time dateTime={r.date}>
+  789:           {local(r.date).toLocaleDateString("ar",{day:"numeric",month:"short",year:"numeric"})}
+  790:         </time>}
+  791:       </span>}
+
+### Completed booking status
+FILE: src/components/admin/WorkCalendar.jsx
+MATCH LINE: 801
+  798:         </svg>
+  799:       </span>
+  800:       </button>
+  801:       {(active || (expanded && r.status==="done" && (r.location || r.phone))) && <div className="wc-actions wc-contact wc-quick-contact" role="group" aria-label={"تواصل وملاحة · "+jobName(r)}>
+  802:         {r.location ? <a className="wc-primary wc-icon-link" aria-label={"افتح موقع "+jobName(r)+" بويز"} title="ويز" href={r.location} target="_blank" rel="noreferrer"><QuickContactIcon kind="waze"/></a>
+  803:           : active ? <button className="wc-add-location" disabled={!ready || busy}
+  804:             title="أضف موقع ويز" aria-label={"أضف موقع ويز لـ "+jobName(r)}
+  805:             onClick={()=>edit(r,"location")}><MissingContactIcon kind="location"/></button>
+  806:           : null}
+
+### Hardcoded wallet destination
+FILE: src/components/admin/WorkCalendar.jsx
+MATCH LINE: 684
+  681:         check(old,r);
+  682:         if (existing) throw Error("في قيد مالي مرتبط بالموعد. راجع الدفتر.");
+  683:         const detail=Object.entries(r.items).map(([type,q]) => [type,q].filter(Boolean).join(" × ")).join("، ");
+  684:         tx.set(entry,{kind:"job",date:r.date,total,wallet:0,to:1,name:jobName(r),
+  685:           note:[detail,amount ? "القبض: "+method : "بانتظار القبض",r.note].filter(Boolean).join(" · "),
+  686:           category:"",lines:Object.entries(r.items).filter(([,q])=>q).map(([type,q])=>({type,qty:Number(q),unit:"قطعة"})),
+  687:           payments:amount ? [{id:entryId,date:payDate,wallet:0,amount,method}] : [],
+  688:           rev:1,cancelled:false,lastOp:entryId,appointmentId:r.id});
+  689:         tx.update(ref,{status:"done",entryId,price:String(total/100),rev:r.rev+1,updatedAt:Date.now()});
+
+### Hardcoded wallet destination
+FILE: src/components/admin/WorkCalendar.jsx
+MATCH LINE: 687
+  684:         tx.set(entry,{kind:"job",date:r.date,total,wallet:0,to:1,name:jobName(r),
+  685:           note:[detail,amount ? "القبض: "+method : "بانتظار القبض",r.note].filter(Boolean).join(" · "),
+  686:           category:"",lines:Object.entries(r.items).filter(([,q])=>q).map(([type,q])=>({type,qty:Number(q),unit:"قطعة"})),
+  687:           payments:amount ? [{id:entryId,date:payDate,wallet:0,amount,method}] : [],
+  688:           rev:1,cancelled:false,lastOp:entryId,appointmentId:r.id});
+  689:         tx.update(ref,{status:"done",entryId,price:String(total/100),rev:r.rev+1,updatedAt:Date.now()});
+  690:       });
+  691:     },"تم إنهاء الزيارة وتسجيل الشغل بالدفتر المالي.");
+  692:   }
+
+### Duplicate-operation protection
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 2
+    1: import React, { useEffect, useRef, useState } from "react";
+    2: import { collection, doc, onSnapshot, runTransaction } from "firebase/firestore";
+    3: import { auth, db } from "../../firebase";
+    4: import "./FinanceBook.css";
+    5: 
+    6: const wallets = ["الصندوق", "آدم", "أمير"];
+    7: const expenses = ["مواد تنظيف", "بنزين", "أكل", "شرب", "أدهم – تسويق", "أجرة عامل", "أخرى"];
+
+### Duplicate-operation protection
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 200
+  197:       const creating = !f.rowId;
+  198:       const value = creating ? newRow(f) : null;
+  199: 
+  200:       await runTransaction(db, async tx => {
+  201:         const old = (await tx.get(ref)).data();
+  202:         if (old?.lastOp === f.id) return;
+  203: 
+  204:         if (creating) {
+  205:           if (old) throw Error("رقم العملية موجود. افتح نموذج جديد.");
+
+### Duplicate-operation protection
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 202
+  199: 
+  200:       await runTransaction(db, async tx => {
+  201:         const old = (await tx.get(ref)).data();
+  202:         if (old?.lastOp === f.id) return;
+  203: 
+  204:         if (creating) {
+  205:           if (old) throw Error("رقم العملية موجود. افتح نموذج جديد.");
+  206:           tx.set(ref, { ...value, lastOp: f.id });
+  207:           return;
+
+### Duplicate-operation protection
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 206
+  203: 
+  204:         if (creating) {
+  205:           if (old) throw Error("رقم العملية موجود. افتح نموذج جديد.");
+  206:           tx.set(ref, { ...value, lastOp: f.id });
+  207:           return;
+  208:         }
+  209: 
+  210:         if (!old || old.rev !== f.rev || old.cancelled) {
+  211:           throw Error("السجل تغيّر. ارجع وافتحه من جديد.");
+
+### Duplicate-operation protection
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 210
+  207:           return;
+  208:         }
+  209: 
+  210:         if (!old || old.rev !== f.rev || old.cancelled) {
+  211:           throw Error("السجل تغيّر. ارجع وافتحه من جديد.");
+  212:         }
+  213:         const patch = { rev: old.rev + 1, lastOp: f.id };
+  214:         if (f.kind === "pay") {
+  215:           businessDate(f.date, old.date);
+
+### Duplicate-operation protection
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 213
+  210:         if (!old || old.rev !== f.rev || old.cancelled) {
+  211:           throw Error("السجل تغيّر. ارجع وافتحه من جديد.");
+  212:         }
+  213:         const patch = { rev: old.rev + 1, lastOp: f.id };
+  214:         if (f.kind === "pay") {
+  215:           businessDate(f.date, old.date);
+  216:           const amount = cents(f.total);
+  217:           if (!amount || amount > remaining(old)) throw Error("الدفعة لازم تكون ضمن المبلغ الباقي.");
+  218:           patch.payments = [...old.payments, {
+
+### Partner shares formula
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 52
+   49: function totals(rows, inPeriod) {
+   50:   const t = {
+   51:     receipts: 0, costs: 0, paidCosts: 0, billed: 0,
+   52:     draws: [0, 0], shares: [0, 0], cash: [0, 0, 0],
+   53:     categories: {}, paidCategories: {}
+   54:   };
+   55:   const daily = new Map();
+   56:   function profit(date, delta) {
+   57:     daily.set(date, (daily.get(date) || 0) + delta);
+
+### Partner shares formula
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 89
+   86:     }
+   87:   }
+   88:   for (const net of daily.values()) {
+   89:     const adam = Math.trunc(net / 2);
+   90:     t.shares[0] += adam;
+   91:     t.shares[1] += net - adam;
+   92:   }
+   93:   return t;
+   94: }
+
+### Partner shares formula
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 90
+   87:   }
+   88:   for (const net of daily.values()) {
+   89:     const adam = Math.trunc(net / 2);
+   90:     t.shares[0] += adam;
+   91:     t.shares[1] += net - adam;
+   92:   }
+   93:   return t;
+   94: }
+   95: 
+
+### Partner shares formula
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 91
+   88:   for (const net of daily.values()) {
+   89:     const adam = Math.trunc(net / 2);
+   90:     t.shares[0] += adam;
+   91:     t.shares[1] += net - adam;
+   92:   }
+   93:   return t;
+   94: }
+   95: 
+   96: const input = "mt-1 min-h-11 w-full rounded-xl border bg-white px-3 text-base";
+
+### Partner shares formula
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 409
+  406:               <bdi dir="ltr">{money(summary.receipts - summary.costs)}</bdi>
+  407:             </div>
+  408: 
+  409:             <dl className="fb-shares">
+  410:               {["آدم", "أمير"].map((name, i) => <div key={name}>
+  411:                 <dt>حصة {name}</dt>
+  412:                 <dd><bdi dir="ltr">{money(summary.shares[i])}</bdi></dd>
+  413:               </div>)}
+  414:             </dl>
+
+### Partner shares formula
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 412
+  409:             <dl className="fb-shares">
+  410:               {["آدم", "أمير"].map((name, i) => <div key={name}>
+  411:                 <dt>حصة {name}</dt>
+  412:                 <dd><bdi dir="ltr">{money(summary.shares[i])}</bdi></dd>
+  413:               </div>)}
+  414:             </dl>
+  415: 
+  416:             <dl className="fb-flow">
+  417:               <div>
+
+### Partner shares formula
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 498
+  495:           </>}
+  496:         {ready && <details className="my-2"><summary className="py-2">الأرصدة من بداية الدفتر لليوم</summary>
+  497:           {wallets.map((w, i) => tile("مصاري الشغل عند " + w, lifetime.cash[i]))}
+  498:           {["آدم", "أمير"].map((w, i) => tile("حصة " + w + " المتراكمة بعد الاستلام", lifetime.shares[i] - lifetime.draws[i]))}
+  499:           <small>الرصيد السالب بالجيبة يعني إنّ المدفوع منها أكبر من المقبوض المسجّل فيها.</small>
+  500:         </details>}
+  501: 
+  502:         </section>}
+  503:         <details className="fb-settings"><summary>إعداد صلاحية الدفتر</summary>
+
+### Profit calculation
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 49
+   46:   return row.total - row.payments.reduce((sum, p) => sum + (p.cancelled ? 0 : p.amount), 0);
+   47: }
+   48: 
+   49: function totals(rows, inPeriod) {
+   50:   const t = {
+   51:     receipts: 0, costs: 0, paidCosts: 0, billed: 0,
+   52:     draws: [0, 0], shares: [0, 0], cash: [0, 0, 0],
+   53:     categories: {}, paidCategories: {}
+   54:   };
+
+### Profit calculation
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 56
+   53:     categories: {}, paidCategories: {}
+   54:   };
+   55:   const daily = new Map();
+   56:   function profit(date, delta) {
+   57:     daily.set(date, (daily.get(date) || 0) + delta);
+   58:   }
+   59: 
+   60:   for (const r of rows) {
+   61:     if (r.cancelled) continue;
+
+### Outstanding balances
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 45
+   42:   }
+   43: }
+   44: 
+   45: function remaining(row) {
+   46:   return row.total - row.payments.reduce((sum, p) => sum + (p.cancelled ? 0 : p.amount), 0);
+   47: }
+   48: 
+   49: function totals(rows, inPeriod) {
+   50:   const t = {
+
+### Outstanding balances
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 217
+  214:         if (f.kind === "pay") {
+  215:           businessDate(f.date, old.date);
+  216:           const amount = cents(f.total);
+  217:           if (!amount || amount > remaining(old)) throw Error("الدفعة لازم تكون ضمن المبلغ الباقي.");
+  218:           patch.payments = [...old.payments, {
+  219:             id: f.id, date: f.date, amount, wallet: Number(f.wallet)
+  220:           }];
+  221:         } else {
+  222:           if (!f.note.trim()) throw Error("اكتب سبب التصحيح.");
+
+### Outstanding balances
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 254
+  251:     (r.kind === "draw" ? wallets[r.to] : wallets[r.wallet] + " ← " + wallets[r.to]);
+  252:   const latest = r => r.payments.reduce((v, p) => p.date > v ? p.date : v, r.date);
+  253:   const visible = rows.filter(r => {
+  254:     const match = view === "المعلّق" ? !r.cancelled && isInvoice(r) && remaining(r) > 0
+  255:       : period(r.date) || r.payments.some(p => period(p.date));
+  256:     return match && [title(r), r.category, r.note, ...r.lines.map(l => l.type)]
+  257:       .join(" ").includes(search.trim());
+  258:   }).sort((a, b) => latest(b).localeCompare(latest(a)) || b.id.localeCompare(a.id));
+  259: 
+
+### Outstanding balances
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 262
+  259: 
+  260:   function action(r, kind, paymentId = "") {
+  261:     start({ ...blank(kind, today()), rowId: r.id, rev: r.rev, paymentId,
+  262:       name: title(r), total: String(remaining(r) / 100) });
+  263:   }
+  264:   function updateLine(index, key, value) {
+  265:     set("lines", form.lines.map((l, i) => i === index ? { ...l, [key]: value } : l));
+  266:   }
+  267:   const tile = (k, v) => <div key={k} className="fb-tile rounded-xl p-3">
+
+### Outstanding balances
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 431
+  428: 
+  429:         {ready && view === "المعلّق" && <div className="mb-3 grid grid-cols-2 gap-2">
+  430:           {tile("باقي عند الزباين", rows.filter(r => !r.cancelled && r.kind === "job")
+  431:             .reduce((n, r) => n + remaining(r), 0))}
+  432:           {tile("باقي علينا", rows.filter(r => !r.cancelled && r.kind === "cost")
+  433:             .reduce((n, r) => n + remaining(r), 0))}
+  434:         </div>}
+  435:         <nav className="fb-sections" aria-label="محتوى الدفتر">
+  436:           <button type="button" aria-pressed={area === "entries"}
+
+### Outstanding balances
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 433
+  430:           {tile("باقي عند الزباين", rows.filter(r => !r.cancelled && r.kind === "job")
+  431:             .reduce((n, r) => n + remaining(r), 0))}
+  432:           {tile("باقي علينا", rows.filter(r => !r.cancelled && r.kind === "cost")
+  433:             .reduce((n, r) => n + remaining(r), 0))}
+  434:         </div>}
+  435:         <nav className="fb-sections" aria-label="محتوى الدفتر">
+  436:           <button type="button" aria-pressed={area === "entries"}
+  437:             onClick={() => setArea("entries")}>العمليات</button>
+  438:           <button type="button" aria-pressed={area === "reports"}
+
+### Outstanding balances
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 458
+  455:             <strong className="fb-title">{title(r)}</strong>
+  456:             <bdi dir="ltr" className="fb-amount">{money(r.total)}</bdi>
+  457:             {r.cancelled ? <span className="fb-state void">ملغاة</span> :
+  458:               isInvoice(r) && (remaining(r) > 0 ?
+  459:                 <span className="fb-state due">باقي <bdi dir="ltr">{money(remaining(r))}</bdi></span> :
+  460:                 <span className="fb-state paid">مسدّد</span>)}
+  461:           </summary>
+  462:           <p>{r.date} · {r.category} {r.note}</p>
+  463:           {r.reason && <p>سبب الإلغاء: {r.reason}</p>}
+
+### Outstanding balances
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 459
+  456:             <bdi dir="ltr" className="fb-amount">{money(r.total)}</bdi>
+  457:             {r.cancelled ? <span className="fb-state void">ملغاة</span> :
+  458:               isInvoice(r) && (remaining(r) > 0 ?
+  459:                 <span className="fb-state due">باقي <bdi dir="ltr">{money(remaining(r))}</bdi></span> :
+  460:                 <span className="fb-state paid">مسدّد</span>)}
+  461:           </summary>
+  462:           <p>{r.date} · {r.category} {r.note}</p>
+  463:           {r.reason && <p>سبب الإلغاء: {r.reason}</p>}
+  464:           {r.lines.map((l, i) => <p key={i}>{l.type} · {l.qty} {l.unit}</p>)}
+
+### Outstanding balances
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 472
+  469:               onClick={() => action(r, "voidPay", p.id)}>تصحيح دفعة</button>}
+  470:           </div>)}
+  471:           {!r.cancelled && <div className="flex flex-wrap gap-2">
+  472:             {isInvoice(r) && remaining(r) > 0 && <button className={main} disabled={!ready}
+  473:               onClick={() => action(r, "pay")}>{r.kind === "job" ? "قبض من الزبون" : "دفع المصروف"}</button>}
+  474:             <button className={btn} disabled={!ready} onClick={() => action(r, "void")}>إلغاء قيد خاطئ</button>
+  475:           </div>}
+  476:         </details>)}
+  477: 
+
+### Cancelled payment handling
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 46
+   43: }
+   44: 
+   45: function remaining(row) {
+   46:   return row.total - row.payments.reduce((sum, p) => sum + (p.cancelled ? 0 : p.amount), 0);
+   47: }
+   48: 
+   49: function totals(rows, inPeriod) {
+   50:   const t = {
+   51:     receipts: 0, costs: 0, paidCosts: 0, billed: 0,
+
+### Cancelled payment handling
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 76
+   73:       }
+   74:     }
+   75:     for (const p of r.payments) {
+   76:       if (p.cancelled || !inPeriod(p.date)) continue;
+   77:       if (r.kind === "job") {
+   78:         t.receipts += p.amount;
+   79:         t.cash[p.wallet] += p.amount;
+   80:         profit(p.date, p.amount);
+   81:       } else {
+
+### Cancelled payment handling
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 223
+  220:           }];
+  221:         } else {
+  222:           if (!f.note.trim()) throw Error("اكتب سبب التصحيح.");
+  223:           if (f.kind === "voidPay") {
+  224:             const target = old.payments.find(p => p.id === f.paymentId && !p.cancelled);
+  225:             if (!target) throw Error("الدفعة غير متاحة.");
+  226:             patch.payments = old.payments.map(p => p.id === target.id
+  227:               ? { ...p, cancelled: true, reason: f.note.trim() } : p);
+  228:           } else {
+
+### Cancelled payment handling
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 224
+  221:         } else {
+  222:           if (!f.note.trim()) throw Error("اكتب سبب التصحيح.");
+  223:           if (f.kind === "voidPay") {
+  224:             const target = old.payments.find(p => p.id === f.paymentId && !p.cancelled);
+  225:             if (!target) throw Error("الدفعة غير متاحة.");
+  226:             patch.payments = old.payments.map(p => p.id === target.id
+  227:               ? { ...p, cancelled: true, reason: f.note.trim() } : p);
+  228:           } else {
+  229:             if (old.payments.some(p => !p.cancelled && p.id !== f.rowId)) {
+
+### Cancelled payment handling
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 229
+  226:             patch.payments = old.payments.map(p => p.id === target.id
+  227:               ? { ...p, cancelled: true, reason: f.note.trim() } : p);
+  228:           } else {
+  229:             if (old.payments.some(p => !p.cancelled && p.id !== f.rowId)) {
+  230:               throw Error("في دفعات لاحقة على القيد. راجعها وصحّحها أولاً.");
+  231:             }
+  232:             patch.cancelled = true;
+  233:             patch.reason = f.note.trim();
+  234:           }
+
+### Cancelled payment handling
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 285
+  282: 
+  283:       {(!embedded || form) && <header data-admin-step="" className="mb-3 flex items-center justify-between">
+  284:         <h2 className="text-lg font-bold">{embedded && form
+  285:           ? (kinds[form.kind] || ({pay:"تسجيل دفعة",voidPay:"تصحيح دفعة",void:"تصحيح قيد"}[form.kind]) || "تفاصيل العملية")
+  286:           : "دفتر آدم وأمير"}</h2>
+  287:         <button className={btn} disabled={busy} onClick={close}>{embedded && form ? "رجوع" : "إغلاق"}</button>
+  288:       </header>}
+  289: 
+  290:       {status !== "ready" && <div role="status">
+
+### Cancelled payment handling
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 467
+  464:           {r.lines.map((l, i) => <p key={i}>{l.type} · {l.qty} {l.unit}</p>)}
+  465:           {!isInvoice(r) && <p>من {wallets[r.wallet]} إلى {wallets[r.to]}</p>}
+  466:           {r.payments.map(p => <div className="my-2" key={p.id}>
+  467:             {p.date} · {money(p.amount)} · {wallets[p.wallet]} {p.cancelled ? "· ملغاة: " + p.reason : ""}
+  468:             {!r.cancelled && !p.cancelled && <button disabled={!ready} className={btn}
+  469:               onClick={() => action(r, "voidPay", p.id)}>تصحيح دفعة</button>}
+  470:           </div>)}
+  471:           {!r.cancelled && <div className="flex flex-wrap gap-2">
+  472:             {isInvoice(r) && remaining(r) > 0 && <button className={main} disabled={!ready}
+
+### Cancelled payment handling
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 468
+  465:           {!isInvoice(r) && <p>من {wallets[r.wallet]} إلى {wallets[r.to]}</p>}
+  466:           {r.payments.map(p => <div className="my-2" key={p.id}>
+  467:             {p.date} · {money(p.amount)} · {wallets[p.wallet]} {p.cancelled ? "· ملغاة: " + p.reason : ""}
+  468:             {!r.cancelled && !p.cancelled && <button disabled={!ready} className={btn}
+  469:               onClick={() => action(r, "voidPay", p.id)}>تصحيح دفعة</button>}
+  470:           </div>)}
+  471:           {!r.cancelled && <div className="flex flex-wrap gap-2">
+  472:             {isInvoice(r) && remaining(r) > 0 && <button className={main} disabled={!ready}
+  473:               onClick={() => action(r, "pay")}>{r.kind === "job" ? "قبض من الزبون" : "دفع المصروف"}</button>}
+
+### Cancelled payment handling
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 469
+  466:           {r.payments.map(p => <div className="my-2" key={p.id}>
+  467:             {p.date} · {money(p.amount)} · {wallets[p.wallet]} {p.cancelled ? "· ملغاة: " + p.reason : ""}
+  468:             {!r.cancelled && !p.cancelled && <button disabled={!ready} className={btn}
+  469:               onClick={() => action(r, "voidPay", p.id)}>تصحيح دفعة</button>}
+  470:           </div>)}
+  471:           {!r.cancelled && <div className="flex flex-wrap gap-2">
+  472:             {isInvoice(r) && remaining(r) > 0 && <button className={main} disabled={!ready}
+  473:               onClick={() => action(r, "pay")}>{r.kind === "job" ? "قبض من الزبون" : "دفع المصروف"}</button>}
+  474:             <button className={btn} disabled={!ready} onClick={() => action(r, "void")}>إلغاء قيد خاطئ</button>
+
+### Offline financial status
+FILE: src/components/admin/FinanceBook.jsx
+MATCH LINE: 166
+  163:       { includeMetadataChanges: true },
+  164:       snap => {
+  165:         records(snap.docs.map(d => ({ ...d.data(), id: d.id })));
+  166:         state(snap.metadata.fromCache ? "offline" : "ready");
+  167:       },
+  168:       e => state(e.code === "permission-denied" ? "denied" : "error")
+  169:     );
+  170:   }, [open, uid, retry]);
+  171: 

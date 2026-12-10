@@ -1,0 +1,71 @@
+﻿LUMORA FINANCIAL DEEP AUDIT
+DATE: 2026-11-24 23:53:25
+MODE: READ ONLY
+
+IMPORTANT:
+Code-pattern detection is not proof of correctness.
+Synthetic tests validate independent expected arithmetic,
+not the actual application implementation.
+Real financial balances remain unverified.
+
+========================================
+STATIC CODE FINDINGS
+========================================
+[FOUND] Atomic checkout
+  Transaction usage detected; review all writes for atomicity.
+
+[FOUND] Calendar to finance linkage
+  Calendar references the financial ledger.
+
+[FOUND] Completed booking status
+  Completed status logic detected.
+
+[FOUND] Hardcoded wallet destination
+  Potential hardcoded wallet 0; inspect cash and bank routing.
+
+[NOT_FOUND] Payment method capture
+  Payment method references not detected.
+
+[FOUND] Duplicate-operation protection
+  Transaction or revision safeguards detected; verify semantics.
+
+[FOUND] Partner shares formula
+  Partner share calculation references detected.
+
+[FOUND] Profit calculation
+  Profit or summary calculation references detected.
+
+[FOUND] Outstanding balances
+  Remaining-balance calculation detected.
+
+[FOUND] Cancelled payment handling
+  Cancelled payment handling detected.
+
+[FOUND] Offline financial status
+  Offline/cache handling detected.
+
+[NOT_FOUND] Ledger write permissions
+  Ledger rules not detected in local rules file.
+
+========================================
+SYNTHETIC ACCOUNTING TESTS
+========================================
+PASS | Partial payment debt | actual=20000 | expected=20000
+PASS | Partial payment receipts | actual=30000 | expected=30000
+PASS | Later payment settlement | actual=0 | expected=0
+PASS | Combined customer receipts | actual=50000 | expected=50000
+PASS | Wallet cash movement | actual=93000 | expected=93000
+PASS | Accrual profit example | actual=38000 | expected=38000
+PASS | Equal partner allocation | actual=38000 | expected=38000
+PASS | Overpayment rejection example | actual=0 | expected=0
+PASS | Duplicate identifier detection | actual=1 | expected=1
+
+REQUIRES FURTHER VERIFICATION:
+- Exact appointment-to-ledger write paths
+- Actual application formula execution
+- Historical ledger reconciliation
+- Cash versus bank wallet attribution
+- Partner accounting policy
+- Deployed Firestore security rules
+- Actual mobile checkout behavior
+

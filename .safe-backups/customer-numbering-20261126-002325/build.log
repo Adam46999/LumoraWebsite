@@ -1,0 +1,36 @@
+
+> vite-react-tailwind-ready@0.0.1 build
+> node ./node_modules/vite/bin/vite.js build
+
+[36mvite v4.5.14 [32mbuilding for production...[36m[39m
+transforming...
+Browserslist: browsers data (caniuse-lite) is 17 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[32m✓[39m 59 modules transformed.
+[32m✓ built in 2.20s[39m
+[31m[vite:esbuild] Transform failed with 1 error:
+C:/vite-react-tailwind-ready/vite-react-tailwind-ready/src/components/admin/WorkCalendar.jsx:893:58: ERROR: Syntax error "n"[39m
+file: [36mC:/vite-react-tailwind-ready/vite-react-tailwind-ready/src/components/admin/WorkCalendar.jsx:893:58[39m
+[33m
+[33mSyntax error "n"[33m
+891|    }
+892|  
+893|    const [bookingTowns,setBookingTowns] = useState(towns);\n  const [numberConfig,setNumberConfig] = useState(null);\n  const numberManualRef = useRef(null);\n  const numberAutoRef = useRef(null);\n  const returningCustomerRef = useRef(null);\n  useEffect(() => onSnapshot(\n    doc(db,"lumora_calendar",uid,"settings","customer-numbers"),\n    {includeMetadataChanges:true}, snap => {\n      setNumberConfig(snap.metadata.fromCache ? null :\n        snap.exists() ? snap.data() : numberDefault);\n    },()=>setNumberConfig(null)\n  ),[uid]);
+   |                                                            ^
+894|    const [townsReady,setTownsReady] = useState(false);
+895|    const [settingsOpen,setSettingsOpen] = useState(false);
+[39m
+[31merror during build:
+Error: Transform failed with 1 error:
+C:/vite-react-tailwind-ready/vite-react-tailwind-ready/src/components/admin/WorkCalendar.jsx:893:58: ERROR: Syntax error "n"
+    at failureErrorWithLog (C:\vite-react-tailwind-ready\vite-react-tailwind-ready\node_modules\esbuild\lib\main.js:1649:15)
+    at C:\vite-react-tailwind-ready\vite-react-tailwind-ready\node_modules\esbuild\lib\main.js:847:29
+    at responseCallbacks.<computed> (C:\vite-react-tailwind-ready\vite-react-tailwind-ready\node_modules\esbuild\lib\main.js:703:9)
+    at handleIncomingPacket (C:\vite-react-tailwind-ready\vite-react-tailwind-ready\node_modules\esbuild\lib\main.js:762:9)
+    at Socket.readFromStdout (C:\vite-react-tailwind-ready\vite-react-tailwind-ready\node_modules\esbuild\lib\main.js:679:7)
+    at Socket.emit (node:events:518:28)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+    at Readable.push (node:internal/streams/readable:392:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)[39m

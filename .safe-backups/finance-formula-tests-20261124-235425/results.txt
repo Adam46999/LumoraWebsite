@@ -1,0 +1,48 @@
+﻿LUMORA — ACTUAL FINANCE FORMULA TESTS
+Source: src/components/admin/FinanceBook.jsx
+Mode: Local isolated function execution
+Amounts: integer agorot (100 = 1 ILS)
+No production data accessed
+
+PASS | Outstanding debt | actual=20000 | expected=20000
+PASS | Job billed | actual=50000 | expected=50000
+PASS | Actual receipts | actual=30000 | expected=30000
+PASS | Cash wallet | actual=30000 | expected=30000
+PASS | Adam current share | actual=15000 | expected=15000
+PASS | Amir current share | actual=15000 | expected=15000
+PASS | Debt after settlement | actual=0 | expected=0
+PASS | Total receipts after settlement | actual=50000 | expected=50000
+PASS | Expense incurred | actual=12000 | expected=12000
+PASS | Unpaid expense | actual=0 | expected=0
+PASS | Cash unchanged by unpaid expense | actual=30000 | expected=30000
+PASS | Adam share with incurred expense | actual=9000 | expected=9000
+PASS | Amir share with incurred expense | actual=9000 | expected=9000
+PASS | Cancelled payment excluded | actual=0 | expected=0
+PASS | Debt restored after payment void | actual=50000 | expected=50000
+PASS | Cancelled ledger entry excluded | actual=0 | expected=0
+PASS | Bank-labelled payment credited to wallet 0 | actual=20000 | expected=20000
+PASS | Later day receipts | actual=20000 | expected=20000
+PASS | Later day billed jobs | actual=0 | expected=0
+PASS | Transfer decreases source wallet | actual=20000 | expected=20000
+PASS | Transfer increases destination wallet | actual=10000 | expected=10000
+PASS | Transfer does not create receipts | actual=30000 | expected=30000
+
+========== RESULTS ==========
+TESTS=22
+PASS=22
+FAIL=0
+
+========== POLICY / INTEGRITY REVIEW ==========
+1. Current shares derive from receipt-based daily net.
+2. Unpaid expenses reduce shares before cash leaves.
+3. Payment method alone does not select a wallet.
+4. Later collections affect their payment date.
+5. Formula tests do not validate Firestore linkage.
+6. Existing real balances remain unverified.
+7. Correct partner accounting policy requires approval.
+
+SOURCE_FILES=UNCHANGED
+FIRESTORE_WRITES=NONE
+COMMIT=NO
+PUSH=NO
+DEPLOY=NO

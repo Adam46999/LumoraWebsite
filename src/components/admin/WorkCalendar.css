@@ -4475,3 +4475,503 @@ button:disabled {
     font-size: 16px !important;
   }
 }
+
+/* wc-fab-calendar-switch-v1 */
+.wc .wc-unified-action-menu .wc-fab-calendar-switch {
+  position: absolute;
+  z-index: 5;
+  inset-inline-end: 0;
+  bottom: 168px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: max-content;
+  min-width: 156px;
+  max-width: min(250px, 78vw);
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid #dce6df;
+  border-radius: 14px;
+  background: #fff;
+  color: #182038;
+  box-shadow: 0 8px 24px rgba(24,32,56,.13);
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.4;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.wc .wc-unified-action-menu .wc-fab-calendar-switch:active {
+  background: #f0f6ef;
+}
+
+.wc .wc-unified-action-menu .wc-fab-calendar-switch:focus-visible {
+  outline: 2px solid #40784e;
+  outline-offset: 3px;
+}
+/* wc-fab-calendar-aligned-v2 */
+
+/* Match the existing two-row FAB action design */
+.wc .wc-unified-action-menu button.wc-fab-calendar-switch {
+  position: absolute !important;
+  right: 0 !important;
+  left: auto !important;
+  inset-inline-start: auto !important;
+  inset-inline-end: auto !important;
+  bottom: 194px !important;
+
+  display: flex !important;
+  flex-direction: row !important;
+  direction: rtl !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+
+  width: max-content !important;
+  min-width: 0 !important;
+  max-width: min(230px, 85vw) !important;
+  min-height: 58px !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #182038 !important;
+  overflow: visible !important;
+  white-space: nowrap !important;
+  z-index: 6 !important;
+}
+
+/* Round icon, like Add Booking and Search */
+.wc .wc-unified-action-menu
+button.wc-fab-calendar-switch > span:first-child {
+  display: grid !important;
+  place-items: center !important;
+  order: 0 !important;
+  flex: 0 0 58px !important;
+
+  width: 58px !important;
+  height: 58px !important;
+  min-width: 58px !important;
+
+  padding: 0 !important;
+  border: 1px solid #e5e9e6 !important;
+  border-radius: 50% !important;
+  background: #fff !important;
+  box-shadow: 0 4px 14px rgba(24,32,56,.12) !important;
+  font-size: 24px !important;
+  line-height: 1 !important;
+}
+
+/* Separate label pill */
+.wc .wc-unified-action-menu
+button.wc-fab-calendar-switch > span:last-child {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  order: 1 !important;
+  flex: 0 0 auto !important;
+
+  min-height: 48px !important;
+  max-width: 170px !important;
+  padding: 10px 15px !important;
+
+  border: 0 !important;
+  border-radius: 15px !important;
+  background: #fff !important;
+  box-shadow: 0 4px 14px rgba(24,32,56,.12) !important;
+
+  color: #182038 !important;
+  font-size: 14px !important;
+  font-weight: 750 !important;
+  line-height: 1.35 !important;
+  white-space: nowrap !important;
+}
+
+/* Tap feedback */
+.wc .wc-unified-action-menu
+button.wc-fab-calendar-switch:active > span {
+  background: #eff5ed !important;
+}
+
+.wc .wc-unified-action-menu
+button.wc-fab-calendar-switch:focus-visible {
+  outline: 2px solid #40784e !important;
+  outline-offset: 3px !important;
+  border-radius: 18px !important;
+}
+
+/* lumora-town-combobox-v1 */
+.wc .wc-town-smart {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  align-self: start;
+}
+
+.wc .wc-town-smart-label {
+  display: block;
+  margin-bottom: 7px;
+  color: #253047;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.wc .wc-town-smart-control {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  min-height: 48px;
+  border: 1px solid #dce5df;
+  border-radius: 13px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.wc .wc-town-smart-control:focus-within {
+  border-color: #487c55;
+  box-shadow: 0 0 0 3px rgba(72,124,85,.12);
+}
+
+.wc .wc-town-smart-control input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 11px 12px;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: #182038;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.wc .wc-town-smart-arrow {
+  flex: 0 0 44px;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  border: 0 !important;
+  border-radius: 0 !important;
+  border-inline-start: 1px solid #e7ebe7 !important;
+  background: #f7f9f6 !important;
+  color: #35495a !important;
+  padding: 0;
+}
+
+.wc .wc-town-smart-options {
+  position: absolute;
+  z-index: 120;
+  top: calc(100% + 5px);
+  inset-inline: 0;
+  max-height: min(270px, 40dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #dfe7e1;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(24,32,56,.16);
+  padding: 5px;
+}
+
+.wc .wc-town-smart-option,
+.wc .wc-town-smart-custom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 0 !important;
+  border-radius: 10px;
+  background: transparent !important;
+  color: #182038 !important;
+  text-align: start;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.wc .wc-town-smart-option:hover,
+.wc .wc-town-smart-option[aria-selected="true"] {
+  background: #f0f5ef !important;
+}
+
+.wc .wc-town-smart-custom {
+  margin-top: 4px;
+  border-top: 1px solid #e6ece7 !important;
+  color: #40784e !important;
+  font-weight: 750;
+}
+
+.wc .wc-town-smart-empty {
+  padding: 12px;
+  color: #657185;
+  font-size: 13px;
+}
+
+.wc .wc-town-smart-prompt {
+  display: grid;
+  gap: 9px;
+  margin-top: 8px;
+  padding: 11px;
+  border: 1px solid #dce6df;
+  border-radius: 13px;
+  background: #f6f9f5;
+  color: #283548;
+  font-size: 13px;
+}
+
+.wc .wc-town-smart-prompt-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.wc .wc-town-smart-prompt-actions button {
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid #dbe4dd;
+  border-radius: 10px;
+  background: #fff;
+  color: #314455;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.wc .wc-town-smart-prompt-actions button:first-child {
+  background: #203d2b;
+  color: #fff;
+  border-color: #203d2b;
+}
+
+.wc .wc-town-smart-prompt-actions button:disabled {
+  opacity: .45;
+}
+
+.wc .wc-town-smart-feedback {
+  display: block;
+  margin-top: 5px;
+  color: #40784e;
+  font-size: 12px;
+}
+
+
+/* lumora-number-settings-phase1 */
+
+.wc .wc-customer-number-settings {
+  margin-top: 16px;
+  border: 1px solid #dce6df;
+  border-radius: 14px;
+  background: #f7f9f6;
+  overflow: hidden;
+}
+
+.wc .wc-customer-number-settings > summary {
+  min-height: 50px;
+  padding: 14px;
+  color: #182038;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.wc .wc-customer-number-settings > form {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border-top: 1px solid #dce6df;
+}
+
+.wc .wc-customer-number-settings label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.wc .wc-customer-number-settings input,
+.wc .wc-customer-number-settings select,
+.wc .wc-customer-number-settings textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px;
+  border: 1px solid #dce6df;
+  border-radius: 10px;
+  background: white;
+  font-size: 16px;
+}
+
+.wc .wc-customer-number-range {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: 10px;
+}
+
+.wc .wc-customer-number-settings button[type="submit"] {
+  min-height: 46px;
+  border-radius: 10px;
+  background: #203d2b;
+  color: white;
+  font-weight: 750;
+}
+
+.wc .wc-customer-number-settings button:disabled {
+  opacity: .5;
+}
+
+
+/* lumora-number-settings-ux-v2 */
+.wc .wc-number-ux > summary {
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  padding:14px 16px;
+  cursor:pointer;
+}
+
+.wc .wc-number-ux > summary::marker {
+  color:#53725c;
+}
+
+.wc .wc-number-title {
+  font-size:15px;
+  font-weight:800;
+  color:#182b23;
+}
+
+.wc .wc-number-ux > summary small {
+  color:#667568;
+  font-weight:500;
+  font-size:12px;
+}
+
+.wc .wc-number-intro {
+  display:grid;
+  gap:5px;
+  padding:12px;
+  border:1px solid #dfe9df;
+  border-radius:12px;
+  background:#f4f8f3;
+  color:#213b29;
+}
+
+.wc .wc-number-intro span {
+  font-size:13px;
+  line-height:1.6;
+}
+
+.wc .wc-number-choice {
+  min-width:0;
+  display:grid;
+  gap:8px;
+  margin:0;
+  padding:0;
+  border:0;
+}
+
+.wc .wc-number-choice legend {
+  padding:0 0 8px;
+  font-weight:750;
+}
+
+.wc .wc-number-choice label.wc-number-radio {
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  gap:12px;
+  min-height:62px;
+  padding:10px 12px;
+  border:1px solid #dce5df;
+  border-radius:12px;
+  background:white;
+  cursor:pointer;
+}
+
+.wc .wc-number-radio input[type=radio] {
+  width:20px;
+  height:20px;
+  min-width:20px;
+  min-height:20px;
+  accent-color:#285c3e;
+}
+
+.wc .wc-number-radio span {
+  display:grid;
+  gap:3px;
+}
+
+.wc .wc-number-radio small {
+  font-size:12px;
+  color:#617064;
+  font-weight:450;
+}
+
+.wc .wc-number-advanced {
+  border:1px solid #dce5df;
+  border-radius:12px;
+  background:#fff;
+  overflow:hidden;
+}
+
+.wc .wc-number-advanced > summary {
+  padding:13px;
+  min-height:46px;
+  font-size:13px;
+  font-weight:750;
+  cursor:pointer;
+}
+
+.wc .wc-number-advanced-content {
+  display:grid;
+  gap:10px;
+  padding:12px;
+  border-top:1px solid #e8eee9;
+}
+
+.wc .wc-number-advanced-content small {
+  line-height:1.5;
+  color:#657468;
+}
+
+.wc .wc-number-footer {
+  display:grid;
+  gap:10px;
+}
+
+.wc .wc-number-summary {
+  font-size:12px;
+  color:#597161;
+  font-weight:700;
+}
+
+.wc .wc-number-reset {
+  padding:10px;
+  min-height:44px;
+  border:1px solid #cfded3;
+  border-radius:10px;
+  background:#fff;
+  color:#305741;
+}
+
+.wc .wc-number-feedback {
+  margin:0;
+  font-size:13px;
+  color:#285c3e;
+}
+
+.wc .wc-number-feedback[data-error=true] {
+  color:#a13737;
+}
+
+.wc .wc-number-safety-note {
+  line-height:1.5;
+  color:#69726c;
+}
+

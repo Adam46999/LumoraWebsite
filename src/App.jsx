@@ -2,12 +2,16 @@
 import { useEffect, useState } from "react";
 
 import Header from "./components/Header";
+
+import WebsiteStoreGateway from "./store/preview/WebsiteStoreGateway";
+
 import Hero from "./components/hero/Hero";
 import Services from "./components/services/Services";
 import { useGallery } from "./components/BefAfter/gallery";
 import CleaningShowcase from "./components/BefAfter/CleaningShowcase";
 import FAQSection from "./components/faq/FAQSection";
 import AdminPanel from "./components/admin/AdminPanel";
+
 
 // Sofa before / after images
 import before1 from "./assets/before1.jpg";
@@ -97,6 +101,7 @@ function App() {
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-[#f7f9f5] font-sans">
+      
       {/* Header */}
       <div id="site-header" className="relative z-50">
         <Header scrollToSection={scrollToSection} />
@@ -105,6 +110,8 @@ function App() {
       <main>
         {/* Dark branded opening */}
         <Hero />
+
+        {import.meta.env.DEV && <WebsiteStoreGateway />}
 
         {/* Before / After Results */}
         <section

@@ -218,27 +218,610 @@ function QuickContactIcon({kind}) {
     <g transform="translate(4 4)" color="white">{receiver}</g>
   </svg>;
 }
-function BookingTown({value, names, onChange}) {
-  const [manual,setManual] = useState(false);
-  const other = manual || (!!value && !names.includes(value));
-  return <div className="wc-town-field">
-    <Field title="البلد">
-      <select required value={other ? "__other__" : value} onChange={e=>{
-        const custom = e.target.value === "__other__";
-        setManual(custom);
-        onChange(custom ? "" : e.target.value);
-      }}>
-        <option value="" disabled>اختار البلد</option>
-        {names.map(name=><option key={name} value={name}>{name}</option>)}
-        <option value="__other__">بلد ثانية…</option>
-      </select>
-    </Field>
-    {other && <Field title="اسم البلد">
-      <input type="text" required dir="auto" autoFocus={manual}
-        value={value} placeholder="اكتب اسم البلد" onChange={e=>onChange(e.target.value)}/>
-      <small className="wc-town-hint">لهالموعد بس</small>
-    </Field>}
+/* lumora-town-combobox-v1 */
+function BookingTown({value, names, onChange, uid, available}) {
+  /* lumora-town-dropdown-fix-v3 */
+  const [open,setOpen] = useState(false);
+  const [showAll,setShowAll] = useState(false);
+  const [active,setActive] = useState(0);
+  const [ask,setAsk] = useState(false);
+  const [pending,setPending] = useState(false);
+  const [feedback,setFeedback] = useState("");
+  const fieldId = React.useId();
+
+  const normalize = text =>
+    String(text || "").normalize("NFKC")
+      .trim().replace(/\s+/g," ").toLocaleLowerCase();
+
+  const query = normalize(value);
+  const exact = names.find(name => normalize(name) === query);
+  const matches = showAll
+    ? names
+    : query
+      ? names.filter(name => normalize(name).includes(query)).slice(0,7)
+      : names.slice(0,12);
+
+  function choose(name) {
+    onChange(name);
+    setOpen(false);
+    setShowAll(false);
+    setAsk(false);
+    setActive(0);
+    setFeedback("");
+  }
+
+  function edit(value) {
+    onChange(value);
+    setShowAll(false);
+    setOpen(true);
+    setAsk(false);
+    setActive(0);
+    setFeedback("");
+  }
+
+  async function addToSavedTowns() {
+    const name = String(value || "").trim().replace(/\s+/g," ");
+    if (!name || !uid || !available || pending) return;
+
+    setPending(true);
+    setFeedback("");
+
+    try {
+      const ref = doc(db,"lumora_calendar",uid,"settings","towns");
+      let canonical = name;
+
+      await runTransaction(db,async transaction => {
+        const snapshot = await transaction.get(ref);
+        const existing = snapshot.exists()
+          ? snapshot.data().names : towns;
+
+        if (!Array.isArray(existing)) {
+          throw Error("تعذّر قراءة قائمة البلاد.");
+        }
+
+        const duplicate = existing.find(item =>
+          normalize(item) === normalize(name)
+        );
+
+        if (duplicate) {
+          canonical = duplicate;
+          return;
+        }
+
+        transaction.set(ref,{names:[...existing,name]});
+      });
+
+      onChange(canonical);
+      setAsk(false);
+      setOpen(false);
+      setFeedback("انضافت البلد للقائمة.");
+    } catch (error) {
+      setFeedback(error.code === "permission-denied"
+        ? "ما في صلاحية لحفظ البلد بالقائمة."
+        : "تعذّر إضافة البلد للقائمة. بتقدر تكمل الموعد عادي.");
+    } finally {
+      setPending(false);
+    }
+  }
+
+  return <div className="wc-town-smart"
+    onBlur={event => {
+      if (event.currentTarget.contains(event.relatedTarget)) return;
+      setOpen(false);
+      setShowAll(false);
+      if (query && !exact) setAsk(true);
+    }}>
+
+    <label htmlFor={fieldId} className="wc-town-smart-label">
+      البلد
+    </label>
+
+    <div className="wc-town-smart-control">
+      <input
+        id={fieldId}
+        type="text"
+        required
+        autoComplete="off"
+        autoCapitalize="off"
+        spellCheck={false}
+        dir="auto"
+        value={value}
+        placeholder="اكتب أو اختار البلد…"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded={open}
+        aria-controls={fieldId+"-list"}
+        onChange={event => edit(event.target.value)}
+        onKeyDown={event => {
+          if (event.nativeEvent.isComposing) return;
+
+          if (event.key === "ArrowDown") {
+            event.preventDefault();
+            setShowAll(false);
+            setOpen(true);
+            setActive(i=>Math.min(i+1,Math.max(0,matches.length-1)));
+          } else if (event.key === "ArrowUp") {
+            event.preventDefault();
+            setShowAll(false);
+            setOpen(true);
+            setActive(i=>Math.max(0,i-1));
+          } else if (event.key === "Escape") {
+            setOpen(false);
+            setShowAll(false);
+          } else if (event.key === "Enter" && open) {
+            if (matches.length) {
+              event.preventDefault();
+              choose(matches[Math.min(active,matches.length-1)]);
+            } else if (query) {
+              event.preventDefault();
+              setOpen(false);
+              setAsk(true);
+            }
+          }
+        }}
+      />
+
+      <button type="button"
+        className="wc-town-smart-arrow"
+        aria-label={open ? "إغلاق قائمة البلاد" : "فتح قائمة البلاد"}
+        aria-expanded={open}
+        onClick={() => {
+          if (open && showAll) {
+            setOpen(false);
+            setShowAll(false);
+          } else {
+            setShowAll(true);
+            setOpen(true);
+          }
+          setActive(0);
+          setAsk(false);
+        }}>
+        <svg viewBox="0 0 24 24" width="19" height="19"
+          fill="none" stroke="currentColor" strokeWidth="2"
+          strokeLinecap="round" strokeLinejoin="round"
+          aria-hidden="true">
+          <path d="m6 9 6 6 6-6"/>
+        </svg>
+      </button>
+    </div>
+
+    {open && <div id={fieldId+"-list"}
+      className="wc-town-smart-options" role="listbox"
+      aria-label="اقتراحات البلاد">
+
+      {matches.map((name,index) =>
+        <button type="button" role="option"
+          aria-selected={index===active}
+          className="wc-town-smart-option"
+          key={name}
+          onMouseEnter={()=>setActive(index)}
+          onClick={()=>choose(name)}>
+          <bdi dir="auto">{name}</bdi>
+          {normalize(name)===query && <span aria-hidden="true">✓</span>}
+        </button>
+      )}
+
+      {!matches.length && <p className="wc-town-smart-empty">
+        ما لقينا بلد مطابقة.
+      </p>}
+
+      {query && !exact && <button type="button"
+        className="wc-town-smart-custom"
+        onClick={()=>{
+          setOpen(false);
+          setAsk(true);
+        }}>
+        استخدام «<bdi dir="auto">{value.trim()}</bdi>»
+      </button>}
+    </div>}
+
+    {ask && query && !exact && !open && <div
+      className="wc-town-smart-prompt">
+      <span>
+        بدك تضيف <bdi dir="auto">«{value.trim()}»</bdi> لقائمة البلاد؟
+      </span>
+      <div className="wc-town-smart-prompt-actions">
+        <button type="button" disabled={pending || !available}
+          onClick={addToSavedTowns}>
+          {pending ? "جارٍ الإضافة…" : "أضف للقائمة"}
+        </button>
+        <button type="button"
+          onClick={()=>{
+            setAsk(false);
+            setFeedback("");
+          }}>
+          لهالموعد بس
+        </button>
+      </div>
+      {!available && <small>الإضافة للقائمة متاحة عند الاتصال.</small>}
+    </div>}
+
+    {feedback && <small className="wc-town-smart-feedback"
+      role="status">{feedback}</small>}
   </div>;
+}
+
+
+/* lumora-number-settings-phase1 */
+
+const defaultCustomerNumbers = {
+  start: 1,
+  end: 99999999,
+  reserved: "",
+  perTown: {},
+  rev: 0
+};
+
+function normalizedTown(value) {
+  return String(value || "").normalize("NFKC")
+    .trim().replace(/\s+/g, " ").toLocaleLowerCase();
+}
+
+function numberIntervals(text) {
+  const source = digits(String(text || "")).trim();
+
+  if (!source) return [];
+  if (source.length > 1500) {
+    throw Error("قائمة الأرقام المحجوزة طويلة.");
+  }
+
+  const ranges = source.split(",").map(item => {
+    const match = item.trim().match(/^(\d{1,8})(?:\s*-\s*(\d{1,8}))?$/);
+    if (!match) throw Error("افحص صيغة الأرقام المحجوزة.");
+
+    const from = Number(match[1]);
+    const to = Number(match[2] || match[1]);
+
+    if (from > to) throw Error("مجال محجوز غير صحيح.");
+    return [from, to];
+  });
+
+  ranges.sort((a,b) => a[0]-b[0]);
+  return ranges;
+}
+
+function customerNumberPolicy(settings, town) {
+  const base = settings || defaultCustomerNumbers;
+  const specific = Object.entries(base.perTown || {})
+    .find(([name]) => normalizedTown(name) === normalizedTown(town));
+
+  return specific ? specific[1] : base;
+}
+
+function nextCustomerNumber(town, appointments, settings) {
+  if (!town || !settings) return "";
+
+  const policy = customerNumberPolicy(settings,town);
+  const start = Number(policy.start);
+  const end = Number(policy.end);
+
+  if (!Number.isSafeInteger(start) ||
+      !Number.isSafeInteger(end) ||
+      start < 0 || end > 99999999 || start > end) return "";
+
+  let ranges;
+  try {
+    ranges = numberIntervals(policy.reserved);
+  } catch {
+    return "";
+  }
+
+  // Existing numbers from all historical appointments remain occupied.
+  const used = new Set();
+
+  for (const row of appointments) {
+    if (normalizedTown(row.town) !== normalizedTown(town)) continue;
+
+    const raw = digits(String(row.number || ""));
+    if (/^\d{1,8}$/.test(raw)) used.add(Number(raw));
+  }
+
+  // Jump over reserved intervals rather than scanning them one by one.
+  let candidate = start;
+  let rangeIndex = 0;
+
+  while (candidate <= end) {
+    while (rangeIndex < ranges.length &&
+           ranges[rangeIndex][1] < candidate) rangeIndex++;
+
+    const range = ranges[rangeIndex];
+
+    if (range && range[0] <= candidate) {
+      candidate = range[1] + 1;
+      continue;
+    }
+
+    if (used.has(candidate)) {
+      candidate++;
+      continue;
+    }
+
+    return String(candidate);
+  }
+
+  return "";
+}
+
+
+/* lumora-number-settings-ux-v2 */
+function CustomerNumberSettings({uid,names}) {
+  const [settings,setSettings] = React.useState(null);
+  const [scope,setScope] = React.useState("");
+  const [mode,setMode] = React.useState("automatic");
+  const [start,setStart] = React.useState("1");
+  const [end,setEnd] = React.useState("99999999");
+  const [reserved,setReserved] = React.useState("");
+  const [busy,setBusy] = React.useState(false);
+  const [message,setMessage] = React.useState("");
+  const [error,setError] = React.useState(false);
+
+  React.useEffect(()=>{
+    return onSnapshot(
+      doc(db,"lumora_calendar",uid,"settings","customer-numbers"),
+      {includeMetadataChanges:true},
+      snap=>{
+        if(snap.metadata.fromCache) {
+          setSettings(null);
+          return;
+        }
+        setSettings(snap.exists()
+          ? snap.data() : defaultCustomerNumbers);
+      },
+      ()=>{
+        setSettings(null);
+        setError(true);
+        setMessage("تعذّر قراءة إعدادات الأرقام من Firebase.");
+      }
+    );
+  },[uid]);
+
+  const hasOverride = Boolean(scope && settings?.perTown &&
+    Object.prototype.hasOwnProperty.call(settings.perTown,scope));
+
+  React.useEffect(()=>{
+    if(!settings) return;
+    const policy = scope
+      ? settings.perTown?.[scope] || settings
+      : settings;
+    const a = Number(policy.start ?? 1);
+    const b = Number(policy.end ?? 99999999);
+
+    setStart(String(a));
+    setEnd(String(b));
+    setReserved(policy.reserved || "");
+    setMode(a===1 && b===99999999 ? "automatic" : "range");
+    setMessage("");
+    setError(false);
+  },[settings,scope]);
+
+  const selectedPolicy = settings
+    ? scope
+      ? settings.perTown?.[scope] || settings
+      : settings
+    : null;
+
+  async function updateSettings(event) {
+    event.preventDefault();
+    if(busy || !settings) return;
+
+    const fromText = mode==="automatic" ? "1" : digits(start).trim();
+    const toText = mode==="automatic" ? "99999999" : digits(end).trim();
+
+    if(!/^\d{1,8}$/.test(fromText) ||
+       !/^\d{1,8}$/.test(toText) ||
+       Number(fromText)>Number(toText)) {
+      setError(true);
+      setMessage("افحص بداية المجال ونهايته.");
+      return;
+    }
+
+    try {
+      numberIntervals(reserved);
+    } catch(e) {
+      setError(true);
+      setMessage(e.message);
+      return;
+    }
+
+    setBusy(true);
+    setError(false);
+    setMessage("");
+
+    try {
+      const ref = doc(db,"lumora_calendar",uid,"settings","customer-numbers");
+
+      await runTransaction(db,async tx=>{
+        const snap = await tx.get(ref);
+        const old = snap.exists() ? snap.data() : defaultCustomerNumbers;
+
+        if((old.rev||0)!==(settings.rev||0))
+          throw Error("الإعدادات تغيّرت من جهاز ثاني. راجعها واحفظ من جديد.");
+
+        const values = {
+          start:Number(fromText),
+          end:Number(toText),
+          reserved:reserved.trim()
+        };
+
+        const next = {
+          ...old,
+          rev:(old.rev||0)+1,
+          perTown:{...(old.perTown||{})}
+        };
+
+        if(scope) next.perTown[scope]=values;
+        else Object.assign(next,values);
+
+        tx.set(ref,next);
+      });
+
+      setMessage("انحفظت إعدادات الأرقام بنجاح.");
+    } catch(e) {
+      setError(true);
+      setMessage(e.code
+        ? "تعذّر الحفظ. افحص اتصال Firebase والصلاحيات."
+        : e.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function resetTown() {
+    if(!scope || !hasOverride || busy || !settings) return;
+
+    setBusy(true);
+    setMessage("");
+    setError(false);
+
+    try {
+      const ref = doc(db,"lumora_calendar",uid,"settings","customer-numbers");
+      await runTransaction(db,async tx=>{
+        const snap=await tx.get(ref);
+        const old=snap.exists()?snap.data():defaultCustomerNumbers;
+        if((old.rev||0)!==(settings.rev||0))
+          throw Error("الإعدادات تغيّرت من جهاز ثاني.");
+
+        const perTown={...(old.perTown||{})};
+        delete perTown[scope];
+
+        tx.set(ref,{
+          ...old,
+          perTown,
+          rev:(old.rev||0)+1
+        });
+      });
+      setMessage("رجعنا البلد للإعدادات الافتراضية.");
+    } catch(e) {
+      setError(true);
+      setMessage(e.code ? "تعذّر حفظ التغيير في Firebase." : e.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return <details className="wc-customer-number-settings wc-number-ux">
+    <summary>
+      <span className="wc-number-title">🔢 ترقيم الزباين</span>
+      <small>تلقائي وقابل للتخصيص</small>
+    </summary>
+
+    <form onSubmit={updateSettings}>
+      <div className="wc-number-intro">
+        <strong>الترقيم بصير تلقائيًا</strong>
+        <span>
+          بمجرد اختيار البلد بالحجز، النظام بقترح أصغر رقم
+          فاضي حسب الإعدادات المحفوظة.
+        </span>
+      </div>
+
+      <fieldset className="wc-number-choice">
+        <legend>طريقة الترقيم</legend>
+
+        <label className="wc-number-radio">
+          <input type="radio" name="wc-number-mode"
+            checked={mode==="automatic"}
+            onChange={()=>setMode("automatic")}/>
+          <span>
+            <strong>تلقائي</strong>
+            <small>من 1، مع استثناء الأرقام المستخدمة والمحجوزة</small>
+          </span>
+        </label>
+
+        <label className="wc-number-radio">
+          <input type="radio" name="wc-number-mode"
+            checked={mode==="range"}
+            onChange={()=>setMode("range")}/>
+          <span>
+            <strong>مجال محدد</strong>
+            <small>اختار من أي رقم يبدأ الترقيم وينتهي</small>
+          </span>
+        </label>
+      </fieldset>
+
+      {mode==="range" && <div className="wc-customer-number-range">
+        <label>من رقم
+          <input type="number" min="0" max="99999999" required
+            value={start}
+            onChange={e=>setStart(e.target.value)}/>
+        </label>
+        <label>إلى رقم
+          <input type="number" min="0" max="99999999" required
+            value={end}
+            onChange={e=>setEnd(e.target.value)}/>
+        </label>
+      </div>}
+
+      <details className="wc-number-advanced">
+        <summary>خيارات متقدمة — تخصيص البلاد والأرقام القديمة</summary>
+
+        <div className="wc-number-advanced-content">
+          <label>
+            الإعدادات لأي بلد؟
+            <select value={scope} onChange={e=>setScope(e.target.value)}>
+              <option value="">كل البلاد — الافتراضي</option>
+              {names.map(name=>
+                <option key={name} value={name}>{name}</option>
+              )}
+            </select>
+          </label>
+
+          <small>
+            {scope
+              ? hasOverride
+                ? "هاي البلد إلها إعداداتها الخاصة."
+                : "هاي البلد حاليًا بتستخدم إعدادات كل البلاد."
+              : "هاي الإعدادات بتطبق على البلاد اللي ما إلها تخصيص."}
+          </small>
+
+          <label>
+            الأرقام القديمة المحجوزة
+            <textarea rows="2" dir="ltr"
+              placeholder="1-150, 205, 208-220"
+              value={reserved}
+              onChange={e=>setReserved(e.target.value)}/>
+          </label>
+
+          <small>
+            مثال: 1-150 بحجز كل الأرقام من 1 لغاية 150.
+            الأرقام المسجلة بالمواعيد ما بنعيد اقتراحها.
+          </small>
+
+          {scope && hasOverride && <button type="button"
+            className="wc-number-reset"
+            disabled={busy}
+            onClick={resetTown}>
+            استخدام إعدادات كل البلاد لهالبلد
+          </button>}
+        </div>
+      </details>
+
+      <div className="wc-number-footer">
+        <span className="wc-number-summary">
+          {scope || "كل البلاد"}
+          {" · "}
+          {mode==="automatic"
+            ? "ترقيم تلقائي"
+            : "من "+start+" إلى "+end}
+        </span>
+        <button type="submit" disabled={busy || !settings}>
+          {busy ? "جارٍ الحفظ…" : "حفظ الإعدادات"}
+        </button>
+      </div>
+
+      {message && <p role="status"
+        className="wc-number-feedback"
+        data-error={error}>{message}</p>}
+
+      {!settings && <p role="status">
+        بانتظار الاتصال بإعدادات Firebase.
+      </p>}
+
+      <small className="wc-number-safety-note">
+        الرقم المقترح مش حجز نهائي.
+        منع التكرار بين جهازين لسه بحاجة لمرحلة حماية Firebase.
+      </small>
+    </form>
+  </details>;
 }
 
 function CalendarTownSettings({uid,names,available,onClose}) {
@@ -414,7 +997,7 @@ function CalendarTownSettings({uid,names,available,onClose}) {
       <button type="button" disabled={pending} onClick={stopEdit}>رجوع للقائمة</button>
     </div>}
     {!names.length && !adding && available && <p>القائمة فاضية. فيك تضيف أول بلد.</p>}
-  </dialog>;
+  <CustomerNumberSettings uid={uid} names={names}/></dialog>;
 }
 
 function CalendarBody({ uid, close, embedded=false, leaveGuard, schedulePosition, actionHost }) {
@@ -484,6 +1067,22 @@ function CalendarBody({ uid, close, embedded=false, leaveGuard, schedulePosition
       JSON.stringify(pos));} catch {}
     setActionMenuOpen(false);
   }
+
+  const [numberSettings,setNumberSettings] = useState(null);
+  const autoNumberRef = useRef(null);
+  const autoTownRef = useRef(null);
+
+  useEffect(() => {
+    return onSnapshot(
+      doc(db,"lumora_calendar",uid,"settings","customer-numbers"),
+      {includeMetadataChanges:true},
+      snapshot => setNumberSettings(
+        snapshot.metadata.fromCache ? null :
+        snapshot.exists() ? snapshot.data() : defaultCustomerNumbers
+      ),
+      () => setNumberSettings(null)
+    );
+  },[uid]);
 
   const [bookingTowns,setBookingTowns] = useState(towns);
   const [townsReady,setTownsReady] = useState(false);
@@ -825,7 +1424,29 @@ function CalendarBody({ uid, close, embedded=false, leaveGuard, schedulePosition
     initialDraft.current=JSON.stringify(draft);
     setForm(draft); say(""); dialog.current.scrollTop=0;
   }
-  function set(key,val) { setForm(f => ({...f,[key]:val})); say(""); }
+  
+function set(key,val) {
+  setForm(f => {
+    if (!f) return f;
+
+    // Changing a town on a NEW booking invalidates the old suggestion.
+    if (key === "town" && !f.rev) {
+      if (normalizedTown(val) !== normalizedTown(f.town)) {
+        autoNumberRef.current = null;
+        autoTownRef.current = null;
+        return {...f,town:val,number:""};
+      }
+    }
+
+    if (key === "number") {
+      autoNumberRef.current = {id:f.id,manual:true};
+    }
+
+    return {...f,[key]:val};
+  });
+  say("");
+}
+
   async function act(fn, success) {
     if (lock.current || !ready) return;
     lock.current=true; setBusy(true); say("");
@@ -934,6 +1555,38 @@ function CalendarBody({ uid, close, embedded=false, leaveGuard, schedulePosition
     }
     return {people,byDate};
   },[rows]);
+  
+  useEffect(() => {
+    if (!form || form.rev || !ready || !numberSettings ||
+        !form.town || form.number) return;
+
+    if (autoNumberRef.current?.id === form.id &&
+        autoNumberRef.current.manual) return;
+
+    const suggested = nextCustomerNumber(
+      form.town,rows,numberSettings
+    );
+
+    if (!suggested) return;
+
+    autoNumberRef.current = {
+      id:form.id,
+      manual:false,
+      number:suggested
+    };
+
+    setForm(current =>
+      current && current.id === form.id &&
+      !current.rev && !current.number &&
+      current.town === form.town
+        ? {...current,number:suggested}
+        : current
+    );
+  },[
+    form?.id,form?.rev,form?.town,form?.number,
+    ready,rows,numberSettings
+  ]);
+
   const customerNames = useMemo(() => [...people.keys()].sort(),[people]);
   const customerNeedle = calendarSearchText(customerQuery);
   const customerMatches = useMemo(() => customerNeedle
@@ -1291,7 +1944,7 @@ function CalendarBody({ uid, close, embedded=false, leaveGuard, schedulePosition
         </div>}
         </div>
       </details>}
-      <div className="wc-grid wc-customer-identifiers"><BookingTown key={form.id} value={form.town} names={bookingTowns} onChange={name=>set("town",name)}/>
+      <div className="wc-grid wc-customer-identifiers"><BookingTown key={form.id} value={form.town} names={bookingTowns} uid={uid} available={townsReady} onChange={name=>set("town",name)}/>
         {field("number","رقم الزبون بالبلد","text",{
           inputMode:"numeric",placeholder:"0",required:true,enterKeyHint:"next",
           onKeyDown:e=>{
@@ -1639,6 +2292,34 @@ function CalendarBody({ uid, close, embedded=false, leaveGuard, schedulePosition
           aria-label="إغلاق قائمة الإجراءات"
           onClick={()=>setActionMenuOpen(false)}
         />
+        {/* wc-fab-calendar-switch-v1 */}
+        <button
+          type="button"
+          className="wc-fab-calendar-switch"
+          onClick={() => {
+            setActionMenuOpen(false);
+            if (view === "الشهر" && !inHistory) {
+              closeCalendarMonth();
+            } else {
+              setSection("appointments");
+              browseCalendarMonth();
+            }
+          }}
+          aria-label={
+            view === "الشهر" && !inHistory
+              ? "الرجوع للأدوار"
+              : "فتح التقويم"
+          }
+        >
+          <span aria-hidden="true">
+            {view === "الشهر" && !inHistory ? "↩️" : "📅"}
+          </span>
+          <span>
+            {view === "الشهر" && !inHistory
+              ? "الرجوع للأدوار"
+              : "فتح التقويم"}
+          </span>
+        </button>
 
         <div className="wc-menu-options">
           <button

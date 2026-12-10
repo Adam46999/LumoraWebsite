@@ -1,0 +1,36 @@
+
+> vite-react-tailwind-ready@0.0.1 build
+> node ./node_modules/vite/bin/vite.js build
+
+[36mvite v4.5.14 [32mbuilding for production...[36m[39m
+transforming...
+Browserslist: browsers data (caniuse-lite) is 17 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[32m✓[39m 73 modules transformed.
+[32m✓ built in 1.88s[39m
+[31m[vite:esbuild] Transform failed with 1 error:
+C:/vite-react-tailwind-ready/vite-react-tailwind-ready/src/components/admin/WorkCalendar.jsx:1133:19: ERROR: Expected "}" but found "?"[39m
+file: [36mC:/vite-react-tailwind-ready/vite-react-tailwind-ready/src/components/admin/WorkCalendar.jsx:1133:19[39m
+[33m
+[33mExpected "}" but found "?"[33m
+1131|      </button>
+1132|    </div>
+1133|  </section> : {form ? <form className="wc-fast-booking" onSubmit={e=>{e.preventDefault();save();}}>
+   |                     ^
+1134|        <fieldset className="wc-form-scroll" disabled={busy}>
+1135|        <section className="wc-booking-section" aria-label="الزبون">
+[39m
+[31merror during build:
+Error: Transform failed with 1 error:
+C:/vite-react-tailwind-ready/vite-react-tailwind-ready/src/components/admin/WorkCalendar.jsx:1133:19: ERROR: Expected "}" but found "?"
+    at failureErrorWithLog (C:\vite-react-tailwind-ready\vite-react-tailwind-ready\node_modules\esbuild\lib\main.js:1649:15)
+    at C:\vite-react-tailwind-ready\vite-react-tailwind-ready\node_modules\esbuild\lib\main.js:847:29
+    at responseCallbacks.<computed> (C:\vite-react-tailwind-ready\vite-react-tailwind-ready\node_modules\esbuild\lib\main.js:703:9)
+    at handleIncomingPacket (C:\vite-react-tailwind-ready\vite-react-tailwind-ready\node_modules\esbuild\lib\main.js:762:9)
+    at Socket.readFromStdout (C:\vite-react-tailwind-ready\vite-react-tailwind-ready\node_modules\esbuild\lib\main.js:679:7)
+    at Socket.emit (node:events:518:28)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+    at Readable.push (node:internal/streams/readable:392:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)[39m

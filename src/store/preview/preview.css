@@ -4240,3 +4240,361 @@ html[dir=ltr] .lp-return-icon{
 }
 
 /* END_LUMORA_SMART_NEEDS_V20A */
+
+
+/* LUMORA_PRODUCT_PRESENTATION_V20B2 */
+
+.lp-real-media{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  width:100%;
+  height:100%;
+  gap:8px;
+}
+
+.lp-real-image-stage{
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:100%;
+  min-width:0;
+  aspect-ratio:1/1;
+  overflow:hidden;
+  border-radius:12px;
+  background:#f3f6f1;
+}
+
+.lp-real-product-image{
+  display:block;
+  width:100%;
+  height:100%;
+  min-width:0;
+  object-fit:contain;
+  object-position:center;
+}
+
+.lp-real-image-stage>.lp-real-product-image{
+  position:absolute;
+  inset:0;
+  padding:8px;
+}
+
+.lp-real-image-placeholder{
+  display:grid;
+  place-items:center;
+  width:100%;
+  height:100%;
+  min-height:36px;
+  background:#f0f3ee;
+  color:#657663;
+}
+
+.lp-real-media-gallery
+.lp-real-image-stage{
+  aspect-ratio:auto;
+  height:clamp(170px,30dvh,270px);
+}
+
+.lp-real-media-thumbnails{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  overflow-x:auto;
+  padding:4px;
+  scrollbar-width:thin;
+}
+
+.lp-real-media-thumbnails button{
+  width:56px;
+  height:56px;
+  flex:0 0 56px;
+  padding:3px;
+  overflow:hidden;
+  border-radius:10px;
+  border:1px solid #dfe7dc;
+  background:#fff;
+  touch-action:manipulation;
+}
+
+.lp-real-media-thumbnails
+button[aria-pressed=true]{
+  border:2px solid #24573d;
+  background:#edf4e9;
+}
+
+.lp-real-media-thumbnails button:focus-visible{
+  outline:2px solid #24573d;
+  outline-offset:2px;
+}
+
+.lp-cart-thumbnail .lp-real-image-stage,
+.lp-review-thumbnail .lp-real-image-stage,
+.lp-suggestion .lp-real-image-stage{
+  height:100%;
+  aspect-ratio:auto;
+}
+
+.lp-cart-thumbnail .lp-real-product-image,
+.lp-review-thumbnail .lp-real-product-image{
+  padding:3px;
+}
+
+.lp-suggestion .lp-real-media{
+  width:45px;
+  height:48px;
+  flex:0 0 45px;
+}
+
+.lp-commercial-information{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-top:10px;
+  min-width:0;
+}
+
+.lp-commercial-brand{
+  font-size:12px;
+  color:#58655e;
+  font-weight:650;
+}
+
+.lp-commercial-description{
+  color:#344239;
+  font-size:14px;
+  line-height:1.7;
+  white-space:pre-line;
+  overflow-wrap:anywhere;
+  margin:0 0 4px;
+}
+
+.lp-commercial-section{
+  border:1px solid #e0e7dc;
+  border-radius:12px;
+  overflow:hidden;
+  background:white;
+}
+
+.lp-commercial-section summary{
+  display:flex;
+  align-items:center;
+  min-height:48px;
+  padding:10px 12px;
+  gap:8px;
+  cursor:pointer;
+  list-style:none;
+  color:#24573d;
+}
+
+.lp-commercial-section
+summary::-webkit-details-marker{
+  display:none;
+}
+
+.lp-commercial-section summary strong{
+  flex:1;
+  min-width:0;
+  font-size:14px;
+  line-height:1.5;
+}
+
+.lp-commercial-section
+summary>svg:last-child{
+  transition:transform .15s ease;
+  flex-shrink:0;
+}
+
+.lp-commercial-section[open]
+summary>svg:last-child{
+  transform:rotate(180deg);
+}
+
+.lp-commercial-section-body{
+  padding:0 12px 12px;
+  color:#3e4b42;
+  font-size:13px;
+  line-height:1.75;
+  overflow-wrap:anywhere;
+}
+
+.lp-commercial-section-body p{
+  margin:0;
+  white-space:pre-line;
+}
+
+.lp-commercial-section-body ul{
+  margin:0;
+  padding-inline-start:20px;
+}
+
+.lp-commercial-important{
+  background:#fffaf0;
+  border-color:#e9d8ad;
+}
+
+.lp-commercial-important summary{
+  color:#75511a;
+}
+
+.lp-commercial-faq+
+.lp-commercial-faq{
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px solid #e4eae1;
+}
+
+.lp-commercial-faq strong{
+  display:block;
+  margin-bottom:4px;
+}
+
+@media(max-width:360px){
+  .lp-real-media-thumbnails button{
+    width:48px;
+    height:48px;
+    flex-basis:48px;
+  }
+
+  .lp-commercial-description{
+    font-size:13px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  .lp-commercial-section summary>svg{
+    transition:none;
+  }
+}
+
+/* END_LUMORA_PRODUCT_PRESENTATION_V20B2 */
+
+
+/* LUMORA_VARIANT_SELECTION_V20B3B */
+
+.lp-variant-selector{
+  min-width:0;
+  margin:4px 0 14px;
+}
+
+.lp-variant-selector h3{
+  font-size:15px;
+  font-weight:800;
+  margin:0 0 9px;
+}
+
+.lp-variant-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+
+.lp-variant-option{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:5px;
+  min-width:0;
+  min-height:79px;
+  padding:10px 12px;
+  border:1px solid #dfe6dc;
+  border-radius:13px;
+  background:#fff;
+  text-align:start;
+  color:#17291c;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+
+.lp-variant-option strong{
+  font-size:14px;
+  line-height:1.4;
+  padding-inline-end:13px;
+}
+
+.lp-variant-option small{
+  color:inherit;
+  font-size:13px;
+  font-weight:750;
+  white-space:nowrap;
+}
+
+.lp-variant-option span{
+  font-size:11px;
+  line-height:1.4;
+  color:#5c675f;
+}
+
+.lp-variant-option[aria-pressed=true]{
+  background:#edf4e9;
+  border-color:#24573d;
+  box-shadow:inset 0 0 0 1px #24573d;
+}
+
+.lp-variant-check{
+  position:absolute;
+  inset-inline-end:8px;
+  top:9px;
+  color:#24573d;
+}
+
+.lp-variant-option:focus-visible{
+  outline:3px solid #83a776;
+  outline-offset:2px;
+}
+
+.lp-variant-supplier{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:11px;
+  margin-top:9px;
+  border:1px solid #e4d6b9;
+  border-radius:12px;
+  color:#775424;
+  background:#fffaf0;
+}
+
+.lp-variant-supplier span{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  font-size:12px;
+}
+
+.lp-variant-blocked:disabled{
+  width:100%;
+  min-height:50px;
+  background:#e9ece7;
+  color:#535f55;
+  opacity:1;
+  cursor:not-allowed;
+}
+
+.lp-price-from{
+  display:inline-block;
+  font-size:11px;
+  margin-inline-end:5px;
+  font-weight:600;
+}
+
+.lp-variant-demo-label{
+  display:block;
+  font-size:11px;
+  font-weight:750;
+  padding:3px;
+}
+
+@media(max-width:360px){
+  .lp-variant-option{
+    padding:9px;
+  }
+
+  .lp-variant-option strong{
+    font-size:13px;
+  }
+}
+
+/* END_LUMORA_VARIANT_SELECTION_V20B3B */

@@ -45,3 +45,22 @@ Update feature implementation and verification statuses
 only when supported by actual evidence.
 
 <!-- END_LUMORA_WEBSITE_BOUNDARIES_V1 -->
+
+
+
+<!-- LUMORA_RELEASE_FIRST_AGENT_V17C -->
+
+## Store release-first development instructions
+
+For Lumora Store development, read and follow:
+
+docs/store/RELEASE_READINESS.md
+
+Prioritize a complete, commercially usable initial release.
+Do not maximize feature count before validating essential workflows.
+Use actual browser, mobile, administrator and customer evidence.
+Preserve progressive disclosure and hide unfinished features.
+Never claim acceptance without supporting evidence.
+Preserve all existing security and quality requirements.
+
+<!-- END_LUMORA_RELEASE_FIRST_AGENT_V17C -->
