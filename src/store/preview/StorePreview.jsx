@@ -3,8 +3,25 @@ import {
   ShoppingBag,Search,Heart,House,LayoutGrid,
   X,Plus,Minus,ArrowUpRight,Sparkles,Check,ChevronDown,ArrowRight
 } from "lucide-react";
-import { labels,products } from "./previewData.js";
+import { labels,products as demoProducts } from "./previewData.js";
+
+import VariantSelection,{
+  variantLabels
+} from "./VariantSelection.jsx";
+
+import {
+  variantPreviewProduct,
+  variantPreviewCard,
+  variantPreviewLines,
+  previewQuantityLimit,
+  previewPurchaseAllowed,
+  clampPreviewCart
+} from "./variantPreviewData.js";
 import CheckoutPreview from "./CheckoutPreview.jsx";
+import {
+  ProductMedia,
+  ProductInformation
+} from "./ProductPresentation.jsx";
 import {emptyCheckout} from "./checkoutModel.js";
 import {
   discoverProducts,
@@ -96,7 +113,29 @@ const compactCartLabels={
   }
 };
 
+const variantPreviewEnabled=
+  import.meta.env.DEV&&
+  new URLSearchParams(
+    window.location.search
+  ).get("variants")==="1";
+
+const products=variantPreviewEnabled
+  ?[...demoProducts,...variantPreviewLines]
+  :demoProducts;
+
+const browsingProducts=variantPreviewEnabled
+  ?[...demoProducts,variantPreviewCard]
+  :demoProducts;
+
 const productIds=products.map(p=>p.id);
+
+const activeCartKey=variantPreviewEnabled
+  ?CART_KEY+".variant-preview"
+  :CART_KEY;
+
+const activeFavoritesKey=variantPreviewEnabled
+  ?FAVORITES_KEY+".variant-preview"
+  :FAVORITES_KEY;
 
 function formatMoney(minor){
   return new Intl.NumberFormat("en-IL",{
@@ -105,7 +144,7 @@ function formatMoney(minor){
   }).format(minor/100)+" \u20AA";
 }
 
-function QuantityControl({value,onChange,t}){
+function QuantityControl({value,onChange,t,limit=99}){
   return (
     <div className="lp-inline-stepper"
       role="group" aria-label={t.quantity}>
@@ -118,7 +157,7 @@ function QuantityControl({value,onChange,t}){
       <button
         type="button"
         aria-label={t.increase}
-        disabled={value>=99}
+        disabled={value>=limit}
         onClick={()=>onChange(1)}
       ><Plus size={17}/></button>
     </div>
@@ -126,7 +165,28 @@ function QuantityControl({value,onChange,t}){
 }
 
 
-function Pack({product}) {
+function Pack({
+  product,lang="ar",
+  gallery=false,
+  priority=false
+}) {
+  if(!product)return null;
+
+  if(
+    !["demo-1","demo-2","demo-3","demo-4"]
+      .includes(product.id)||
+    Array.isArray(product.media)
+  ){
+    return (
+      <ProductMedia
+        key={product.id}
+        product={product}
+        lang={lang}
+        gallery={gallery}
+        priority={priority}
+      />
+    );
+  }
   return (
     <div
       className="lp-pack-stage"
@@ -180,13 +240,16 @@ export default function StorePreview() {
   const searchAreaRef=useRef(null);
   const [favorites,setFavorites]=useState(()=>
     sanitizeFavorites(
-      loadPreviewState(FAVORITES_KEY,[]),productIds
+      loadPreviewState(activeFavoritesKey,[]),productIds
     )
   );
   const [onlyFavorites,setOnlyFavorites]=useState(false);
   const [cart,setCart]=useState(()=>
-    sanitizeCart(
-      loadPreviewState(CART_KEY,{}),productIds
+    clampPreviewCart(
+      sanitizeCart(
+        loadPreviewState(activeCartKey,{}),productIds
+      ),
+      products
     )
   );
   const [drawer,setDrawer]=useState(false);
@@ -205,11 +268,11 @@ export default function StorePreview() {
   const dialogOpen=Boolean(drawer||detail);
 
   useEffect(()=>{
-    savePreviewState(CART_KEY,cart);
+    savePreviewState(activeCartKey,cart);
   },[cart]);
 
   useEffect(()=>{
-    savePreviewState(FAVORITES_KEY,favorites);
+    savePreviewState(activeFavoritesKey,favorites);
   },[favorites]);
   const searchRef=useRef(null);
   const catalogRef=useRef(null);
@@ -237,7 +300,7 @@ export default function StorePreview() {
   },[notice]);
 
   const visible=useMemo(()=>discoverProducts(
-    products,{
+    browsingProducts,{
       query,category,need,maxPrice,sort,lang,
       favorites:onlyFavorites?favorites:null
     }
@@ -252,7 +315,7 @@ export default function StorePreview() {
   );
 
   const needs=useMemo(
-    ()=>availableNeeds(products),
+    ()=>availableNeeds(browsingProducts),
     []
   );
 
@@ -283,16 +346,27 @@ export default function StorePreview() {
   ));
 
   function add(id) {
-    setCart(old=>({
-      ...old,[id]:Math.min(99,(old[id]||0)+1)
-    }));
+    if(!previewPurchaseAllowed(
+      id,(cart[id]||0)+1
+    ))return;
+
+    setCart(old=>{
+      const next=(old[id]||0)+1;
+
+      if(!previewPurchaseAllowed(id,next)){
+        return old;
+      }
+
+      return {...old,[id]:next};
+    });
+
     setNotice(t.added);
   }
 
   function change(id,delta) {
     setCart(old=>{
       const next={...old};
-      const value=Math.min(99,(old[id]||0)+delta);
+      const value=Math.min(previewQuantityLimit(id),(old[id]||0)+delta);
       if(value<=0) delete next[id];
       else next[id]=value;
       return next;
@@ -329,15 +403,25 @@ export default function StorePreview() {
 
     setCart(previous=>{
       if(previous[id])return previous;
-      return {...previous,[id]:previousQuantity};
+      const restored=Math.min(
+        previousQuantity,previewQuantityLimit(id)
+      );
+
+      if(restored<=0)return previous;
+
+      return {...previous,[id]:restored};
     });
 
     setRemovedItem(null);
   }
 
   function favorite(id) {
-    setFavorites(old=>old.includes(id)
-      ?old.filter(x=>x!==id):[...old,id]);
+    const product=products.find(p=>p.id===id);
+    const target=product?.parentId
+      ?variantPreviewCard.id:id;
+
+    setFavorites(old=>old.includes(target)
+      ?old.filter(x=>x!==target):[...old,target]);
   }
 
   function browse(next="all",fav=false) {
@@ -421,6 +505,11 @@ export default function StorePreview() {
   return (
     <div className="lp-app">
       <div className="lp-preview-banner">
+        {variantPreviewEnabled&&(
+          <span className="lp-variant-demo-label">
+            {variantLabels(lang).sample}
+          </span>
+        )}
         {t.preview}
         <a
           href="/"
@@ -502,8 +591,8 @@ export default function StorePreview() {
           </div>
 
           <div className="lp-hero-art">
-            <Pack product={products[0]}/>
-            <Pack product={products[1]}/>
+            <Pack product={products[0]} lang={lang} priority/>
+            <Pack product={products[1]} lang={lang} priority/>
           </div>
         </section>
 
@@ -569,7 +658,7 @@ export default function StorePreview() {
                   detailTrigger.current=searchRef.current;
                 }}
               >
-                <Pack product={p}/>
+                <Pack product={p} lang={lang}/>
                 <span>
                   <strong>{p.name[lang]}</strong>
                   <small>{t[p.category]}</small>
@@ -611,7 +700,7 @@ export default function StorePreview() {
           needs={needs}
           value={need}
           t={t}
-          products={products}
+          products={browsingProducts}
           lang={lang}
           onChange={value=>{
             setNeed(value);
@@ -654,7 +743,7 @@ export default function StorePreview() {
                       className="lp-media-trigger"
                       aria-label={t.product+": "+p.name[lang]}
                       onClick={e=>showDetails(p,e)}
-                    ><Pack product={p}/></button>
+                    ><Pack product={p} lang={lang}/></button>
                     <button
                       className="lp-heart lp-icon"
                       aria-label={t.favorite+": "+p.name[lang]}
@@ -674,17 +763,34 @@ export default function StorePreview() {
                       className="lp-product-name"
                       onClick={e=>showDetails(p,e)}
                     >{p.name[lang]}</button>
-                    <small dir="ltr">{p.size}</small>
+                    <small dir="ltr">
+                      {p.isVariantPreviewCard
+                        ?"500–3000 ml":p.size}
+                    </small>
 
                     <strong className="lp-price">
+                      {p.isVariantPreviewCard&&(
+                        <small className="lp-price-from">
+                          {{ar:"من",he:"החל מ",en:"From"}[lang]}
+                        </small>
+                      )}
                       {formatMoney(p.priceMinor,lang)}
                     </strong>
 
                     <div className="lp-purchase-control">
-                      {cart[p.id]>0?(
+                      {p.isVariantPreviewCard?(
+                        <button
+                          type="button"
+                          className="lp-add lp-choose-variant"
+                          onClick={e=>showDetails(p,e)}
+                        >
+                          {variantLabels(lang).select}
+                        </button>
+                      ):cart[p.id]>0?(
                         <>
                           <QuantityControl
                             value={cart[p.id]}
+                            limit={previewQuantityLimit(p.id)}
                             onChange={delta=>change(p.id,delta)}
                             t={t}
                           />
@@ -774,11 +880,11 @@ export default function StorePreview() {
                   type="button"
                   className="lp-icon lp-detail-favorite"
                   aria-label={t.favorite+": "+detail.name[lang]}
-                  aria-pressed={favorites.includes(detail.id)}
+                  aria-pressed={favorites.includes(detail.parentId?variantPreviewCard.id:detail.id)}
                   onClick={()=>favorite(detail.id)}
                 >
                   <Heart size={21}
-                    fill={favorites.includes(detail.id)
+                    fill={favorites.includes(detail.parentId?variantPreviewCard.id:detail.id)
                       ?"currentColor":"none"}/>
                 </button>
               )}
@@ -802,7 +908,7 @@ export default function StorePreview() {
                 formatMoney={formatMoney}
                 form={checkoutForm}
                 setForm={setCheckoutForm}
-                renderProduct={product=><Pack product={product}/>}
+                renderProduct={product=><Pack product={product} lang={lang}/>}
                 onBack={()=>setCheckoutOpen(false)}
               />
             ):(
@@ -845,7 +951,7 @@ export default function StorePreview() {
                     key={p.id}>
 
                     <div className="lp-cart-thumbnail">
-                      <Pack product={p}/>
+                      <Pack product={p} lang={lang}/>
                     </div>
 
                     <div className="lp-cart-item-body">
@@ -877,6 +983,7 @@ export default function StorePreview() {
                           aria-label={ct.title+": "+p.name[lang]}>
                           <QuantityControl
                             value={cart[p.id]}
+                            limit={previewQuantityLimit(p.id)}
                             onChange={delta=>
                               changeCartQuantity(p.id,delta)}
                             t={t}
@@ -941,7 +1048,12 @@ export default function StorePreview() {
             <div className="lp-detail lp-detail-v18e">
 
               <div className="lp-detail-media">
-                <Pack product={detail}/>
+                <Pack
+                  product={detail}
+                  lang={lang}
+                  gallery
+                  priority
+                />
               </div>
 
               <section className="lp-detail-info">
@@ -963,20 +1075,54 @@ export default function StorePreview() {
                   </div>
                 </div>
 
-                <p className="lp-detail-description">
-                  {t.demoInfo}
-                </p>
+                {["demo-1","demo-2","demo-3","demo-4"]
+                  .includes(detail.id)&&(
+                  <p className="lp-detail-description">
+                    {t.demoInfo}
+                  </p>
+                )}
+
+                <ProductInformation
+                  product={detail}
+                  lang={lang}
+                />
               </section>
+
+              {detail.parentId&&(
+                <VariantSelection
+                  lang={lang}
+                  value={{
+                    size:variantPreviewProduct
+                      .variants.find(
+                        v=>v.id===detail.variantId
+                      )?.selections[0]?.valueId
+                  }}
+                  onChange={line=>setDetail(line)}
+                  formatMoney={formatMoney}
+                />
+              )}
 
               <section className="lp-detail-buy-panel">
 
-                {detailQuantity>0?(
+                {detail.parentId&&
+                  detail.availability!=="in_stock"?(
+                    <button
+                      type="button"
+                      className="lp-add lp-variant-blocked"
+                      disabled
+                    >
+                      {detail.availability==="supplier"
+                        ?variantLabels(lang).confirm
+                        :variantLabels(lang).unavailable}
+                    </button>
+                  ):detailQuantity>0?(
                   <>
                     <div className="lp-detail-quantity-row">
                       <span>{dt.units}</span>
 
                       <QuantityControl
                         value={detailQuantity}
+                        limit={previewQuantityLimit(detail.id)}
                         onChange={delta=>change(detail.id,delta)}
                         t={t}
                       />
@@ -1011,6 +1157,11 @@ export default function StorePreview() {
                     type="button"
                     className="lp-add lp-detail-cart-button"
                     onClick={()=>add(detail.id)}
+                    disabled={
+                      !previewPurchaseAllowed(
+                        detail.id,1
+                      )
+                    }
                   >
                     <Plus size={20}/>
                     <span>{t.add}</span>
