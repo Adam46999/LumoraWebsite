@@ -8,6 +8,7 @@ import {
   Layers as CarpetIcon,
   Menu,
   MessageCircle,
+  ShoppingBag,
   Sofa as SofaIcon,
 } from "lucide-react";
 
@@ -38,6 +39,16 @@ export default function Header({ scrollToSection }) {
   const { lang, setLang } = useLanguage();
 
   const isRTL = lang === "ar" || lang === "he";
+
+  // LUMORA_STORE_NAV_V16D
+  const storeEnabled = import.meta.env.DEV;
+
+  const storeLabel =
+    lang === "he" ? "החנות" :
+    lang === "en" ? "Store" : "المتجر";
+
+  const storeHref =
+    "/store-preview.html?lang=" + encodeURIComponent(lang);
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
@@ -145,8 +156,12 @@ export default function Header({ scrollToSection }) {
         id: "faq",
         label: text.faq,
       },
+      ...(storeEnabled ? [{
+        id: "lumora-store",
+        label: storeLabel,
+      }] : []),
     ],
-    [text],
+    [text, storeEnabled, storeLabel],
   );
 
   const currentLanguage = useMemo(
@@ -228,12 +243,21 @@ export default function Header({ scrollToSection }) {
 
   const handleNavigation = useCallback(
     (id) => {
+      if (id === "lumora-store") {
+        if (storeEnabled) {
+          setMenuOpen(false);
+          closeDropdowns();
+          window.location.assign(storeHref);
+        }
+        return;
+      }
+
       setActiveId(id);
       setMenuOpen(false);
       closeDropdowns();
       scrollToId(id);
     },
-    [closeDropdowns, scrollToId],
+    [closeDropdowns, scrollToId, storeEnabled, storeHref],
   );
 
   const openContactSheet = useCallback(() => {
@@ -625,6 +649,23 @@ export default function Header({ scrollToSection }) {
 
             {/* Desktop actions */}
             <div className="hidden items-center gap-2 lg:flex">
+
+              {storeEnabled && (
+                <a
+                  href={storeHref}
+                  data-lumora-store-entry="desktop"
+                  aria-label={storeLabel}
+                  onClick={closeDropdowns}
+                  className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-[#AEDD39]/40 bg-[#AEDD39]/10 px-3 text-sm font-extrabold text-[#D8F58B] transition-colors hover:bg-[#AEDD39]/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#AEDD39]"
+                >
+                  <ShoppingBag
+                    aria-hidden="true"
+                    className="h-[18px] w-[18px]"
+                  />
+                  <span>{storeLabel}</span>
+                </a>
+              )}
+
               <div ref={desktopLanguageRef} className="relative">
                 <button
                   type="button"
@@ -705,6 +746,26 @@ export default function Header({ scrollToSection }) {
 
             {/* Mobile actions */}
             <div className="flex items-center gap-1.5 lg:hidden">
+
+              {storeEnabled && (
+                <a
+                  href={storeHref}
+                  data-lumora-store-entry="mobile"
+                  aria-label={storeLabel}
+                  title={storeLabel}
+                  onClick={closeDropdowns}
+                  className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#AEDD39]/40 bg-[#AEDD39]/10 px-2.5 text-xs font-extrabold text-[#D8F58B] transition-colors hover:bg-[#AEDD39]/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#AEDD39]"
+                >
+                  <ShoppingBag
+                    aria-hidden="true"
+                    className="h-[19px] w-[19px] shrink-0"
+                  />
+                  <span className="hidden min-[390px]:inline sm:hidden md:inline">
+                    {storeLabel}
+                  </span>
+                </a>
+              )}
+
               <div ref={mobileLanguageRef} className="relative">
                 <button
                   type="button"

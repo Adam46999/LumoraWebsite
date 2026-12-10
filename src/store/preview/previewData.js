@@ -56,7 +56,9 @@ export const labels = {
     "activeFilters": "الفلاتر النشطة",
     "reset": "إعادة ضبط",
     "apply": "عرض النتائج",
-    "clearNeed": "إلغاء اختيار الاستخدام"
+    "clearNeed": "إلغاء اختيار الاستخدام",
+    "backToServices": "العودة للخدمات",
+    "storePreview": "متجر Lumora - معاينة"
   },
   "he": {
     "preview": "תצוגת ניסיון - לא ניתן לבצע הזמנה אמיתית",
@@ -115,7 +117,9 @@ export const labels = {
     "activeFilters": "סינונים פעילים",
     "reset": "איפוס",
     "apply": "הצגת תוצאות",
-    "clearNeed": "ביטול בחירת השימוש"
+    "clearNeed": "ביטול בחירת השימוש",
+    "backToServices": "חזרה לשירותים",
+    "storePreview": "חנות Lumora - תצוגה מקדימה"
   },
   "en": {
     "preview": "Local preview - no real orders",
@@ -174,7 +178,9 @@ export const labels = {
     "activeFilters": "Active filters",
     "reset": "Reset",
     "apply": "Show results",
-    "clearNeed": "Clear selected use"
+    "clearNeed": "Clear selected use",
+    "backToServices": "Back to services",
+    "storePreview": "Lumora Store - Preview"
   }
 };
 

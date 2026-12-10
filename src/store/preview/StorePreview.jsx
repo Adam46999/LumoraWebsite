@@ -72,7 +72,27 @@ function Pack({product}) {
 }
 
 export default function StorePreview() {
-  const [lang,setLang]=useState("ar");
+  const [lang,setLang]=useState(()=>{
+    const requested = new URLSearchParams(
+      window.location.search
+    ).get("lang");
+
+    try{
+      const saved = localStorage.getItem(
+        "lumora-language"
+      );
+
+      if(["ar","he","en"].includes(requested)){
+        return requested;
+      }
+
+      return ["ar","he","en"].includes(saved)
+        ? saved : "ar";
+    }catch{
+      return ["ar","he","en"].includes(requested)
+        ? requested : "ar";
+    }
+  });
   const [category,setCategory]=useState("all");
   const [query,setQuery]=useState("");
   const [need,setNeed]=useState("");
@@ -112,8 +132,16 @@ export default function StorePreview() {
   const detailTrigger=useRef(null);
 
   useEffect(()=>{
+    try{
+      localStorage.setItem(
+        "lumora-language",lang
+      );
+    }catch{}
+
     document.documentElement.lang=lang;
     document.documentElement.dir=lang==="en"?"ltr":"rtl";
+    document.body.lang=lang;
+    document.body.dir=lang==="en"?"ltr":"rtl";
   },[lang]);
 
   useEffect(()=>{
@@ -242,12 +270,36 @@ export default function StorePreview() {
 
   return (
     <div className="lp-app">
-      <div className="lp-preview-banner">{t.preview}</div>
+      <div className="lp-preview-banner">
+        {t.preview}
+        <a
+          href="/"
+          style={{
+            display:"inline-flex",
+            alignItems:"center",
+            minHeight:44,
+            marginInlineStart:10,
+            color:"inherit",
+            textDecoration:"underline",
+            fontWeight:750
+          }}
+        >{t.backToServices}</a>
+      </div>
 
       <header className="lp-header">
         <div className="lp-header-inner">
-          <a href="/" className="lp-logo" aria-label="Lumora">
-            LUMORA<span>SERVICES</span>
+          <a href="/" className="lp-logo" aria-label={t.backToServices} title={t.backToServices}>
+            <img
+              src="/lumora-icon.png"
+              alt=""
+              aria-hidden="true"
+              draggable={false}
+              className="lp-brand-image"
+            />
+            <span className="lp-brand-wordmark">
+              <strong>LUMORA</strong>
+              <small>STORE</small>
+            </span>
           </a>
 
           <div className="lp-header-actions">
