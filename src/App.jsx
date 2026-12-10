@@ -111,7 +111,7 @@ function App() {
         {/* Dark branded opening */}
         <Hero />
 
-        {import.meta.env.DEV && <WebsiteStoreGateway />}
+        {true && <WebsiteStoreGateway />}
 
         {/* Before / After Results */}
         <section

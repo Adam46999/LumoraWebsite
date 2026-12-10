@@ -114,7 +114,7 @@ const compactCartLabels={
 };
 
 const variantPreviewEnabled=
-  import.meta.env.DEV&&
+
   new URLSearchParams(
     window.location.search
   ).get("variants")==="1";

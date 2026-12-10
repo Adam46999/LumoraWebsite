@@ -26,7 +26,7 @@ const copy = {
 export default function WebsiteStoreGateway(){
   const {lang} = useLanguage();
 
-  if(!import.meta.env.DEV) return null;
+  if(!true) return null;
 
   const language = ["ar","he","en"].includes(lang)
     ? lang : "ar";
