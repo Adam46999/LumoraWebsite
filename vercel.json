@@ -1,0 +1,4 @@
+﻿{
+    "buildCommand":  "npx vite build --config vite.preview.config.mjs --mode development",
+    "outputDirectory":  "dist"
+}
