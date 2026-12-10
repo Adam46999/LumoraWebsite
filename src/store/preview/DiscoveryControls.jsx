@@ -1,3 +1,4 @@
+import {discoveryMeta} from "./discovery.js";
 import React,{useEffect,useRef} from "react";
 import {
   Armchair,Layers,Flower2,SlidersHorizontal,
@@ -10,55 +11,107 @@ const needsConfig={
   homeFragrance:{Icon:Flower2,tone:"fragrance"}
 };
 
+
+const smartNeedCopy={
+  ar:{
+    title:"تسوّق حسب احتياجك",
+    clear:"إلغاء الاختيار",
+    one:"منتج",
+    many:"منتجات"
+  },
+  he:{
+    title:"קנייה לפי צורך",
+    clear:"ביטול הבחירה",
+    one:"מוצר",
+    many:"מוצרים"
+  },
+  en:{
+    title:"Shop by need",
+    clear:"Clear selection",
+    one:"product",
+    many:"products"
+  }
+};
+
 export function NeedSelector({
-  needs,value,onChange,t
+  needs,value,onChange,t,products,lang
 }){
-  if(!needs.length)return null;
+  const copy=smartNeedCopy[lang]||
+    smartNeedCopy.ar;
+
+  const available=needs.map(key=>({
+    key,
+    count:products.filter(p=>
+      discoveryMeta[p.id]?.needs?.includes(key)
+    ).length
+  })).filter(item=>
+    item.count>0&&needsConfig[item.key]
+  );
+
+  if(!available.length)return null;
 
   return (
-    <section className="lp-needs">
-      <div className="lp-needs-heading">
-        <h2>{t.shopByNeed}</h2>
+    <section
+      className="lp-needs lp-smart-needs"
+      aria-labelledby="lp-smart-needs-title"
+    >
+      <div className="lp-smart-needs-heading">
+        <h2 id="lp-smart-needs-title">
+          {copy.title}
+        </h2>
+
         {value&&(
           <button
             type="button"
-            aria-label={t.clearNeed}
-            className="lp-need-clear"
+            className="lp-smart-needs-clear"
             onClick={()=>onChange("")}
-          ><X size={17}/></button>
+          >
+            <X size={15} aria-hidden="true"/>
+            {copy.clear}
+          </button>
         )}
       </div>
 
-      <div className="lp-needs-grid">
-        {needs.map(need=>{
-          const config=needsConfig[need];
-
-          if(!config)return null;
-
+      <div className="lp-smart-needs-grid"
+        style={{
+          "--need-columns":
+            Math.min(available.length,3)
+        }}
+      >
+        {available.map(({key,count})=>{
+          const config=needsConfig[key];
           const Icon=config.Icon;
+          const selected=value===key;
 
           return (
             <button
+              key={key}
               type="button"
-              key={need}
               className={
-                "lp-need-card "+config.tone
+                "lp-smart-need "+config.tone
               }
-              aria-pressed={value===need}
+              data-need={key}
+              aria-pressed={selected}
               onClick={()=>onChange(
-                value===need?"":need
+                selected?"":key
               )}
             >
-              <span className="lp-need-icon">
-                <Icon size={24}/>
+              <span className="lp-smart-need-icon">
+                <Icon size={23} aria-hidden="true"/>
               </span>
 
-              <span>{t[need]}</span>
+              <span className="lp-smart-need-copy">
+                <strong>{t[key]}</strong>
+                <small>
+                  {count} {count===1
+                    ?copy.one:copy.many}
+                </small>
+              </span>
 
-              {value===need&&(
+              {selected&&(
                 <Check
-                  size={14}
-                  className="lp-need-check"
+                  size={15}
+                  className="lp-smart-need-check"
                   aria-hidden="true"
                 />
               )}

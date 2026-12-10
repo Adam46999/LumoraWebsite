@@ -1,0 +1,375 @@
+{
+  "checkpoint": "V20A.2",
+  "date": "2026-12-10T02:42:03.948Z",
+  "status": "DEVELOPMENT_CHECKPOINT",
+  "parentCommit": "43b159c94f288a8c96e424f29905d20e68809ee9",
+  "regression": {
+    "passed": 110,
+    "failed": 0
+  },
+  "browser": {
+    "customerJourney": {
+      "version": "V19D",
+      "browser": "158.0.8127.108",
+      "passed": 32,
+      "failed": 0,
+      "results": [
+        {
+          "name": "responsive-shopping",
+          "width": 320,
+          "height": 844,
+          "lang": "ar",
+          "status": "PASS"
+        },
+        {
+          "name": "responsive-shopping",
+          "width": 320,
+          "height": 844,
+          "lang": "he",
+          "status": "PASS"
+        },
+        {
+          "name": "responsive-shopping",
+          "width": 320,
+          "height": 844,
+          "lang": "en",
+          "status": "PASS"
+        },
+        {
+          "name": "responsive-shopping",
+          "width": 360,
+          "height": 844,
+          "lang": "ar",
+          "status": "PASS"
+        },
+        {
+          "name": "responsive-shopping",
+          "width": 360,
+          "height": 844,
+          "lang": "he",
+          "status": "PASS"
+        },
+        {
+          "name": "responsive-shopping",
+          "width": 360,
+          "height": 844,
+          "lang": "en",
+          "status": "PASS"
+        },
+        {
+          "name": "responsive-shopping",
+          "width": 390,
+          "height": 844,
+          "lang": "ar",
+          "status": "PASS"
+        },
+        {
+          "name": "responsive-shopping",
+          "width": 390,
+          "height": 844,
+          "lang": "he",
+          "status": "PASS"
+        },
+        {
+          "name": "responsive-shopping",
+          "width": 390,
+          "height": 844,
+          "lang": "en",
+          "status": "PASS"
+        },
+        {
+          "name": "responsive-shopping",
+          "width": 430,
+          "height": 844,
+          "lang": "ar",
+          "status": "PASS"
+        },
+        {
+          "name": "responsive-shopping",
+          "width": 430,
+          "height": 844,
+          "lang": "he",
+          "status": "PASS"
+        },
+        {
+          "name": "responsive-shopping",
+          "width": 430,
+          "height": 844,
+          "lang": "en",
+          "status": "PASS"
+        },
+        {
+          "name": "responsive-shopping",
+          "width": 768,
+          "height": 900,
+          "lang": "ar",
+          "status": "PASS"
+        },
+        {
+          "name": "responsive-shopping",
+          "width": 768,
+          "height": 900,
+          "lang": "he",
+          "status": "PASS"
+        },
+        {
+          "name": "responsive-shopping",
+          "width": 768,
+          "height": 900,
+          "lang": "en",
+          "status": "PASS"
+        },
+        {
+          "name": "responsive-shopping",
+          "width": 1440,
+          "height": 900,
+          "lang": "ar",
+          "status": "PASS"
+        },
+        {
+          "name": "responsive-shopping",
+          "width": 1440,
+          "height": 900,
+          "lang": "he",
+          "status": "PASS"
+        },
+        {
+          "name": "responsive-shopping",
+          "width": 1440,
+          "height": 900,
+          "lang": "en",
+          "status": "PASS"
+        },
+        {
+          "name": "cart-and-persistence",
+          "width": 390,
+          "height": 844,
+          "lang": "ar",
+          "status": "PASS"
+        },
+        {
+          "name": "search-and-category",
+          "width": 390,
+          "height": 844,
+          "lang": "ar",
+          "status": "PASS"
+        },
+        {
+          "name": "details-and-favorites",
+          "width": 390,
+          "height": 844,
+          "lang": "ar",
+          "status": "PASS"
+        },
+        {
+          "name": "checkout-complete-journey",
+          "width": 390,
+          "height": 844,
+          "lang": "ar",
+          "status": "PASS"
+        },
+        {
+          "name": "cart-and-persistence",
+          "width": 390,
+          "height": 844,
+          "lang": "he",
+          "status": "PASS"
+        },
+        {
+          "name": "search-and-category",
+          "width": 390,
+          "height": 844,
+          "lang": "he",
+          "status": "PASS"
+        },
+        {
+          "name": "details-and-favorites",
+          "width": 390,
+          "height": 844,
+          "lang": "he",
+          "status": "PASS"
+        },
+        {
+          "name": "checkout-complete-journey",
+          "width": 390,
+          "height": 844,
+          "lang": "he",
+          "status": "PASS"
+        },
+        {
+          "name": "cart-and-persistence",
+          "width": 390,
+          "height": 844,
+          "lang": "en",
+          "status": "PASS"
+        },
+        {
+          "name": "search-and-category",
+          "width": 390,
+          "height": 844,
+          "lang": "en",
+          "status": "PASS"
+        },
+        {
+          "name": "details-and-favorites",
+          "width": 390,
+          "height": 844,
+          "lang": "en",
+          "status": "PASS"
+        },
+        {
+          "name": "checkout-complete-journey",
+          "width": 390,
+          "height": 844,
+          "lang": "en",
+          "status": "PASS"
+        },
+        {
+          "name": "short-viewport-checkout",
+          "width": 390,
+          "height": 440,
+          "lang": "ar",
+          "status": "PASS"
+        },
+        {
+          "name": "short-viewport-checkout",
+          "width": 390,
+          "height": 550,
+          "lang": "ar",
+          "status": "PASS"
+        }
+      ]
+    },
+    "smartNeeds": {
+      "version": "V20A.2",
+      "passed": 18,
+      "failed": 0,
+      "results": [
+        {
+          "width": 320,
+          "lang": "ar",
+          "status": "PASS",
+          "sectionHeight": 138
+        },
+        {
+          "width": 320,
+          "lang": "he",
+          "status": "PASS",
+          "sectionHeight": 138
+        },
+        {
+          "width": 320,
+          "lang": "en",
+          "status": "PASS",
+          "sectionHeight": 155
+        },
+        {
+          "width": 360,
+          "lang": "ar",
+          "status": "PASS",
+          "sectionHeight": 138
+        },
+        {
+          "width": 360,
+          "lang": "he",
+          "status": "PASS",
+          "sectionHeight": 138
+        },
+        {
+          "width": 360,
+          "lang": "en",
+          "status": "PASS",
+          "sectionHeight": 138
+        },
+        {
+          "width": 390,
+          "lang": "ar",
+          "status": "PASS",
+          "sectionHeight": 139
+        },
+        {
+          "width": 390,
+          "lang": "he",
+          "status": "PASS",
+          "sectionHeight": 139
+        },
+        {
+          "width": 390,
+          "lang": "en",
+          "status": "PASS",
+          "sectionHeight": 139
+        },
+        {
+          "width": 430,
+          "lang": "ar",
+          "status": "PASS",
+          "sectionHeight": 139
+        },
+        {
+          "width": 430,
+          "lang": "he",
+          "status": "PASS",
+          "sectionHeight": 139
+        },
+        {
+          "width": 430,
+          "lang": "en",
+          "status": "PASS",
+          "sectionHeight": 139
+        },
+        {
+          "width": 768,
+          "lang": "ar",
+          "status": "PASS",
+          "sectionHeight": 106
+        },
+        {
+          "width": 768,
+          "lang": "he",
+          "status": "PASS",
+          "sectionHeight": 106
+        },
+        {
+          "width": 768,
+          "lang": "en",
+          "status": "PASS",
+          "sectionHeight": 106
+        },
+        {
+          "width": 1440,
+          "lang": "ar",
+          "status": "PASS",
+          "sectionHeight": 106
+        },
+        {
+          "width": 1440,
+          "lang": "he",
+          "status": "PASS",
+          "sectionHeight": 106
+        },
+        {
+          "width": 1440,
+          "lang": "en",
+          "status": "PASS",
+          "sectionHeight": 106
+        }
+      ]
+    }
+  },
+  "needsCountMeaning": "Full demonstration catalog counts",
+  "priceSortInteractions": "INCLUDED",
+  "builds": {
+    "preview": "PASS",
+    "website": "PASS",
+    "productionPreviewExclusion": "PASS"
+  },
+  "pending": [
+    "REAL_MOBILE_VISUAL_ACCEPTANCE",
+    "REAL_MOBILE_KEYBOARD_ACCEPTANCE",
+    "PERSISTED_POWERSHELL_LAUNCHER_TEST",
+    "REAL_PRODUCT_CATALOG",
+    "DELIVERY_POLICY",
+    "COMMERCIAL_SECURITY"
+  ],
+  "releaseApproved": false
+}

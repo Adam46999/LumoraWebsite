@@ -175,7 +175,7 @@ export default function StorePreview() {
   const [sort,setSort]=useState("recommended");
   const [maxPrice,setMaxPrice]=useState(null);
   const [filtersOpen,setFiltersOpen]=useState(false);
-  const [needsOpen,setNeedsOpen]=useState(false);
+
   const [searchOpen,setSearchOpen]=useState(false);
   const searchAreaRef=useRef(null);
   const [favorites,setFavorites]=useState(()=>
@@ -607,40 +607,21 @@ export default function StorePreview() {
           />
         </div>
 
-        <div className="lp-needs-disclosure">
-          <button
-            type="button"
-            className="lp-needs-toggle"
-            aria-expanded={needsOpen}
-            aria-controls="lp-needs-content"
-            onClick={()=>setNeedsOpen(v=>!v)}
-          >
-            <span>{t.shopByNeed}</span>
-            {need&&(
-              <small>{t[need]}</small>
-            )}
-            <ChevronDown size={18}
-              aria-hidden="true"/>
-          </button>
-
-          <div id="lp-needs-content"
-            hidden={!needsOpen}>
         <NeedSelector
           needs={needs}
           value={need}
           t={t}
+          products={products}
+          lang={lang}
           onChange={value=>{
             setNeed(value);
-            setCategory("all");
-            setOnlyFavorites(false);
-            setQuery("");
+            if(value){
+              setCategory("all");
+              setOnlyFavorites(false);
+            }
             setSearchOpen(false);
-            resetFilters();
-            setNeedsOpen(false);
           }}
         />
-          </div>
-        </div>
 
         <section ref={catalogRef} className="lp-catalog">
           <div className="lp-section-heading">
