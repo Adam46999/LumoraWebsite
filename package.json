@@ -8,7 +8,7 @@
     "preview": "vite preview",
     "store:check": "node scripts/store-quality.mjs",
     "store:quality": "node scripts/store-quality.mjs",
-    "store:test": "node --test tests/store/domain.test.mjs tests/store/productDetails.test.mjs"
+    "store:test": "node --test tests/store/domain.test.mjs tests/store/productDetails.test.mjs tests/store/previewStorage.test.mjs tests/store/discovery.test.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
