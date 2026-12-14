@@ -77,3 +77,20 @@ Evidence is recorded in the execution report.
 - Public commercial release: BLOCKED.
 - Development checkpoint only.
 - No Firebase deployment or commercial checkout activation.
+
+## V26I - Product details development checkpoint
+
+- Mobile-first product detail hierarchy refined.
+- Purchase actions prioritized after relevant safety warnings.
+- Secondary information moved below purchase controls.
+- Variant prices and availability preserved.
+- Quantity limits and independent variant quantities verified.
+- Missing and broken image fallback verified.
+- Unit regression: 212/212.
+- Production variant checks: 36/36.
+- Quantity edge checks: 72/72.
+- Isolated media and safety checks: 99/99.
+- Earlier customer browser regression: 32/32.
+- Physical mobile acceptance: PENDING.
+- Full-store safety fixture integration: PENDING.
+- Commercial release: BLOCKED.

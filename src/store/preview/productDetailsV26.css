@@ -1,0 +1,173 @@
+/* V26B: product details only. */
+.lp-product-dialog .lp-detail-v26 {
+  min-width:0;
+}
+
+.lp-detail-v26 .lp-detail-media {
+  margin-block:8px 12px;
+  border-radius:16px;
+}
+
+.lp-detail-v26 .lp-detail-media>.lp-pack-stage {
+  height:clamp(140px,26dvh,250px);
+}
+
+.lp-detail-v26 .lp-detail-info {
+  padding-block:0 8px;
+}
+
+.lp-detail-v26 .lp-detail-category {
+  display:block;
+  font-size:12px;
+  line-height:1.5;
+}
+
+.lp-detail-v26 .lp-detail-price-row {
+  margin-block:5px 8px;
+  gap:10px;
+  align-items:center;
+}
+
+.lp-detail-v26 .lp-detail-unit-price .lp-price {
+  font-size:clamp(27px,7vw,34px);
+  font-weight:850;
+  line-height:1.2;
+  font-variant-numeric:tabular-nums;
+}
+
+.lp-detail-v26 .lp-detail-volume {
+  padding:8px 12px;
+  border:1px solid #e2e9df;
+  background:#f5f7f3;
+  border-radius:11px;
+  overflow-wrap:anywhere;
+}
+
+.lp-detail-v26 .lp-variant-selector {
+  margin-block:4px 10px;
+}
+
+.lp-detail-v26 .lp-variant-option {
+  min-height:64px;
+  border-radius:12px;
+  overflow-wrap:anywhere;
+  touch-action:manipulation;
+}
+
+.lp-detail-v26 .lp-detail-buy-panel {
+  margin-block:6px 14px;
+  padding:12px;
+  border:1px solid #dce7d9;
+  border-radius:16px;
+  background:#f8faf7;
+}
+
+.lp-detail-v26 .lp-detail-buy-panel .lp-add {
+  min-height:52px;
+  margin-top:0;
+  border-radius:12px;
+  font-size:15px;
+  touch-action:manipulation;
+}
+
+.lp-detail-v26 .lp-detail-buy-panel .lp-inline-stepper button {
+  min-height:44px;
+  min-width:44px;
+}
+
+.lp-detail-v26 .lp-detail-quantity-row {
+  min-height:48px;
+  margin-bottom:10px;
+  flex-wrap:wrap;
+}
+
+.lp-detail-v26 .lp-detail-subtotal {
+  margin-block:8px 12px;
+}
+
+.lp-detail-v26 .lp-detail-added {
+  font-size:12px;
+  overflow-wrap:anywhere;
+}
+
+.lp-detail-v26 .lp-detail-information-v26 {
+  padding-block:2px 12px;
+  overflow-wrap:anywhere;
+}
+
+.lp-detail-v26 .lp-detail-description,
+.lp-detail-v26 .lp-commercial-description {
+  font-size:14px;
+  line-height:1.65;
+}
+
+.lp-detail-v26 .lp-commercial-section {
+  margin-block:8px;
+}
+
+.lp-detail-v26 .lp-commercial-section summary {
+  min-height:44px;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+
+.lp-detail-v26 .lp-commercial-section-body {
+  font-size:14px;
+  line-height:1.7;
+}
+
+.lp-detail-v26 .lp-real-media-thumbnails button {
+  min-width:44px;
+  min-height:44px;
+}
+
+.lp-detail-v26 :is(button,summary):focus-visible {
+  outline:2px solid #24573d;
+  outline-offset:3px;
+}
+
+@media(max-width:360px) {
+  .lp-detail-v26 .lp-detail-buy-panel {
+    padding:9px;
+  }
+
+  .lp-detail-v26 .lp-detail-media>.lp-pack-stage {
+    height:clamp(125px,24dvh,175px);
+  }
+
+  .lp-detail-v26 .lp-detail-price-row {
+    flex-wrap:wrap;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .lp-detail-v26 * {
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
+}
+
+/* V26G: prioritize existing safety information. */
+
+.lp-detail-v26 .lp-detail-safety-v26:not(:has(.lp-commercial-information)) {
+  display:none;
+}
+
+.lp-detail-v26 .lp-detail-safety-v26 .lp-commercial-important {
+  border:1px solid #e8d5ad;
+  border-radius:12px;
+  background:#fffbef;
+  color:#604718;
+  overflow-wrap:anywhere;
+}
+
+.lp-detail-v26 .lp-detail-safety-v26 summary {
+  min-height:44px;
+  color:#604718;
+}
+
+.lp-detail-v26 .lp-detail-safety-v26 .lp-commercial-section-body {
+  color:#604718;
+  font-size:14px;
+  line-height:1.7;
+}

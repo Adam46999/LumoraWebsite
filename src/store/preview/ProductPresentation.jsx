@@ -141,14 +141,23 @@ export function ProductMedia({
   );
 }
 
-export function ProductInformation({
-  product,lang
-}){
+export function ProductInformation({product,lang,mode="all"}){
   const t=copy[lang]||copy.ar;
 
-  const information=getProductInformation(
-    product,lang
-  );
+  const fullInformation=getProductInformation(product,lang);
+
+  const important=section=>
+    section.key==="safety"||
+    section.key==="unsuitableFor";
+
+  const information={
+    brand:mode==="safety"?"":fullInformation.brand,
+    description:mode==="safety"?"":fullInformation.description,
+    sections:fullInformation.sections.filter(section=>
+      mode==="safety"?important(section):
+      mode==="secondary"?!important(section):true
+    )
+  };
 
   if(
     !information.brand&&

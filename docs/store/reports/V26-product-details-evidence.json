@@ -1,0 +1,29 @@
+{
+    "changeId":  "V26I",
+    "scope":  "Product details mobile-first UX",
+    "checkpointType":  "development",
+    "sourceHashesAtCheckpoint":  {
+                                     "src/store/preview/StorePreview.jsx":  "E3C2D2A068E88C0504DE8097AAA2D7A0015EEA7EADF7BEC9D7B6CC4545BFF875",
+                                     "src/store/preview/ProductPresentation.jsx":  "E46007D284647789B2ACC3F091F604A60893070DE2599C6C4571383274DD853D",
+                                     "src/store/preview/productDetailsV26.css":  "54961DBEAC54BF30D512764D697017DC5F108CDB720237C253244549B65B7EE1"
+                                 },
+    "results":  {
+                    "unitRegression":  "212/212",
+                    "variantChecks":  "36/36",
+                    "quantityEdgeChecks":  "72/72",
+                    "mediaSafetyComponentChecks":  "99/99",
+                    "earlierCustomerScenarios":  "32/32",
+                    "earlierCustomerScenariosBeforeSafetyChange":  true,
+                    "isolatedProductionBuild":  "PASS"
+                },
+    "limitations":  [
+                        "Earlier browser evidence is not comprehensively hash-bound.",
+                        "Media and safety tests use isolated synthetic fixtures.",
+                        "Full-store safety fixture integration remains pending.",
+                        "Physical mobile and human UX acceptance remain pending.",
+                        "Actual product content and safety labels require review.",
+                        "Criterion-specific commercial acceptance remains pending.",
+                        "Hosting deployment is not verified."
+                    ],
+    "commercialRelease":  "BLOCKED"
+}

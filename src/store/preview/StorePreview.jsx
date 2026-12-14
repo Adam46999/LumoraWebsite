@@ -1,6 +1,7 @@
 import "./visualHarmony.css";
 import "./nativeShoppingV24.css";
 import "./premiumShoppingV25.css";
+import "./productDetailsV26.css";
 import {
   SignatureCategories,
   SignatureSubcategories
@@ -1075,7 +1076,7 @@ export default function StorePreview() {
             </div>
             )
           ):detail?(
-            <div className="lp-detail lp-detail-v18e">
+            <div className="lp-detail lp-detail-v18e lp-detail-v26">
 
               <div className="lp-detail-media">
                 <Pack
@@ -1104,18 +1105,6 @@ export default function StorePreview() {
                     <strong dir="ltr">{detail.size}</strong>
                   </div>
                 </div>
-
-                {["demo-1","demo-2","demo-3","demo-4"]
-                  .includes(detail.id)&&(
-                  <p className="lp-detail-description">
-                    {t.demoInfo}
-                  </p>
-                )}
-
-                <ProductInformation
-                  product={detail}
-                  lang={lang}
-                />
               </section>
 
               {detail.parentId&&(
@@ -1131,6 +1120,14 @@ export default function StorePreview() {
                   formatMoney={formatMoney}
                 />
               )}
+
+              <div className="lp-detail-safety-v26">
+                <ProductInformation
+                  product={detail}
+                  lang={lang}
+                  mode="safety"
+                />
+              </div>
 
               <section className="lp-detail-buy-panel">
 
@@ -1202,6 +1199,19 @@ export default function StorePreview() {
                 )}
 
               </section>
+              <div className="lp-detail-information-v26">
+                {["demo-1","demo-2","demo-3","demo-4"]
+                  .includes(detail.id)&&(
+                  <p className="lp-detail-description">
+                    {t.demoInfo}
+                  </p>
+                )}
+                <ProductInformation
+                  product={detail}
+                  lang={lang}
+                  mode="secondary"
+                />
+              </div>
             </div>
           ):null}
         </div>
