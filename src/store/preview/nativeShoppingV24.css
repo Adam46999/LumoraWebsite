@@ -1,0 +1,370 @@
+/* V24: scoped native shopping controls. */
+.lp-app .lp-filter-v24 .lp-filter-trigger{
+  min-height:44px;
+  gap:7px;
+  padding:9px 12px;
+  border:1px solid #d5e0d7;
+  border-radius:13px;
+  background:#fff;
+  color:#24573d;
+  font-size:12px;
+  font-weight:750;
+  touch-action:manipulation;
+  white-space:nowrap;
+}
+
+.lp-v24-filter-count{
+  display:grid;
+  place-items:center;
+  min-width:21px;
+  height:21px;
+  padding-inline:5px;
+  border-radius:99px;
+  background:#24573d;
+  color:white;
+  font-size:11px;
+}
+
+.lp-v24-filter-dialog{
+  position:fixed;
+  inset:auto 0 0;
+  margin:0 auto;
+  padding:0;
+  border:0;
+  width:min(100%,500px);
+  max-width:100%;
+  max-height:92vh;
+  max-height:92dvh;
+  background:transparent;
+  color:#17231c;
+  overflow:hidden;
+  border-radius:24px 24px 0 0;
+}
+
+.lp-v24-filter-dialog::backdrop{
+  background:rgb(15 26 20 / 52%);
+}
+
+.lp-v24-filter-shell{
+  display:flex;
+  flex-direction:column;
+  max-height:92vh;
+  max-height:92dvh;
+  background:#fafbf8;
+  overflow:hidden;
+  box-sizing:border-box;
+}
+
+.lp-v24-filter-header{
+  position:relative;
+  flex:none;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:20px 18px 10px;
+  border-bottom:1px solid #e0e7df;
+  background:white;
+}
+
+.lp-v24-filter-header h2{
+  margin:0;
+  font-size:19px;
+  font-weight:800;
+}
+
+.lp-v24-handle{
+  position:absolute;
+  top:7px;
+  left:50%;
+  transform:translateX(-50%);
+  width:34px;
+  height:4px;
+  background:#c2cbc1;
+  border-radius:20px;
+}
+
+.lp-v24-close{
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  flex:none;
+  border:0;
+  border-radius:50%;
+  background:#eef2ed;
+  color:#243b2d;
+}
+
+.lp-v24-filter-body{
+  flex:1 1 auto;
+  min-height:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+  padding:15px 16px;
+}
+
+.lp-v24-fieldset{
+  min-width:0;
+  padding:0;
+  margin:0 0 18px;
+  border:0;
+}
+
+.lp-v24-fieldset:last-child{margin-bottom:0}
+
+.lp-v24-fieldset legend{
+  padding:0;
+  margin-bottom:10px;
+  font-size:14px;
+  font-weight:800;
+  color:#243b2d;
+}
+
+.lp-v24-sort-option{
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:47px;
+  padding:9px 12px;
+  margin-bottom:5px;
+  border:1px solid #e0e6de;
+  border-radius:12px;
+  background:white;
+  font-size:13px;
+  cursor:pointer;
+}
+
+.lp-v24-sort-option span{flex:1}
+
+.lp-v24-sort-option input{
+  width:18px;
+  height:18px;
+  accent-color:#24573d;
+  flex:none;
+}
+
+.lp-v24-sort-option[data-selected="true"]{
+  border-color:#789a7b;
+  background:#edf4ec;
+  color:#214b32;
+  font-weight:750;
+}
+
+.lp-v24-price-values{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;
+  gap:9px;
+}
+
+.lp-v24-price-values>div{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  min-width:0;
+  padding:10px;
+  background:white;
+  border:1px solid #dce5db;
+  border-radius:12px;
+}
+
+.lp-v24-price-values small,
+.lp-v24-all-prices{
+  color:#526454;
+  font-size:12px;
+}
+
+.lp-v24-price-values strong{
+  font-size:16px;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+}
+
+.lp-v24-ranges{
+  margin-top:12px;
+  display:grid;
+  gap:2px;
+}
+
+.lp-v24-ranges label{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:12px;
+  color:#435849;
+}
+
+.lp-v24-ranges label span{
+  min-width:30px;
+}
+
+.lp-v24-ranges input{
+  flex:1;
+  min-width:0;
+  width:100%;
+  height:44px;
+  accent-color:#24573d;
+  cursor:pointer;
+}
+
+.lp-v24-filter-footer{
+  display:grid;
+  gap:4px;
+  padding:12px 16px calc(8px + env(safe-area-inset-bottom,0px));
+  border-top:1px solid #dce5db;
+  background:white;
+  flex:none;
+}
+
+.lp-v24-apply,
+.lp-v24-reset{
+  min-height:44px;
+  border-radius:12px;
+  font-size:14px;
+  font-weight:800;
+  touch-action:manipulation;
+}
+
+.lp-v24-apply{
+  border:0;
+  background:#24573d;
+  color:white;
+}
+
+.lp-v24-reset{
+  border:0;
+  background:transparent;
+  color:#24573d;
+}
+
+.lp-v24-apply:active{background:#173e29}
+
+.lp-v24-filter-dialog button:focus-visible,
+.lp-v24-filter-dialog input:focus-visible,
+.lp-filter-v24 button:focus-visible{
+  outline:3px solid #477a52;
+  outline-offset:2px;
+}
+
+.lp-app .lp-cart-summary.lp-cart-v24{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:11px;
+  width:max-content;
+  min-height:58px;
+  max-width:calc(100vw - 24px);
+  height:auto;
+  padding:7px 13px;
+  border-radius:17px;
+  color:#fff;
+  background:#24573d;
+  border:1px solid #24573d;
+  bottom:calc(76px + env(safe-area-inset-bottom,0px));
+  box-shadow:0 5px 16px #183d3033;
+}
+
+.lp-cart-v24 .lp-v24-cart-icon{
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  flex:none;
+  border-radius:12px;
+  background:#ffffff1c;
+}
+
+.lp-cart-v24 .lp-v24-cart-icon b{
+  position:absolute;
+  inset-inline-end:-5px;
+  top:-5px;
+  min-width:19px;
+  height:19px;
+  padding-inline:4px;
+  box-sizing:border-box;
+  display:grid;
+  place-items:center;
+  border:1px solid #24573d;
+  border-radius:99px;
+  background:#fff;
+  color:#24573d;
+  font-size:10px;
+  font-weight:850;
+}
+
+.lp-cart-v24 .lp-v24-cart-copy{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:2px;
+  min-width:0;
+}
+
+.lp-cart-v24 .lp-v24-cart-copy strong{
+  color:white;
+  font-size:13px;
+  font-weight:800;
+  line-height:1.3;
+}
+
+.lp-cart-v24 .lp-v24-cart-copy small{
+  color:#e7f2e8;
+  font-size:13px;
+  line-height:1.3;
+  font-weight:650;
+  font-variant-numeric:tabular-nums;
+}
+
+.lp-v24-cart-arrow{
+  flex:none;
+  color:white;
+}
+
+[dir="rtl"] .lp-v24-cart-arrow{
+  transform:rotate(180deg);
+}
+
+.lp-app:has(.lp-cart-v24) .lp-main{
+  padding-bottom:calc(162px + env(safe-area-inset-bottom,0px));
+}
+
+.lp-app:has(.lp-cart-v24) .lp-toast.visible{
+  bottom:calc(146px + env(safe-area-inset-bottom,0px));
+}
+
+@media(max-width:360px){
+  .lp-app .lp-filter-v24 .lp-filter-trigger{
+    gap:5px;
+    padding-inline:8px;
+    font-size:11px;
+  }
+
+  .lp-v24-filter-body{padding:12px}
+}
+
+@media(min-width:768px){
+  .lp-v24-filter-dialog{
+    inset:0;
+    margin:auto;
+    border-radius:24px;
+    max-height:min(780px,90dvh);
+  }
+
+  .lp-v24-filter-shell{
+    max-height:min(780px,90dvh);
+  }
+
+  .lp-v24-handle{display:none}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .lp-filter-v24 *,
+  .lp-v24-filter-dialog *,
+  .lp-cart-v24{
+    animation:none!important;
+    transition:none!important;
+  }
+}

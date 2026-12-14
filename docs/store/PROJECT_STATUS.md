@@ -29,3 +29,45 @@ publication controls and database authorization.
 
 Evidence:
 docs/store/reports/S04-product-contract-v8.json
+
+
+## V24A - Customer preview refinement
+
+- Native filter dialog: IMPLEMENTED, acceptance pending.
+- Draft sort and dynamic price range: IMPLEMENTED.
+- Compact floating cart: IMPLEMENTED.
+- Local store regression tests: PASS.
+- Isolated build: PASS.
+- Browser and real mobile acceptance: NOT_TESTED.
+- Criterion-specific acceptance: PENDING.
+- Actual catalog and trusted order backend: still pending.
+- Public commercial release: BLOCKED.
+
+Evidence: docs/store/reports/V24A-native-shopping.json
+
+## V25A - Premium shopping refinement
+
+- Compact filter layout and dual price range implemented.
+- Floating cart visual hierarchy refined.
+- Previous 45 scoped browser scenarios passed again.
+- Actual pointer and touch range testing pending.
+- Visual and real-device acceptance pending.
+- Criterion-specific quality review pending.
+- Commercial release remains blocked.
+
+Evidence: docs/store/reports/V25A-premium-shopping.json
+
+## V25J - Shopping development checkpoint
+
+- Unit regression: 212/212.
+- Customer browser scenarios: 32/32.
+- Mouse and emulated touch range checks: 80/80.
+- Floating cart audit samples: 32/32.
+- Isolated production build: PASS.
+- Production runtime checks: 72/72.
+- Physical mobile acceptance: PENDING.
+- Criterion-specific acceptance: PENDING.
+- Commercial authorization and trusted backend: PENDING.
+- Public commercial release: BLOCKED.
+- Development checkpoint only.
+- No Firebase deployment or commercial checkout activation.

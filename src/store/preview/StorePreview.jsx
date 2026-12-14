@@ -1,4 +1,6 @@
 import "./visualHarmony.css";
+import "./nativeShoppingV24.css";
+import "./premiumShoppingV25.css";
 import {
   SignatureCategories,
   SignatureSubcategories
@@ -233,6 +235,7 @@ export default function StorePreview() {
   const [query,setQuery]=useState("");
   const [need,setNeed]=useState("");
   const [sort,setSort]=useState("recommended");
+  const [minPrice,setMinPrice]=useState(null);
   const [maxPrice,setMaxPrice]=useState(null);
   const [filtersOpen,setFiltersOpen]=useState(false);
 
@@ -301,13 +304,20 @@ export default function StorePreview() {
 
   const visible=useMemo(()=>discoverProducts(
     browsingProducts,{
-      query,category,need,maxPrice,sort,lang,
+      query,category,need,minPrice,maxPrice,sort,lang,
       favorites:onlyFavorites?favorites:null
     }
   ),[
     category,query,favorites,onlyFavorites,
-    need,maxPrice,sort,lang
+    need,minPrice,maxPrice,sort,lang
   ]);
+
+  const filterProducts=useMemo(()=>discoverProducts(
+    browsingProducts,{
+      query,category,need,lang,
+      favorites:onlyFavorites?favorites:null
+    }
+  ),[query,category,need,lang,favorites,onlyFavorites]);
 
   const suggestions=useMemo(
     ()=>getSuggestions(visible,query),
@@ -336,6 +346,7 @@ export default function StorePreview() {
 
   function resetFilters(){
     setSort("recommended");
+    setMinPrice(null);
     setMaxPrice(null);
   }
 
@@ -688,6 +699,10 @@ export default function StorePreview() {
         />
 
           <FilterControls
+            lang={lang}
+            minPrice={minPrice}
+            setMinPrice={setMinPrice}
+            filterProducts={filterProducts}
             t={t}
             sort={sort}
             setSort={setSort}
@@ -695,7 +710,7 @@ export default function StorePreview() {
             setMaxPrice={setMaxPrice}
             open={filtersOpen}
             setOpen={setFiltersOpen}
-            resetFilters={resetFilters}
+
             formatMoney={formatMoney}
           />
         </div>
@@ -819,23 +834,28 @@ export default function StorePreview() {
         </section>
       </main>
 
-      {quantity>0&&(
+      {quantity>0&&!filtersOpen&&!drawer&&!detail&&!checkoutOpen&&(
         <button
           type="button"
-          className="lp-cart-summary lp-cart-pill-v21c"
+          className="lp-cart-summary lp-cart-pill-v21c lp-cart-v24 lp-cart-v25"
           onClick={openCart}
-          aria-label={t.viewCart+": "+quantity+" "+t.count+" - "+formatMoney(total)}
+          aria-label={t.viewCart+": "+quantity+" - "+formatMoney(total)}
         >
-          <ShoppingBag size={20} aria-hidden="true"/>
-          <span className="lp-cart-pill-values" dir="ltr">
-            <strong className="lp-cart-pill-count">
-              {quantity}
-            </strong>
-            <i aria-hidden="true"/>
-            <b className="lp-cart-pill-total" dir="ltr">
-              {formatMoney(total)}
-            </b>
+          <span className="lp-v24-cart-icon" aria-hidden="true">
+            <ShoppingBag size={22}/>
+            <b>{quantity}</b>
           </span>
+
+          <span className="lp-v24-cart-copy">
+            <strong>{t.viewCart}</strong>
+            <small dir="ltr">{formatMoney(total)}</small>
+          </span>
+
+          <ArrowRight
+            className="lp-v24-cart-arrow"
+            size={18}
+            aria-hidden="true"
+          />
         </button>
       )}
 

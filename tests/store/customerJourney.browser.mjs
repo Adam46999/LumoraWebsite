@@ -651,12 +651,10 @@ try{
       "search-and-category",390,844,lang,
       async page=>{
         await page.locator(
-          ".lp-categories button"
-        ).nth(1).click();
+          ".lp-signature-category[data-category=\"cleaning\"]").click();
 
         const selected=page.locator(
-          ".lp-categories button"
-        ).nth(1);
+          ".lp-signature-category[data-category=\"cleaning\"]");
 
         assert.equal(
           await selected.getAttribute("aria-pressed"),

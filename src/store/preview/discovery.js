@@ -71,6 +71,7 @@ export function discoverProducts(products,options={}){
     query="",
     category="all",
     need="",
+    minPrice=null,
     maxPrice=null,
     sort="recommended",
     favorites=null,
@@ -88,6 +89,10 @@ export function discoverProducts(products,options={}){
 
     if(favorites!==null&&!favorites.includes(product.id)){
       return false;
+    }
+
+    if(Number.isSafeInteger(minPrice)&&minPrice>=0){
+      if(product.priceMinor<minPrice)return false;
     }
 
     if(Number.isSafeInteger(maxPrice)&&maxPrice>=0){
